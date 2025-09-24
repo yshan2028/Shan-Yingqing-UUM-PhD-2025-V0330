@@ -1,0 +1,156 @@
+DVSS-PPA Doctoral Dissertation Structure
+
+Dissertation Title
+
+Research on Dynamic Verifiable Secret Sharing Privacy Protection Algorithm and Its Application in E-commerce
+
+Chapter Structure
+
+Chapter 1 Introduction
+
+1.1 Research Background
+
+Current status analysis of privacy breaches in e-commerce industry Case study of Weee! 2023 data breach incident Limitations of traditional privacy protection technologies
+
+1.2 Problem Statement
+
+Inadequacies of static protection strategies Issues with technical solutions lacking business awareness Challenges in balancing performance and security
+
+1.3 Research Objectives and Significance
+
+Main Objective: Design business-driven dynamic verifiable secret sharing algorithm Academic Significance: Fill theoretical gap in dynamic VSS applications in business scenarios Practical Significance: Provide technical solutions for e-commerce privacy protection Social Significance: Improve consumer privacy protection levels
+
+1.4 Main Contributions
+
+1. Propose four-dimensional sensitivity assessment theoretical model
+
+2. Establish dynamic threshold optimization theoretical framework
+
+3. Design e-commerce privacy protection specialized algorithm
+
+4. Validate scheme effectiveness in real scenarios
+
+1.5 Dissertation Organization
+
+Content arrangement and logical relationships of each chapter
+
+Chapter 2 Related Work and Literature Review
+
+2.1 Secret Sharing Technology Foundations
+
+Shamir secret sharing principles Development history of verifiable secret sharing Current research status of dynamic secret sharing
+
+2.2 Recent Related Work Analysis
+
+Quantum dynamic secret sharing research Blockchain environment VSS applications Federated learning secure aggregation technology Traditional dynamic VSS improvement schemes
+
+2.3 Privacy Protection Technology Applications in E-commerce
+
+E-commerce data classification and sensitivity analysis Existing e-commerce privacy protection schemes Industry privacy breach incident analysis
+
+2.4 Existing Work Limitations and This Work's Positioning
+
+Technology-oriented lack of business awareness issues Static thresholds unable to adapt to dynamic scenarios Lack of targeted industry solutions This work's research positioning and innovation points
+
+Chapter 3 DVSS-PPA Theoretical Design
+
+3.1 Problem Modeling and Formal Definition
+
+Formal description of e-commerce privacy protection problem Dynamic secret sharing system model Threat model and security objectives
+
+3.2 Four-Dimensional Sensitivity Assessment Theory
+
+Theoretical Foundation: S(d,c,u,t) = w₁·P(d) + w₂·I(c) + w₃·C(u) + w₄·T(t)
+
+Personal privacy sensitivity P(d) modeling Identity recognition sensitivity I(c) modeling Commercial value sensitivity C(u) modeling Temporal sensitivity T(t) modeling
+
+Dynamic weight adjustment mechanism
+
+3.3 Dynamic Threshold Calculation Theory
+
+Core Formula: k_dynamic = ⌊α·L(t) + β·S(d,c,u,t) + γ⌋
+
+System load awareness mechanism Threshold constraint condition design Performance and security balance strategy
+
+3.4 Multi-layer Verification Mechanism Design
+
+Share integrity verification theory Reconstruction correctness verification theory Verification overhead optimization methods
+
+3.5 Theoretical Completeness Analysis
+
+Self-consistency proof of theoretical model Rationality analysis of parameter settings Extensibility discussion of theoretical framework
+
+Core Research Questions and Objectives
+
+RQ1 & RO1: Business-Driven Sensitivity Assessment
+
+Research Question (RQ1): How to establish a business-driven sensitivity assessment model?
+
+Mathematical modeling of four-dimensional sensitivity Dynamic weight adjustment mechanism design Sensitivity quantification method research Research Objective (RO1): Establish complete four-dimensional sensitivity assessment theoretical system Design mathematical model: S(d,c,u,t) = w₁·P(d) + w₂·I(c) + w₃·C(u) + w₄·T(t) Implement dynamic weight adjustment algorithm Validate accuracy of sensitivity assessment
+
+RQ2 & RO2: Dynamic Threshold Optimization
+
+Research Question (RQ2): How to achieve dynamic balance between performance and security?
+
+Load-aware threshold adjustment strategies System performance constraint modeling Real-time adjustment algorithm design
+
+Research Objective (RO2): Design efficient dynamic threshold optimization algorithm
+
+Establish threshold calculation model: k_dynamic = ⌊α·L(t) + β·S(d,c,u,t) + γ⌋ Implement load-aware real-time adjustment Ensure optimal balance between performance and security
+
+RQ3 & RO3: Security Guarantee
+
+Research Question (RQ3): How to ensure security of dynamic adjustment process?
+
+Security boundaries of threshold changes Attack resistance analysis Verification mechanism integrity guarantee Research Objective (RO3): Ensure theoretical security of DVSS-PPA algorithm Prove information-theoretic security Design multi-layer verification mechanism Analyze attack resistance capabilities
+
+Expected Innovation Points
+
+Theoretical Innovation
+
+1. Four-Dimensional Sensitivity Assessment Theory: First introduction of multi-dimensional business sensitivity into dynamic secret sharing
+
+2. Dynamic Threshold Optimization Theory: Establish threshold adjustment theory based on sensitivity and load
+
+3. Business-Aware Security Model: Achieve deep integration of technical solutions with business scenarios
+
+Technical Innovation
+
+1. Adaptive Sensitivity Calculation: Automatically adjust sensitivity weights based on business context
+
+2. Load-Aware Threshold Adjustment: Achieve dynamic balance between performance and security
+
+3. Multi-layer Verification Optimization: Design efficient verification mechanisms
+
+Application Innovation
+
+1. E-commerce Privacy Protection Specialized Design: Customized solutions for e-commerce scenarios
+
+2. Real Business Problem-Driven: Research starting from real data breach incidents
+
+3. End-to-End Protection Framework: Protection scheme covering complete data lifecycle
+
+Research Goals
+
+Research Goals
+
+Main Goal
+
+Design a business-driven dynamic verifiable secret sharing privacy protection algorithm that can:
+
+1. Automatically adjust protection strength based on business sensitivity
+
+2. Maintain performance-security balance under varying system loads
+
+3. Provide practical privacy protection solutions for e-commerce platforms
+
+Specific Goals
+
+1. Theoretical Goal: Establish complete four-dimensional sensitivity assessment and dynamic threshold optimization theoretical system
+
+2. Technical Goal: Design efficient DVSS-PPA algorithm and prove its security
+
+3. Application Goal: Validate algorithm effectiveness in e-commerce privacy protection scenarios
+
+4. Performance Goal: Achieve better performance-security tradeoff than traditional schemes
+

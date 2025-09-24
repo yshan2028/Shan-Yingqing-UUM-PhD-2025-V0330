@@ -1,0 +1,101 @@
+# IDE文件
+.idea
+.vscode
+*.swp
+*.swo
+
+# GitHub相关
+.github
+
+# Git文件本身
+.gitignore
+
+# 数据库文件
+*.db
+data/
+
+# 日志文件
+*.log
+logs/
+
+# 临时文件
+*.tmp
+*.temp
+
+# Go编译文件
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go测试文件
+*.test
+*.out
+
+# Go依赖
+vendor/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.env
+
+# Docker
+.dockerignore
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Fabric生成的文件
+channel-artifacts/*.tx
+channel-artifacts/*.block
+crypto-config/
+*.tar.gz
+
+# 配置文件中的敏感信息
+config/secrets/
+*.key
+*.pem
+*.crt
+*.csr
+*.bcf
+*.toc
+*.xml
+*.aux
+*.app
+# LaTeX编译生成的文件
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+*.ind
+*.ilg
+*.idx
+*.lof
+*.lot
+*.dvi
+*.pdf
+*.ps
+*.eps
+*.bbl   

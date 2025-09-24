@@ -1,0 +1,786 @@
+The copyright © of this thesis belongs to its rightful author and/or other copyright
+owner. Copies can be accessed and downloaded for non-commercial or learning
+purposes without any charge and permission. The thesis cannot be reproduced or
+quoted as a whole without the permission from its rightful owner. No alteration or
+changes in format is allowed without permission from its rightful owner.
+
+ENHANCED HARRIS’S HAWK ALGORITHM FOR
+CONTINUOUS MULTI-OBJECTIVE OPTIMIZATION
+PROBLEMS
+
+SHAYMAH AKRAM YASEAR
+
+DOCTOR OF PHILOSOPHY
+UNIVERSITI UTARA MALAYSIA
+2020
+
+Table of Contents
+Permission to Use......................................................................................................... ii
+Abstrak ........................................................................................................................ iii
+Abstract ....................................................................................................................... iv
+Acknowledgement........................................................................................................ v
+Table of Contents ........................................................................................................ vi
+List of Tables............................................................................................................... xi
+List of Figures ........................................................................................................... xiv
+List of Abbreviations................................................................................................ xvii
+List of Appendices .................................................................................................... xix
+CHAPTER ONE INTRODUCTION ....................................................................... 1
+1.1 Problem Statement ................................................................................................. 7
+1.2 Research Questions .............................................................................................. 15
+1.3 Research Objectives ............................................................................................. 15
+1.4 Significance of the Research ................................................................................ 16
+1.5 Scope and Limitations of the Research ................................................................ 16
+1.6 Thesis Organization ............................................................................................. 18
+CHAPTER TWO LITERATURE REVIEW ........................................................ 19
+2.1 Introduction .......................................................................................................... 19
+2.2 Multi-objective Optimization ............................................................................... 19
+2.2.1 Classification of Multi-Objective Optimization Methods ......................... 20
+2.2.2 Reference Point Approach ......................................................................... 26
+2.2.3 Metaheuristic Method ................................................................................ 28
+2.3 Swarm Intelligence-based Metaheuristic ............................................................. 31
+2.3.1 MOSI-based Metaheuristics....................................................................... 39
+2.3.2 Reference Point-based MOSI Optimization Algorithm ............................. 47
+vi
+
+2.3.3 Reference point-based Harris’s Hawk Multi-objective optimizer ............. 52
+2.4 Population Update Strategy in MOSI-based Metaheuristics ............................... 55
+2.5 Classification of parameters adjustment strategies .............................................. 60
+2.6 Parameters adjustment strategies in MOSI-based metaheuristics ........................ 63
+2.7 Classification of initial population generator methods ........................................ 67
+2.7.1 Randomness ............................................................................................... 68
+2.7.2 Compositionality ........................................................................................ 71
+2.7.3 Generality ................................................................................................... 72
+2.8 Initial Population Generator methods in MOSI-based Metaheuristics ................ 73
+2.9 Multi-objective Benchmark Optimization Problems ........................................... 80
+2.9.1 Test functions ............................................................................................. 80
+2.9.2 Real-world problem ................................................................................... 83
+2.10 Performance Metric for MOO ............................................................................ 85
+2.11 Summary ............................................................................................................ 86
+CHAPTER THREE RESEARCH METHODOLOGY ........................................ 88
+3.1 Introduction .......................................................................................................... 88
+3.2 Research Framework ............................................................................................ 88
+3.3 Proposing an Improved Population Update Strategy of Hawks........................... 91
+3.4 Proposing an Improved Parameter Adjustment Strategy ..................................... 91
+3.5 Proposing an Improved Initial Population Generator Method ............................. 92
+3.6 Performance Evaluation of the 2S-ENDSHHMO Algorithm .............................. 92
+3.7 Multi-Objective Optimization Problem ............................................................... 93
+3.7.1 ZDT Test Problems .................................................................................... 93
+3.7.2 DTLZ Test Problems ................................................................................. 96
+3.8 Application Domain ........................................................................................... 100
+3.8.1 Significant of Engineering Applications .................................................. 101
+3.8.2 Engineering multi-objective optimization problem ................................. 102
+3.8.3 Welded Beam Design Problem ................................................................ 105
+3.8.4 Four-bar Truss Design Problem ............................................................... 107
+3.8.5 Optimal Power Flow ................................................................................ 109
+3.9 Performance Measure......................................................................................... 115
+vii
+
+3.9.1 Performance Metrics ................................................................................ 116
+3.9.2 Statistical Measure ................................................................................... 119
+3.9.3 Comparison with Other Algorithms......................................................... 120
+3.10 Summary .......................................................................................................... 121
+CHAPTER FOUR DEVELOPMENT OF TWO-STEP ENHANCED HARRIS’S
+HAWK MULTI-OBJECTIVE OPTIMIZER ..................................................... 122
+4.1 Introduction ........................................................................................................ 122
+4.2 Harris’s Hawk Multi-Objective Optimizer Algorithm....................................... 122
+4.3 Two-step Enhanced Non-dominated Sorting Harris’s Hawk Multi-objective
+Optimizer.................................................................................................................. 125
+4.4 Population Update Strategy ............................................................................... 126
+4.4.1 Population Update Strategy in HHMO .................................................... 126
+4.4.2 Proposed population update strategy ....................................................... 127
+4.5 Parameter Adjustment Strategy.......................................................................... 139
+4.5.1 Parameter Adjustment Strategy in HHMO .............................................. 140
+4.5.2 Improved Parameter Adjustment Strategy ............................................... 141
+4.6 Initial Population Generator Method in HHMO ................................................ 145
+4.6.1 Initial Population Generator Method in HHMO ...................................... 146
+4.6.2 Proposed Two-step Initial Population Generator Method ....................... 147
+4.7 Summary ............................................................................................................ 156
+CHAPTER FIVE PERFORMANCE EVALUATION OF THE TWO-STEP
+ENHANCED NON-DOMINATED SORTING HARRIS’S HAWK MULTI
+OBJECTIVE OPTIMIZER .................................................................................. 158
+5.1 Introduction ........................................................................................................ 158
+5.2 Experiment Design ............................................................................................. 159
+5.3 Experimental design of test problems ................................................................ 161
+5.4 Results of Integrating the Proposed Population Update Strategy with HHMO
+Algorithm ................................................................................................................. 162
+5.5 Results of Integrating the Proposed Parameter Adjustment Strategy with HHMO
+Algorithm ................................................................................................................. 165
+viii
+
+5.6 Results of Integrating Proposed Two-step Initial Population Generator Method
+with HHMO Algorithm ............................................................................................ 168
+5.6.1 Comparing the Two-step Initial Population Generator and Random Number
+Generator Methods ........................................................................................... 168
+5.6.2 Comparing the Two-Step Initial Population Generator and OBL Methods
+.......................................................................................................................... 170
+5.6.3 Comparing the Two-Step Initial Population Generator Method and Sobol
+Sequence ........................................................................................................... 172
+5.6.4 Comparing the Two-Step Initial Population Generator Method and LHS
+Sequence ........................................................................................................... 173
+5.6.5 Comparing the Two-Step Initial Population Generator Method and
+Hammersley Sequence ...................................................................................... 175
+5.7 Comparison of the Performance of 2S-ENDSHHMO with MOSI-Based
+Algorithms ............................................................................................................... 176
+5.8 Engineering Applications ................................................................................... 191
+5.9 Experimental Design for Engineering problems ................................................ 191
+5.9.1 Welded Beam Optimization Problem ...................................................... 192
+5.9.2 Four-Bar Truss Design Optimization Problem ........................................ 195
+5.9.3 Optimal Power Flow Optimization Problem ........................................... 197
+5.9.4 Overall results of the engineering problems ............................................ 200
+5.10 Solutions Correspond to the Extreme Points ................................................... 201
+5.10.1 Welded Beam Design MOP ................................................................... 201
+5.10.2 Four-bar Truss ........................................................................................ 206
+5.10.3 Optimal Power Flow .............................................................................. 210
+5.11 Select a Compromise Solution from the Pareto Set ......................................... 214
+5.11.1 Grey Relation Analysis .......................................................................... 215
+5.11.2 Welded Beam Design ............................................................................ 216
+5.11.3 Four-Bar Truss Design ........................................................................... 219
+5.11.4 Optimal Power Flow .............................................................................. 220
+5.11.5 The Compromise Solutions of the Engineering MOPs.......................... 223
+5.12 Summary .......................................................................................................... 227
+ix
+
+CHAPTER SIX CONCLUSION AND FUTURE WORKS ............................... 228
+6.1 Research Contributions ...................................................................................... 231
+6.2 Limitation and Future Work............................................................................... 232
+REFERENCES ....................................................................................................... 235
+
+x
+
+List of Tables
+Table 2.1 Summary of the MOSI-based metaheuristics ............................................ 44
+Table 2.2 Summary of the population update strategy in MOSI-based algorithms .. 58
+Table 2.3 Parameters adjustment strategies in MOSI-based algorithms.................... 65
+Table 2.4 Summary of initial population generator methods in MOSI and single
+objective-based metaheuristics................................................................................... 76
+Table 2.5 Test functions used in evaluating the performance of MOSI-based
+algorithms................................................................................................................... 82
+Table 2.6 Summary of engineering applications........................................................ 83
+Table 3.1 Characteristics of engineering MOPs ...................................................... 103
+Table 5.1 Settings of reference points ...................................................................... 161
+Table 5.2 Parameter settings of optimization algorithms ....................................... 162
+Table 5.3 Mean, SD, best and worst R-IGD and R-HV values of non-dominated
+solutions, obtained by using HHMO and NDSHHMO algorithms ......................... 163
+Table 5.4 Mean, SD, best and worst R-IGD and R-HV values of non-dominated
+solutions, obtained by using HHMO and EHHMO algorithms ............................... 165
+Table 5.5 Mean, SD, best and worst R-IGD and R-HV values of non-dominated
+solutions obtained by using HHMO and 2S-HHMO algorithms ............................. 169
+Table 5.6 Mean, SD, best and worst R-IGD and R-HV values of non-dominated
+solutions obtained by using OBL-HHMO and 2S-HHMO algorithms .................... 171
+Table 5.7 Mean, SD, best and worst R-IGD and R-HV values of non-dominated
+solutions obtained by using Sobol-HHMO and 2S-HHMO algorithms .................. 172
+Table 5.8 Mean, SD, best and worst R-IGD and R-HV values of non-dominated
+solutions obtained by using LHS-HHMO and 2S-HHMO algorithms .................... 173
+Table 5.9 Mean, SD, best and worst R-IGD and R-HV values of non-dominated
+solutions obtained by using Hammersley-HHMO and 2S-HHMO algorithms ....... 175
+Table 5.10 ZDT and DTLZ2 MOPs results based on the mean R-IGD, R-HV and
+epsilon values ........................................................................................................... 180
+Table 5.11 Summary of the performance metrics, parameters configurations and MOPs
+based on each publication ........................................................................................ 182
+xi
+
+Table 5.12 2S-ENDSHHMO vs. MOGWO in solving UF1, UF2, UF3, UF4, UF5,
+UF6, UF7, UF8, UF9 and UF10 MOPs ................................................................... 182
+Table 5.13 2S-ENDSHHMO vs. MOGOA in solving UF1, UF2, UF3, UF4, UF5, UF6,
+UF7, UF8, UF9 and UF10 MOPs ............................................................................ 183
+Table 5.14 2S-ENDSHHMO vs. NSABC in solving UF1, UF2, UF3, UF4, UF5, UF6,
+UF7, UF8, UF9 and UF10 MOPs ............................................................................ 185
+Table 5.15 2S-ENDSHHMO vs. MOSSA in solving UF1, UF2, UF3, UF4, UF5, UF6,
+UF7, UF8, UF9 and UF10 MOPs ............................................................................ 185
+Table 5.16 2S-ENDSHHMO vs. MODA in solving the ZDT1, ZDT2, ZDT3 MOPs
+.................................................................................................................................. 186
+Table 5.17 2S-ENDSHHMO vs. R-NSGA-II in solving the ZDT1, ZDT2, ZDT3,
+ZDT4, ZDT6, DTLZ2 DTLZ4, DTLZ5 and DTLZ6 MOPs ................................... 186
+Table 5.18
+
+p-values of the Wilcoxon rank sum test on R-IGD,R-HV and epsilon
+
+values of 2S-ENDSHHMO and other algorithms .................................................... 189
+Table 5.19 Parameter settings of the optimization algorithms ................................. 192
+Table 5.20 Mean, SD, best and worst R-IGD and R-HV values of non-dominated
+solutions, obtained by 2S-ENDSHHMO and MOGWO, MOGOA, MODA, MOSSA,
+NSABC, NSGSA and R-NSGA-II algorithms, in solving welded beam optimization
+problem .................................................................................................................... 194
+Table 5.21 Mean, SD, best and worst R-IGD and R-HV values of non-dominated
+solutions, obtained by 2S-ENDSHHMO and MOGWO, MOGOA, MODA, MOSSA,
+NSABC, NSGSA and R-NSGA-II algorithms, in solving four-bar truss optimization
+problem .................................................................................................................... 196
+Table 5.22 Mean, SD, best and worst R-IGD and R-HV values of non-dominated
+solutions, obtained by 2S-ENDSHHMO and MOGWO, MOGOA, MODA, MOSSA,
+NSABC, NSGSA and R-NSGA-II algorithms, in solving OPF optimization problem
+.................................................................................................................................. 199
+Table 5.23 GRA of selected compromise solutions obtained by using 2SENDSHHMO, MOGWO, MOGOA, MODA, MOSSA, NSGSA, NSABC and RNSGA-II algorithms in solving welded beam problem ........................................... 217
+xii
+
+Table 5.24 Decision variables corresponding to compromise solution, obtained by
+using 2S-ENDSHHMO, MOGWO, MOGOA, MODA, MOSSA, NSGSA, NSABC
+and R-NSGA-II algorithms in solving welded beam problem ................................ 217
+Table 5.25 GRA of selected compromise solutions obtained by using 2SENDSHHMO, MOGWO, MOGOA, MODA, MOSSA, NSGSA, NSABC and RNSGA-II algorithms in solving four-bar truss problem ........................................... 219
+Table 5.26 Decision variables corresponding to the compromise solution, obtained by
+using 2S-ENDSHHMO, MOGWO, MOGOA, MODA, MOSSA, NSGSA, NSABC
+and R-NSGA-II algorithms in solving four-bar truss problem ................................ 219
+Table 5.27 GRA of selected compromise solutions obtained by using 2SENDSHHMO, MOGWO, MOGOA, MODA, MOSSA, NSGSA, NSABC and RNSGA-II algorithms in solving OPF problem ......................................................... 220
+Table 5.28 Decision variables corresponding to the compromise solution, obtained by
+using 2S-ENDSHHMO, MOGWO, MOGOA, MODA, MOSSA, NSGSA, NSABC
+and R-NSGA-II algorithms in solving OPF problem .............................................. 221
+
+xiii
+
+List of Figures
+Figure 2.1. Classification of multi-objective optimization approaches ..................... 21
+Figure 2.2. Geometric interpretation of the weighted-sum method with convex MOP
+.................................................................................................................................... 22
+Figure 2.3. Non-convex MOP .................................................................................... 22
+Figure 2.4. Reference point approach ........................................................................ 27
+Figure 2.5. Classification of metaheuristics ............................................................... 28
+Figure 2.6. Chronology of SI-based metaheuristics ................................................... 32
+Figure 2.7. Non-dominated objective vectors: (a) evenly distributed across the whole
+Pareto front; (b) clustered near a reference point (near the region of interest) .......... 47
+Figure 2.8. Global taxonomy of parameter setting .................................................... 61
+Figure 2.9. Taxonomy of population initialization methods ..................................... 67
+Figure 2.10. Comparison of various low discrepancy quasi-random sequences ....... 71
+Figure 3.1. Main Research Processes ......................................................................... 89
+Figure 3.2. Research Framework ............................................................................... 90
+Figure 3.3. Performance evaluation stage .................................................................. 93
+Figure 3.4.Two views of the true Pareto front of ZDT family ................................... 96
+Figure 3.5.Two views of the true Pareto front of DTLZ family family ..................... 99
+Figure 3.6. Multi-objective optimization procedures for a design MOP ................. 105
+Figure 3.7. Schematic of welded beam MOP family .............................................. 106
+Figure 3.8. Schematic of the four-bar truss MOP family......................................... 108
+Figure 3.9. IEEE 30-bus system............................................................................... 113
+Figure 3.10. Flowchart of R-metric calculation ...................................................... 116
+Figure 3.11. Hyper-volume indicator for a set of non-dominated solutions with respect
+to the reference point ............................................................................................... 118
+Figure 4.1. Flowchart of HHMO algorithm ............................................................ 123
+Figure 4.2. Main steps of 2S-ENDSHHMO algorithm ............................................ 125
+Figure 4.3. Proposed population update strategy ..................................................... 128
+Figure 4.4. Flush-and-ambush tactic: the prey finds temporary refuge or cover ..... 129
+Figure 4.5. Proposed flush-and-ambush movement strategy ................................... 131
+xiv
+
+Figure 4.6. Direction of hawk based on the value of A. If A < 1, a hawk moves toward
+a prey; If A > 1, a hawk moves far away from a prey position. .............................. 132
+Figure 4.7. Dividing a population into four levels of front (F1, F2, F3, F4) by the nondominated sorting approach ..................................................................................... 134
+Figure 4.8. Concept of non-dominated sorting approach ......................................... 135
+Figure 4.9. Drawback of the crowding distance approach ...................................... 137
+Figure 4.10. Original and proposed improved parameter adjustment strategies...... 143
+Figure 4.11. Original and proposed parameter adjustment strategies with respect to A
+value. ........................................................................................................................ 144
+Figure 4.12. Sampling using random number generator method ............................. 146
+Figure 4.13. High level flowchart of the proposed two-step initial generator methods
+.................................................................................................................................. 148
+Figure 4.14. Concept of OBL in one dimension ...................................................... 149
+Figure 4.15. Partial OBL in the 2S-ENDSHHMO algorithm .................................. 151
+Figure 4.16. Pseudo code of the two-step initial population generator method ....... 153
+Figure 4.17. Pseudo code of the 2S-ENDSHHMO optimization algorithm ............ 154
+Figure 4.18. Divide the population of hawks into groups based on the number of
+reference points ........................................................................................................ 154
+Figure 4.19. Main steps of selection procedure ....................................................... 155
+Figure 4.20. Main steps of Select_Leaders procedure ............................................. 156
+Figure 5.1. Main phases of the experiment .............................................................. 160
+Figure 5.2. Summary of mean R-IGD and R-HV values of obtained solutions, for both
+HHMO and NDSHHMO algorithms ....................................................................... 164
+Figure 5.3. Summary of mean R-IGD and R-HV values of obtained solutions, for both
+HHMO and EHHMO algorithms ............................................................................. 168
+Figure 5.4. Average of R-IGD, R-HV and epsilon ranks obtained by the 2SENDSHHMO, MOGWO, MOGOA, MODA, MOSSA, NSGSA, NSABC and RNSGA-II algorithms, in solving MOPs.................................................................... 178
+Figure 5.5. Optimization phases of the welded beam design MOP ......................... 193
+Figure 5.6. Optimization phases of the four-bar truss design MOP ........................ 195
+Figure 5.7. Optimization phases of the OPF design MOP ....................................... 198
+xv
+
+Figure 5.8. Average of R-IGD and R-HV ranks obtained by the 2S-ENDSHHMO,
+MOGWO, MOGOA, MODA, MOSSA, NSGSA, NSABC and R-NSGA-II
+algorithms, in solving welded beam, four-bar truss and OPF optimization problems
+.................................................................................................................................. 200
+Figure 5.9. Solutions correspond to extreme points obtained by HHMO, MOGWO,
+MOGOA, MODA, MOSSA, NSGSA and NSABC and R-NSGA-II algorithms in
+solving welded beam MOP. ..................................................................................... 205
+Figure 5.10. Solutions correspond to extreme points obtained by HHMO, MOGWO,
+MOGOA, MODA, MOSSA, NSGSA and NSABC and R-NSGA-II algorithms in
+solving four-bar truss MOP...................................................................................... 209
+Figure 5.11. Solutions correspond to extreme points obtained by HHMO, MOGWO,
+MOGOA, MODA, MOSSA, NSGSA and NSABC and R-NSGA-II algorithms in
+solving OPF MOP. ................................................................................................... 213
+Figure 5.12. Compromise solutions obtained by HHMO, MOGWO, MOGOA,
+MODA, MOSSA, NSGSA and NSABC and R-NSGA-II algorithms in solving welded
+beam MOP. .............................................................................................................. 223
+Figure 5.13. Compromise solutions obtained by HHMO, MOGWO, MOGOA,
+MODA, MOSSA, NSGSA and NSABC and R-NSGA-II algorithms in solving fourbar truss MOP .......................................................................................................... 224
+Figure 5.14. Compromise solutions obtained by HHMO, MOGWO, MOGOA,
+MODA, MOSSA, NSGSA and NSABC and R-NSGA-II algorithms in solving OPF
+MOP. ........................................................................................................................ 225
+
+xvi
+
+List of Abbreviations
+ABC
+BA
+DM
+EA
+EHHMO
+2S-ENDSHHMO
+ES
+FA
+GA
+GOA
+GRA
+GRC
+GRG
+GSA
+GWO
+HHMO
+HHO
+HV
+IGD
+LHS
+MOABC
+MOBA
+MODA
+MOFA
+MOGOA
+MOGSA
+MOGWO
+MOO
+MOP
+MOPSO
+MOSI
+MOSSA
+MOWOA
+NDSHHMO
+NSABC
+
+Artificial bee colony
+Bat algorithm
+Decision maker
+Evolutionary algorithm
+Enhanced Harris’s hawk multi-objective optimizer
+Enhanced non-dominated sorting Harris’s hawk multiobjective optimizer
+Evolutionary strategy
+Firefly algorithm
+Genetic algorithm
+Grasshopper optimization algorithm
+Grey relational analysis
+Grey relational coefficient
+Grey relational grades
+Gravitational search algorithm
+Grey wolf optimizer
+Harris’s hawk multi-objective optimizer
+Harris’s hawk optimization
+Hypervolume
+Inverted generational distance
+Latin hypercube sampling
+Multi-objective artificial bee colony
+Multi-objective bat algorithm
+Multi-objective dragonfly
+Multi-objective firefly algorithm
+Multi-objective grasshopper optimization algorithm
+Multi-objective gravitational search algorithm
+Multi-objective grey wolf optimizer
+Multi-objective optimization
+Multi-objective optimization problem
+Multi-objective particle swarm optimization
+Multi-objective swarm intelligence-based
+Multi-objective salp swarm algorithm
+Multi-objective whale optimization algorithm
+Non-dominated sorting Harris’s hawk multi-objective
+optimizer
+Non-dominated sorting artificial bee colony
+xvii
+
+NSGA-II
+NSGSA
+OBL
+OPF
+PD
+PSO
+QRNG
+RNG
+SD
+SI
+SOP
+
+Non-dominated sorting genetic algorithm
+Dominated sorting gravitational search algorithm
+Opposition-based learning
+Optimal power flow
+Pure diversity
+Particle swarm optimization
+Quasi-random generators
+Random number generator
+Standard deviation
+Swarm intelligence
+Single-objective problem
+
+xviii
+
+List of Appendices
+FORMULATIONS AND CHARACTERISTICS OF THE
+BENCHMARK FUNCTIONS .............................................................................. 263
+A.1 Formulations and Characteristics of The ZDT family. ..................................... 263
+DISTRIBUTION OF THE NON-DOMINATED SOLUTIONS
+OBTAINED BY MOSI-BASED ALGORITHMS .............................................. 265
+B.1: The distribution of the approximated Pareto front obtained by using 2SENDSHHMO, HHMO, MOGWO, MOGOA, MODA, MOSSA, NSGSA, NSABC
+and R-NSGA-II in solving the test functions ........................................................... 265
+B.2: The results of HHMO, 2S-HHMO, OBL-HHMO, Sobol-HHMO, LHS-HHMO
+and Hammersley-HHMO algorithms in solving test functions................................ 274
+THE RESULTS OF SOLVING TEST FUNCTION OBTAINED
+BY USING MOSI-BASED ALGORITHMS ....................................................... 276
+C.1: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the ZDT1
+problem .................................................................................................................... 276
+C.2: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the ZDT2
+problem .................................................................................................................... 276
+C.3: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the ZDT3
+problem .................................................................................................................... 277
+C.4: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the ZDT4
+problem .................................................................................................................... 277
+C.5: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the ZDT6
+problem .................................................................................................................... 278
+C.6: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the DTLZ2
+with three objective problem.................................................................................... 279
+C.7: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the DTLZ2
+with five objective problem ..................................................................................... 279
+C.8: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the DTLZ2
+with 10 objective problem........................................................................................ 280
+xix
+
+C.9: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the DTLZ4
+problem .................................................................................................................... 280
+C.10: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the DTLZ5
+problem .................................................................................................................... 281
+C.11: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the DTLZ6
+problem .................................................................................................................... 282
+C.12: Mean, SD, best, worst R-IGD, R-HV and epsilon values in solving the DTLZ7
+problem .................................................................................................................... 282
+SOLUTIONS CORRESPONDING TO THE EXTREME
+POINTS OBTAINED BY EACH ALGORITHM IN SOLVING
+ENGINEERING MOPS ........................................................................................ 284
+D.1: Decision variables corresponding to extreme points, obtained by using 2SENDSHHMO algorithm in solving welded beam MOP .......................................... 284
+D.2: Decision variables corresponding to extreme points, obtained by using HHMO
+algorithm in solving welded beam MOP ................................................................. 284
+D.3: Decision variables corresponding to extreme points, obtained by using MOGWO
+algorithm in solving welded beam MOP ................................................................. 284
+D.4: Decision variables corresponding to extreme points, obtained by using MOGOA
+algorithm in solving welded beam MOP ................................................................. 284
+D.5: Decision variables corresponding to extreme points, obtained by using MODA
+algorithm in solving welded beam MOP ................................................................. 284
+D.6: Decision variables corresponding to extreme points, obtained by using MOSSA
+algorithm in solving welded beam MOP ................................................................. 284
+D.7: Decision variables corresponding to extreme points, obtained by using NSGSA
+algorithm in solving welded beam MOP ................................................................. 285
+D.8: Decision variables corresponding to extreme points, obtained by using NSABC
+algorithm in solving welded beam MOP ................................................................. 285
+D.9: Decision variables corresponding to extreme points, obtained by using R-NSGAII algorithm in solving welded beam MOP .............................................................. 285
+D.10: Decision variables corresponding to extreme points, obtained by using 2SENDSHHMO algorithm in solving four-bar truss MOP ......................................... 285
+xx
+
+D.11: Decision variables corresponding to extreme points, obtained by using HHMO
+algorithm in solving four-bar truss MOP ................................................................. 285
+D.12: Decision variables corresponding to extreme points, obtained by using
+MOGWO algorithm in solving four-bar truss MOP ................................................ 285
+D.13: Decision variables corresponding to extreme points, obtained by using MOGOA
+algorithm in solving four-bar truss MOP ................................................................. 285
+D.14: Decision variables corresponding to extreme points, obtained by using MODA
+algorithm in solving four-bar truss MOP ................................................................. 286
+D.15: Decision variables corresponding to extreme points, obtained by using MOSSA
+algorithm in solving four-bar truss MOP ................................................................. 286
+D.16: Decision variables corresponding to extreme points, obtained by using NSGSA
+algorithm in solving four-bar truss MOP ................................................................. 286
+D.17: Decision variables corresponding to extreme points, obtained by using NSABC
+algorithm in solving four-bar truss MOP ................................................................. 286
+D.18: Decision variables corresponding to extreme points, obtained by using RNSGA-II algorithm in solving four-bar truss MOP ................................................. 286
+D.19: Control variables corresponding to extreme points, obtained by using 2SENDSHHMO algorithm in solving OPF MOP........................................................ 286
+D.20: Control variables corresponding to extreme points, obtained by using HHMO
+algorithm in solving OPF MOP ............................................................................... 287
+D.21: Control variables corresponding to extreme points, obtained by using MOGWO
+algorithm in solving OPF MOP ............................................................................... 288
+D.22: Control variables corresponding to extreme points, obtained by using MOGOA
+algorithm in solving OPF MOP ............................................................................... 288
+D.23: Control variables corresponding to extreme points, obtained by using MODA
+algorithm in solving OPF MOP ............................................................................... 289
+D.24: Control variables corresponding to extreme points, obtained by using MOSSA
+algorithm in solving OPF MOP ............................................................................... 289
+D.25: Control variables corresponding to extreme points, obtained by using NSGSA
+algorithm in solving OPF MOP ............................................................................... 290
+xxi
+
+D.26: Control variables corresponding to extreme points, obtained by using NSABC
+algorithm in solving OPF MOP ............................................................................... 291
+D.27: Control variables corresponding to extreme points, obtained by using R-NSGAII algorithm in solving OPF MOP............................................................................ 291
+GREY RELATIONAL ANALYSIS ............................................ 293
+GRA of the non-dominated solutions obtained by 2S-ENDSHHMO in solving welded
+beam multi-objective optimization problem ............................................................ 293
+
+xxii
+
+CHAPTER ONE
+INTRODUCTION
+Researchers in several scientific and technical fields often face problems of increasing
+complexity. Most of these problems are NP-Completes (a non-polynomial problem),
+in which the search space for solutions grows exponentially with the dimensions of the
+problem. These problems can be formulated as an optimization problem. Solving an
+optimization problem consists of finding a set of possible combinations for decision
+variables (parameters) that provides the best possible performance for a system. The
+best solution is determined according to the evaluation criteria given by an objective
+function (Andréasson, Evgrafov, & Patriksson, 2005; Talbi, 2009).
+
+Based on the type of decision variables in the search space, the optimization problem
+can be classified as continuous, discrete (integer), or mixed (Talbi, 2009). To solve an
+optimization problem, a wide range of optimization methods have been proposed
+(Kheiri, 2018; Li & Zheng, 2017; Pardo, Möller, Neunert, Winkler, & Buchli, 2016).
+These methods can be classified into two categories: exact and approximate methods
+(Talbi, 2009).
+
+The exact methods guarantee obtaining the optimal solution; however, they require a
+very long computation time, which exponentially increases with the size of the
+problem (Kuo & Zulvia, 2015; Lu et al., 2020). Furthermore, the scope of these
+methods is limited to certain types of problems. For example, linear programming is
+only applicable for the optimization of continuous problems whose cost function and
+1
+
+constraints are linear in nature (Momoh, 2015). The application of a simplified linear
+model for solving a nonlinear problem gives optimal results for the model but, often,
+does not reflect the real problem. The well-known Branch & Bound (B&B) method
+(Land & Doig, 1960) depends entirely on the type of optimization problem (Torbaghan
+& Gibescu, 2017). Furthermore, the algorithm cannot find the global optimum within
+a reasonable time. These are two examples of recognized conventional optimization
+methods that can only be used for certain types of problems. In addition, they are
+difficult to adapt from one problem to another; so, their development can be long and
+laborious. There is, therefore, a large family of problems difficult to optimize via exact
+methods. In this case, the use of methods that offer a good quality solution in a
+reasonable time, are required.
+
+Various approximate methods have been proposed to overcome the limitations of exact
+methods. In contrast to conventional exact optimization algorithms, the approximate
+methods, without guaranteeing the optimum, can provide a feasible solution in a
+reasonable time (Lu et al., 2020). The approximate solutions can be achieved by using
+heuristics or metaheuristics methods. The heuristic methods require knowledge of the
+problem and are designed for a particular problem (Sörensen, Sevaux, & Glover,
+2018). Therefore, these methods are not general enough to be effective. On the other
+hand, metaheuristics are general optimization methods applicable to solve different
+optimization problems (Sörensen et al., 2018; Stojanović, Brajević, Stanimirović,
+Kazakovtsev, & Zdravev, 2017). In contrast to exact and heuristic methods,
+metaheuristics apply a stochastic approach to find a feasible solution among randomly
+2
+
+generated variables. The goal is to escape from local optima (minima or maxima) to
+find better solutions for an optimization problem, where the number of local optima
+exponentially increase by increasing the dimensions, of an optimization problem.
+
+Metaheuristics are simple to implement practically and they have proven their
+efficiency in solving optimization problems in different fields such as, operations
+research (Li et al., 2020), engineering (Dede, Grzywiński, & Venkata Rao, 2020;
+Sayed, Darwish, & Hassanien, 2018) and healthcare (Tsai, Chiang, Ksentini, & Chen,
+2016). These algorithms are very flexible, and they have the ability to deal with
+problems with objective functions of different properties. The strong point of
+metaheuristics is that it does not require a detailed knowledge of the problem, one can
+represent it by a black-box carrying entries (the variables) and outputs (according to
+the objective functions) (Talbi, 2009; Tamura & Gallagher, 2019). This only requires
+manipulation of the inputs, reading the outputs, and manipulating the inputs again in
+order to improve the outputs.
+
+Based on the number of solutions handled in the search space, metaheuristics can be
+classified into a single-solution (trajectory)-based and population-based metaheuristics
+(Blum & Roli, 2003a). Single-solution metaheuristics begin with a single initial
+solution and the search moves from a solution to a neighbouring solution, constructing
+a trajectory in the search space. Single solution-based methods include, essentially, the
+simulated annealing algorithm (Kirkpatrick, Gelatt, & Vecchi, 1983), tabu search
+(Glover, 1989), greedy randomized adaptive search procedure (Feo & Resende, 1989),
+3
+
+variable neighbourhood search (Hansen & Mladenović, 2018), iterated local search
+(Lourenço, Martin, & Stützle, 2019), and their variants .
+
+Contrary to the single-solution-based algorithms, population-based algorithms start
+with a set of potential solutions, which improve with iterations. Under this category,
+there are two main classes, namely, evolutionary algorithms (EAs) which are derived
+from evaluation by natural selection theory (Darwin, 1859), such as genetic algorithms
+(GAs) (Holland, 1973) and swarm intelligence (SI) algorithms which are developed
+based on the SI theory (Beni & Wang, 1993). The algorithms under SI class are
+composed of simple agents (individuals), which interact with each other and with their
+environment following simple rules. In general, SI algorithms, in the same way as EAs,
+come from mimicking the biological or physical phenomena, so-called nature-inspired
+metaheuristics (Boussaïd, Lepagnot, & Siarry, 2013). Several SI-based metaheuristics
+have been proposed and they have shown superior skills in solving various
+optimization problems, such as, ant colony optimization (Dorigo, 1992), particle
+swarm optimization (PSO) (Kennedy & Eberhar, 1995), firefly algorithm (FA)
+(Yang, 2009), bat algorithm (BA) (Yang, 2010c), artificial bee colony (ABC)
+(Karaboga, 2005), and Grey wolf optimizer (GWO) (Mirjalili, Mirjalili, & Lewis,
+2014).
+
+The SI-based metaheuristics have been proposed to deal with single-objective
+problems (SOPs), where the goal is minimizing/maximizing a single criterion
+(objective), such as cost minimization. However, in real-world applications, usually
+4
+
+optimization problems tend to integrate several simultaneous criteria. This requires,
+finding a compromise. In this case, the optimal solution is no longer a single solution,
+but a set of non-dominated solutions. The problem with multiple objectives is known
+as the multi-objective optimization problem (MOP). Solving a MOP commonly called
+a multi-objective optimization (MOO), is to calculate a set of non-dominated solutions,
+known as the Pareto front.
+
+To solve a MOP, several multi-objective SI-based (MOSI-based) metaheuristics have
+been proposed. In general, the MOSI-based algorithm extends a single objective
+optimization algorithm to solve MOPs. Most of the MOSI-based algorithms integrate
+a single objective optimization algorithm with a MOO approach to handle multiple
+objectives, such as MOPSO Coello and Lechuga (2002), Akbari, Hedayatzadeh,
+Ziarati, and Hassanizadeh (2012), Yang (2013), Yang (2012a) and Mirjalili, Saremi,
+Mirjalili, and Coelho (2016).
+
+Metaheuristics, in principle, are based on the notion of exploitation and exploration.
+Exploration refers to the process of examining different regions in the search space
+and finding better potential solutions (Blum & Roli, 2003b). On the other hand,
+exploitation is the process of improving the best solutions found during the exploration
+process, with the aim of finding higher quality solutions (Blum & Roli, 2003b). One
+of the challenges in the implementation of metaheuristics is finding a balanced tradeoff between exploration and exploitation which, otherwise, leads to poor convergence
+(Blum & Roli, 2003b).
+5
+
+In the population-based metaheuristics, there are three components that affect the
+convergence, exploration, and exploitation of an optimization algorithm. These
+components are generation of a new population of solutions, parameters configuration
+(Huang, Li, & Yao, 2019) and initial population of candidate solutions (Poles, Fu, &
+Rigoni, 2009; Talbi, 2013; Tu, Chen, & Liu, 2019).
+
+The population updated strategy plays an important role in determining the quality of
+next generation (new candidate solutions). An inefficient positions update strategy will
+lead to the algorithm falling into local optima with a loss of population diversity, which
+leads to poor convergence toward the Pareto front (Tu et al., 2019).
+
+In metaheuristics, parameter configuration directly affects the processes of exploring
+and exploiting the search space, which determines the quality of the final solution.
+Therefore, it is necessary to understand the most promising configuration that should
+be used (Eiben, Michalewicz, Schoenauer, & Smith, 2007; Karafotias, Hoogendoorn,
+& Eiben, 2015; Parpinelli, Plichoski, Da Silva, & Narloch, 2019). Improper parameters
+create the risk of being easily trapped in local optima, due to loss of population
+diversity, which leads to premature convergence (Barbosa & Senne, 2017; Emary,
+Zawbaa, & Grosan, 2017; Yan, Xu, & Yun, 2019; Yang, Deb, Hanne, & He, 2019).
+
+The generation of the initial population also has an impact on the quality of the final
+solutions, in terms of convergence and diversity (Tu et al., 2019). If the initial
+6
+
+population is not well distributed in the search space, this will lead to a loss of
+population diversity and poor convergence toward the Pareto front (Tu et al., 2019).
+
+Furthermore, the ultima goal of MOO algorithms is to help the decision maker (DM)
+to find the most satisfactory solutions, rather than all Pareto optimal solutions (Li,
+Chen, Min, & Yao, 2018a; Thiele, Miettinen, Korhonen, & Molina, 2009; Yang, Li,
+Deutz, Back, & Emmerich, 2016). However, most MOSI-based optimization
+algorithms try to approximate the whole Pareto front and return a set of non-dominated
+solutions, which are evenly distributed across the whole Pareto front. In real situations,
+different regions of the Pareto front could be more preferred than others, and some
+regions could not be interesting at all. Therefore, the main drawbacks of the approach
+used by these algorithms are spending time in exploring undesired solutions and
+difficulties for the DM in determining the most preferred solution among huge
+numbers of non-dominated solutions (Li et al., 2018a). To overcome these limitations,
+the preference of DM is combined with the search process, to guide the search to the
+region of greatest interest to the DM. This helps to improve optimization efficiency
+and reduce computational cost (Li et al., 2018a; Thiele et al., 2009; Yang et al., 2016).
+
+1.1 Problem Statement
+Several reference point-based MOSI-based algorithms have been proposed by
+integrating the preference information, represented by reference points with the search
+process (Allmendinger, Li, & Branke, 2008; Carrese & Li, 2015; DeBruyne & Kaur,
+2016; Wickramasinghe & Li, 2008). The reference point is determined by the DM and
+7
+
+are used to guide the search process toward a preferred region (Li et al., 2018a; Thiele
+et al., 2009; Yang et al., 2016). Therefore, these algorithms inherit the advantages of
+preference approach in terms of effectively finding the most satisfactory solutions and
+this can help in reducing the computational cost (Liu, Wang, Feng, Huang, & Jiao,
+2016; Mohammadi, Omidvar, & Li, 2012).
+
+To the best of the author’s knowledge, the current reference-point-based algorithms
+extended the standard PSO algorithm (Kennedy & Eberhar, 1995) to handle multiple
+objectives (Allmendinger et al., 2008; Carrese & Li, 2015; DeBruyne & Kaur, 2016;
+Wickramasinghe & Li, 2008). Furthermore, the reference point-based MOPSO
+algorithms inherit the disadvantages of PSO algorithm in terms of falling into local
+optima due to loss of population diversity which leads to premature convergence
+(Asih, Sopha, & Kriptaniadewa, 2017; Neumann, Gao, Doerr, Neumann, & Wagner,
+2018; Ni & Deng, 2014; Xu, Wu, & Jiang, 2015).
+
+In DeBruyne and Kaur (2016) another reference point-based multi-objective
+optimization algorithm has been proposed, which is called Harris’s hawk multiobjective optimizer (HHMO). This algorithm is inspired by the hunting behaviour of
+the Harris’s hawk in nature (Bednarz, 1988; Dawson, 1988). This algorithm has a few
+parameters and it inherits the advantages of preference-based approaches in terms of
+effectively finding the most satisfactory solutions and this can help in reducing the
+computational cost (DeBruyne & Kaur, 2016).
+
+8
+
+The HHMO algorithm was developed based on the mathematical model of the
+MOGWO and GWO algorithm (DeBruyne & Kaur, 2016). Therefore, it inherits its
+advantages and disadvantages. The GWO has several parameters, easy to use, flexible,
+scalable, and has a special capability to escape out of local optima (Faris, Aljarah, AlBetar, & Mirjalili, 2018). The MOGWO has been successfully applied to solve
+different MOPs (Mirjalili & Dong, 2020) and has showed superior performance
+compare to other well-known MOSI-based algorithms, such as, MOPSO (Ni, Wang,
+Tang, & Wei, 2019; Xia et al., 2019; Zhao et al., 2020). However, in the MOGWO,
+the obtained solutions are evenly distributed across the Pareto front. Therefore, the
+HHMO can be considered as an improved version of MOGWO, in which it guides the
+search process toward a preferred region (Jakubovski Filho, Ferreira, & Vergilio,
+2019; Li et al., 2018a). Based on that, the HHMO algorithm (DeBruyne & Kaur, 2016)
+is of special interest for this work.
+
+The main problem that effects the performance of the MOSI-based metaheristics is the
+premature convergence, which caused by the improper balance between exploration
+and exploitation processes (Aguiar e Oliveira Junior, 2016). In general, this problem
+arises when every individual in the population is located at a sub-optimal area of the
+search space from which they cannot escape (Bhattacharya, 2016). After a local
+optimum is found, all individuals in the region that are attracted to it lose interest in
+optimization (Blum & Roli, 2003a). In other words, if the population is too similar, all
+individuals will be trapped at a Pareto local optimum set, which leads to premature
+
+9
+
+convergence (Cheng, Chen, Fleming, Yang, & Gan, 2017; Hancer, Xue, Zhang,
+Karaboga, & Akay, 2018; Khan & Li, 2017; Zhang, Zheng, Cheng, Qiu, & Jin, 2018).
+
+Some of the studies on the MOSI-based algorithms, overcame the problem of
+premature convergence by proposing different position update and parameter
+adjustment strategies (Chen, Qian, Zhang, & Sun, 2019; Wei, Li, Fan, Sun, & Hu,
+2018; Wei, Li, & Fan, 2019; Yang & Ji, 2016; Yu, Wang, & Xiao, 2020). However,
+these studies overlook the impact of initial population on the performance of the
+algorithm. They used the traditional RNG method to initialize the population of
+candidate solutions, which leads to the premature convergence problem.
+
+Other studies overcame the problem of premature convergence, by proposing
+parameter adjustment strategies to control the exploration and exploitation and
+prevent premature convergence (Mohamed, El-Gaafary, Mohamed, & Hemeida, 2016;
+Zellagui, Hassan, & Abdelaziz, 2017 ). However, these studies used same position
+update strategies of the standard single objective optimization algorithm and
+traditional RNG method to initialize the population of solutions.
+
+A number of studies have tried to prevent the premature convergence by improving
+the position update of strategy of the algorithm (Du, Wang, Hao, Niu, & Yang, 2019;
+Liu, Li, Kong, & Huang, 2019; Lv, Zhao, Wang, & Fan, 2019 ; Mellal & Zio, 2019).
+However, these studies did not take in consideration the parameters configuration and
+used RNG method to initialize the population.
+10
+
+Most of the MOSI-based algorithm used the traditional random number generator
+(RNG) to initialize the population of candidate solutions (Chen et al., 2019; DeBruyne
+& Kaur, 2016; J. Liu et al., 2019; Lv et al., 2019; Wei et al., 2018; Wei et al., 2019;
+Yang & Ji, 2016; Yu et al., 2020). However, with this method it is difficult to ensure
+the diversity of the initial population (Jana, Das, & Sil, 2018), which affects the search
+process of the algorithm to a certain extent (Altinoz, Yilmaz, & Weber, 2014) and
+leads to premature convergence (Digehsara, Chegini, Bagheri, & Roknsaraei, 2020;
+Jana et al., 2018; Poles et al., 2009).
+
+Although HHMO algorithm inherits the advantages of preference approach and GWO
+algorithm, it has limitations that degrade its performance, especially in solving
+complex MOPs, resulting in poor approximation for the Pareto front of a MOP. In the
+HHMO algorithm, the positions of hawk represent candidate solutions for a MOPs.
+The new position of hawks is updated based on the average positions of the three
+leaders (DeBruyne & Kaur, 2016). These leaders represent the first, second and third
+best solutions in the search space and the positions of other hawks are not considered
+in updating the position of hawks in the search space (Guo, Wang, Zhu, Guo, & Xie,
+2020; Long, Jiao, Liang, & Tang, 2018; Long et al., 2019). This indicates a lack of
+sharing the information between the hawks in the population.
+
+In this case, the HHMO algorithm will not be able to escape from local optima of the
+Pareto front, due to the loss of population diversity, especially, in solving complex
+MOPs (Guo et al., 2020; Long et al., 2018; Long et al., 2019). This, in turn, leads to
+11
+
+

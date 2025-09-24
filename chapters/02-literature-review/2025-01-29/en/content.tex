@@ -1,0 +1,814 @@
+\chapter{Literature Review}\label{ch:review}
+
+
+\section{Overview}
+The rapid development of e-commerce has not only driven the growth of the global digital economy but also brought serious challenges in data privacy protection. When platforms process large amounts of sensitive data (such as user identity information, payment records, and order details), traditional centralized storage and security mechanisms are prone to single points of failure and data breaches in high-concurrency transactions and multi-party collaboration scenarios \citep{kawase_internet_2019}. Meanwhile, regulations such as \ac{GDPR}, \ac{CCPA}, and \ac{PIPL} have imposed strict requirements on data transparency, user rights, and cross-border data transfers \citep{shaikh_blockchain_2018, dakic_protection_2024}.
+
+Existing privacy protection technologies mainly fall into two categories: one is based on encryption technologies, such as symmetric encryption, asymmetric encryption, \ac{HE}, \ac{ZKPs}, secret sharing, and hash technologies \citep{zou_examining_2020}; the other is through distributed storage and data integrity verification to ensure data security, where \ac{Blockchain} primarily relies on its built-in hash algorithms to achieve immutability and dynamic access control \citep{yang_review_2023}. However, these technologies have obvious limitations in practical applications: although \ac{HE} can enable computations on ciphertext, its computational complexity makes it difficult to meet the demands of high-concurrency transactions; \ac{ZKPs} may introduce excessive latency in high-frequency trading environments; traditional secret sharing schemes lack dynamic reconstruction and verification mechanisms; while \ac{Blockchain} faces performance and scalability challenges \citep{mcdonald_annoying_2021, cheng_efficient_2018}.
+
+Based on these research gaps, this study proposes a \ac{DVSS-PPA}, aiming to achieve high-concurrency data storage and secure access control in distributed environments by integrating the advantages of secret sharing, \ac{ZKPs}, and hash-based distributed storage technologies. The following sections will analyze the technological development history, e-commerce privacy requirements, and current technological status, clarifying the shortcomings in current research and providing theoretical basis and practical background for the \ac{DVSS-PPA} scheme.
+
+
+\section{History of Privacy Protection}\label{sec:privacy-protection-history}
+The development of privacy protection technology has evolved from basic communication security to distributed dynamic encryption technology. This section divides this evolution into three main stages and analyzes the technical characteristics, application focus, and limitations of each stage (Figure~\ref{fig:privacy_advancements}).
+
+\subsection{Early Stage (20th Century)}\label{subsec:(20)}
+Research in the 20th century mainly focused on communication anonymity and basic encryption technologies. In 1981, \citet{chaum_untraceable_1981} proposed the concept of Mix Networks, achieving communication anonymity through multi-layer encryption and random routing, opening the exploration of anonymous communication. Subsequently, technologies such as \ac{PKI} and digital signatures gradually matured, providing the foundation for online identity verification \citep{kesterson_digital_1997, goos_subjective_1998}.
+
+The main focuses of privacy protection during this stage were: (1) communication content confidentiality, implemented through symmetric encryption algorithms such as DES and later \ac{AES} \citep{sanchez-avila_rijndael_2001}; (2) identity anonymity, ensured through mix networks and anonymous proxies \citep{reiter_crowds_1998}; (3) data integrity, verified using hash functions and digital signature technologies \citep{nist_digital_1992}. However, these technologies were primarily applied to specific fields such as military and finance, and mostly relied on centralized infrastructures, making it difficult to address privacy challenges in later large-scale distributed environments \citep{wolfe_cryptography_2000}.
+
+\subsection{Transition Stage (2010s)}\label{subsec:(2010)}
+Entering the 2010s, with the rise of big data, cloud computing, and artificial intelligence, data volume grew exponentially, and privacy issues became increasingly complex. \citet{yee_towards_2010} pointed out that the rapid proliferation of online services led to significantly increased user privacy risks, and traditional communication encryption was no longer sufficient to ensure data security throughout its lifecycle. This stage gradually introduced more advanced privacy protection technologies while continuing to use traditional symmetric encryption (such as \ac{AES}) and asymmetric encryption (such as \ac{RSA}):
+
+\begin{enumerate}
+    \item \textbf{\ac{HE}}: \citet{liu_privacy_2023} noted that \ac{HE} supports direct computation on encrypted data, making privacy protection during data processing possible, but its computational overhead is significant, affecting application effectiveness in high-concurrency scenarios.
+
+    \item \textbf{\ac{SMPC}}: Based on the research of \citet{yee_towards_2010}, \ac{SMPC} was applied during this stage, allowing multiple parties to jointly compute functions without revealing their inputs, effectively addressing privacy risks in online services.
+
+    \item \textbf{\ac{DP}}: To protect individual privacy in big data analysis processes, \ac{DP} methods were developed, adding noise to statistical query results to prevent sensitive information leakage \citep{bandara_privacy_2019}.
+
+    \item \textbf{\ac{ZKPs}}: \citet{wicker_privacy-aware_2011} proposed that \ac{ZKPs} could verify specific attributes without revealing sensitive data, which has been applied to online payment and identity verification scenarios.
+\end{enumerate}
+
+However, due to the continued use of centralized storage architectures, systems in this stage still had obvious limitations in addressing single points of failure and dispersing data control \citep{weber_digital_2015}. Additionally, the performance overhead of advanced cryptographic technologies (such as \ac{HE} and \ac{ZKPs}) made them difficult to apply to high-concurrency scenarios \citep{mcdonald_annoying_2021}.
+
+\subsection{Contemporary Stage (2020s)}\label{subsec:(2020)}
+Since the 2020s, the implementation of global privacy regulations (such as \ac{GDPR}, \ac{CCPA}, and \ac{PIPL}) has prompted privacy protection technology to transition toward distributed and dynamic directions. \ac{Blockchain} has been introduced into the data protection field due to its decentralization and hash-based integrity verification advantages, while new technologies such as \ac{DSS} (e.g., \ac{DVSS-PPA}) have emerged to address data storage and access control challenges in high-concurrency environments \citep{weber_digital_2015, beghaeiraveri_broadcast_2020}. Technological innovations in the contemporary stage mainly include:
+
+\begin{enumerate}
+    \item \textbf{\ac{Blockchain} Privacy Technologies}: \ac{Blockchain} combined with encryption technologies enhances transaction privacy protection through mechanisms like \ac{ZKPs}, with its application value and challenges widely reviewed by \citet{yang_review_2023}.
+
+    \item \textbf{\ac{DVSS-PPA}}: The broadcast \ac{DVSS-PPA} scheme proposed by \citet{beghaeiraveri_broadcast_2020} allows dynamic adjustment of participants and secret updates without relying on trusted third parties, enhancing system flexibility and security.
+
+    \item \textbf{\ac{DID}}: With increasing user awareness of privacy rights, decentralized identity management has become a new trend, supporting minimal information disclosure and selective verification \citep{xu_new_2021}.
+
+    \item \textbf{\ac{TEE}}: Hardware-isolated secure computing environments have gradually become an important means of protecting \ac{SmartContracts} privacy \citep{cheng_efficient_2018}.
+\end{enumerate}
+
+However, regarding \ac{Blockchain}'s limitations in transaction throughput and cross-chain interoperability, significant challenges remain in practical applications: (1) \ac{Blockchain} privacy technologies face trade-offs between performance and transparency \citep{yang_review_2023}; (2) verification efficiency of \ac{DSS} in high-concurrency environments needs improvement \citep{pilaram_efficient_2020}; (3) decentralized technologies increase system complexity and operational costs \citep{mcdonald_annoying_2021}.
+
+\begin{landscape}
+    \begin{figure}[htbp]
+        \centering
+        \caption{Advancements History in Privacy Protection Research}
+        \label{fig:privacy_advancements}
+
+        \begin{tikzpicture}[every node/.style={font=\scriptsize, align=center}, >=stealth]
+
+            % 最左侧标题：将 x 坐标从 -1 改为 -0.5
+            \node[anchor=east] at (-0.5,3) {\textbf{Era}};
+            \node[anchor=east] at (-0.5,2.2) {\textbf{Background}};
+            \node[anchor=east] at (-0.5,0) {\textbf{Year}};
+            \node[anchor=east] at (-0.5,-3) {\textbf{Creation}};
+
+            % 第一行：Era（向右偏移）
+            \node[draw, dashed, fill=white, minimum width=2cm, anchor=west] (era1) at (1,3) {20th Century};
+            \node[draw, fill=yellow!50, minimum width=17cm, anchor=west] (era2) at (3.5,3) {2010s};
+            \node[draw, fill=green!50, minimum width=2cm, anchor=west] (era3) at (21,3) {2020s};
+
+            % 第二行：背景信息
+            \node at (1.5,2.2) {Early Privacy Concepts};
+            \node at (13.5,2.2) {Big Data and AI Challenges};
+            \node at (22,2.2) {\ac{DSS} Advances};
+
+            % 第三行：Year（右移）
+            \node[draw, rectangle, minimum width=2cm, anchor=west] (year1) at (1,0) {1981};
+            \node[draw, rectangle, minimum width=2cm, anchor=west] (year2) at (3.5,0) {2010};
+            \node[draw, rectangle, minimum width=2cm, anchor=west] (year3) at (6,0) {2011};
+            \node[draw, rectangle, minimum width=2cm, anchor=west] (year4) at (8.5,0) {2012};
+            \node[draw, rectangle, minimum width=2cm, anchor=west] (year5) at (11,0) {2013};
+            \node[draw, rectangle, minimum width=2cm, anchor=west] (year6) at (13.5,0) {2015};
+            \node[draw, rectangle, minimum width=2cm, anchor=west] (year7) at (16,0) {2018};
+            \node[draw, rectangle, minimum width=2cm, anchor=west] (year8) at (18.5,0) {2019};
+            \node[draw, rectangle, minimum width=2cm, anchor=west] (year9) at (21,0) {2020};
+
+            % 时间轴（右移）
+            \draw[thick, ->] (1,-1.5) -- (23,-1.5) node[right] {Time};
+
+            % 第四行：Creation（右移）
+            \node[draw, rectangle, fill=yellow!50, minimum width=2cm, text width=2cm, minimum height=1.5cm, anchor=center, align=center] (event1) at (2,-3) {Untraceable Email \\ \citep{chaum_untraceable_1981}};
+            \node[draw, rectangle, fill=yellow!50, minimum width=2cm, text width=2cm, minimum height=1.5cm, anchor=center, align=center] (event2) at (4.5,-3) {E-Services Privacy \\ \citep{yee_towards_2010}};
+            \node[draw, rectangle, fill=yellow!50, minimum width=2cm, text width=2cm, minimum height=1.5cm, anchor=center, align=center] (event3) at (7,-3) {Privacy-Aware Design \\ \citep{wicker_privacy-aware_2011}};
+            \node[draw, rectangle, fill=yellow!50, minimum width=2cm, text width=2cm, minimum height=1.5cm, anchor=center, align=center] (event4) at (9.5,-3) {Patient Privacy \\ \citep{huang_research_2012}};
+            \node[draw, rectangle, fill=yellow!50, minimum width=2cm, text width=2cm, minimum height=1.5cm, anchor=center, align=center] (event5) at (12,-3) {Big Data Risks \\ \citep{friedewald_technology_2013}};
+            \node[draw, rectangle, fill=yellow!50, minimum width=2cm, text width=2cm, minimum height=1.5cm, anchor=center, align=center] (event6) at (14.5,-3) {Digital Future \\ \citep{weber_digital_2015}};
+            \node[draw, rectangle, fill=yellow!50, minimum width=2cm, text width=2cm, minimum height=1.5cm, anchor=center, align=center] (event7) at (17,-3) {Nudges Privacy \\ \citep{acquisti_nudges_2018}};
+            \node[draw, rectangle, fill=yellow!50, minimum width=2cm, text width=2cm, minimum height=1.5cm, anchor=center, align=center] (event8) at (19.5,-3) {Video Surveillance \\ \citep{asghar_visual_2019}};
+            \node[draw, rectangle, fill=green!50, minimum width=2cm, text width=2cm, minimum height=1.5cm, anchor=center, align=center] (event9) at (22,-3) {\ac{DSS} \\ \citep{beghaeiraveri_broadcast_2020}};
+
+            % 连接 Year 和 Creation（右移）
+            \draw[dashed, ->] (year1.south) -- ++(0,-1.5) -- (2,-2.2);
+            \draw[dashed, ->] (year2.south) -- ++(0,-1.5) -- (4.5,-2.2);
+            \draw[dashed, ->] (year3.south) -- ++(0,-1.5) -- (7,-2.2);
+            \draw[dashed, ->] (year4.south) -- ++(0,-1.5) -- (9.5,-2.2);
+            \draw[dashed, ->] (year5.south) -- ++(0,-1.5) -- (12,-2.2);
+            \draw[dashed, ->] (year6.south) -- ++(0,-1.5) -- (14.5,-2.2);
+            \draw[dashed, ->] (year7.south) -- ++(0,-1.5) -- (17,-2.2);
+            \draw[dashed, ->] (year8.south) -- ++(0,-1.5) -- (19.5,-2.2);
+            \draw[dashed, ->] (year9.south) -- ++(0,-1.5) -- (22,-2.2);
+
+        \end{tikzpicture}
+
+    \end{figure}
+\end{landscape}
+
+Figure~\ref{fig:privacy_advancements} visually demonstrates the evolution of privacy protection technologies: the early stage mainly solved communication anonymity and basic encryption problems; the transition stage, against the background of big data and artificial intelligence, extended privacy protection technologies to payment processing, data storage, and access control; the contemporary stage, driven by regulations and distributed storage needs, has prompted researchers to explore \ac{Blockchain} and dynamic encryption technologies (such as \ac{DVSS-PPA}). This evolution provides a historical perspective for analyzing the technological gaps in data storage privacy protection in current e-commerce.
+
+
+\section{Privacy Protection in E-commerce}\label{sec:ecommerce-privacy}
+As the scale and business models of e-commerce platforms continuously evolve, their privacy protection issues become increasingly complex. Platforms not only face pressure from high-concurrency transactions but also need to address challenges from cross-organizational data sharing and strict regulatory compliance. This section analyzes privacy protection needs and limitations of existing solutions in the e-commerce environment from three perspectives: data characteristics, regulatory requirements, and technical challenges.
+
+\subsection{Data Privacy Protection Background}
+E-commerce platforms process large amounts of sensitive data daily, including \ac{PII}, payment details, order records, and logistics information \citep{arora_data_2023}. Data breaches can lead to security incidents such as identity theft, account takeover, and credit card fraud, with long-term impacts on corporate reputation and user trust. Meanwhile, regulations such as \ac{GDPR}, \ac{CCPA}, and \ac{PIPL} have imposed strict requirements on data collection, storage, and cross-border transmission \citep{shaikh_blockchain_2018,dakic_protection_2024}.
+
+Current research primarily focuses on privacy compliance, encrypted storage, access control, and data minimization strategies \citep{guan_achieving_2021}. For example, \citet{guan_achieving_2021} proposed using \ac{Blockchain} and \ac{ZKPs} to implement end-to-end encryption to reduce payment data breach risks; \citet{bandara_privacy_2019} suggested adopting data minimization measures at the data collection stage to prevent excessive collection of sensitive information; while for protecting logistics data, decentralized storage and fine-grained access control technologies have shown high protective effectiveness \citep{itok_dwi_kurniawan_importance_2024}.
+
+Table~\ref{tab:privacy_research} summarizes the main research achievements in the field of e-commerce privacy protection in recent years, showing the risks faced by different data types and corresponding protection strategies.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Classification of e-commerce sensitive data and privacy protection measures}
+    \label{tab:privacy_research}
+    \begin{tabular}{p{0.2\textwidth}p{0.3\textwidth}p{0.4\textwidth}}
+        \toprule
+        \textbf{Data Type}    & \textbf{Potential Risks}                                     & \textbf{Existing Protection Technologies and Limitations}                                                                                                                                                                                          \\
+        \midrule
+        \ac{PII}              & Account takeover, social engineering attacks, identity theft & Access control, encrypted storage, multi-factor authentication; \citet{dakic_protection_2024} research shows 70\% of platforms have experienced \ac{PII} leakage, with only 37\% implementing end-to-end encryption \citep{shaikh_blockchain_2018} \\
+        \midrule
+
+        Payment data          & Transaction information leakage, credit card fraud           & End-to-end encryption, \ac{ZKPs}, distributed storage; \citet{dornadula_credit_2019} analysis indicates cross-channel payments and third-party processing are major risk points, \ac{HE} performance is insufficient \citep{liu_privacy_2023}      \\
+        \midrule
+
+        Order records         & Behavioral data misuse, targeted advertising                 & Data minimization, privacy-preserving computation; \citet{jin_how_2022} experiments prove anonymized data still has an 87\% probability of being re-identified, access control has limited effectiveness in multi-party sharing environments       \\
+        \midrule
+
+        Logistics information & Real-time location tracking, courier detail exposure         & Access control, data sharding; \citet{singh_crumbled_2024} points out that cross-enterprise data sharing increases leakage risks, role-based access control lacks flexibility \citep{wang_enabling_2023}                                           \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Data breaches can lead to security incidents such as identity theft, account takeover, and credit card fraud, with long-term impacts on corporate reputation and user trust. Recent research has mainly focused on privacy compliance, encrypted storage, access control, and data minimization strategies \citep{guan_achieving_2021}. However, facing increasingly complex e-commerce ecosystems, existing protection schemes struggle to balance data sharing and privacy protection in multi-party collaborative environments, high-concurrency transaction scenarios place extremely high demands on encryption performance, and the diverse protection needs of different data types are difficult to meet through a single technology \citep{bandara_privacy_2019, jia_consumer_2024, li_data_2023}.
+
+\subsection{E-commerce Privacy Requirements and Regulations}
+In recent years, governments have successively introduced strict data privacy protection regulations that set clear requirements for data processing by e-commerce platforms. Table~\ref{tab:privacy_regulations} summarizes the core requirements of major privacy regulations and their impact on e-commerce.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Comparison of e-commerce data privacy regulations}
+    \label{tab:privacy_regulations}
+    \begin{tabular}{p{0.2\textwidth}p{0.3\textwidth}p{0.4\textwidth}}
+        \toprule
+        \textbf{Regulation} & \textbf{Core Requirements}                                                                      & \textbf{Impact on E-commerce and Technical Challenges}                                                                                                                                                                        \\
+        \midrule
+        \ac{GDPR}           & Grants users rights to access, delete, and transfer personal data; limits data processing scope & "Right to be forgotten" conflicts with immutable storage technologies (like basic \ac{Blockchain}), increasing technical architecture complexity \citep{calzada_citizens_2022}              \\
+        \midrule
+
+        \ac{CCPA}           & Allows users to refuse data sharing; requires transparency in data use by companies    & "Data portability" and "do not track" clauses require more granular data isolation and access control, creating technical tension with high-performance transaction processing needs \citep{bukaty_california_2019} \\
+        \midrule
+
+        \ac{PIPL}           & Regulates cross-border data flows; promotes data localization                                   & "Data localization" requirements pose challenges for multinational platforms, requiring redesign of global data architectures; over 80\% of companies face technology-regulation mismatch issues \citep{dhar_california_2021} \\
+        \midrule
+
+        \ac{PCI-DSS}        & Prohibits storage of complete credit card numbers; requires end-to-end encryption           & Contradiction between payment data encryption and distributed responsibility in multi-party payment processes; interface security inconsistency is a major challenge \citep{singh_crumbled_2024}                \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Various stages of e-commerce transactions involve large amounts of sensitive data, and data security is crucial for platform operations and user trust. While regulations provide clear operational frameworks for businesses, companies must develop layered privacy protection strategies to balance business needs with regulatory compliance due to the varying risks faced by different data types. \citet{dhar_california_2021}, through a study of 245 multinational e-commerce companies, found that over 80\% of companies face technological architecture and regulatory requirement mismatches when implementing compliance measures. Particularly in terms of data deletion, data portability, and cross-border transfer restrictions, existing technical solutions often struggle to meet regulatory requirements while ensuring security. For example, traditional encrypted storage can protect data confidentiality but struggles to support selective deletion; while \ac{Blockchain}'s immutability, though beneficial for data integrity assurance, conflicts with requirements such as the "right to be forgotten" \citep{calzada_citizens_2022}.
+
+\subsection{Existing Privacy Protection Technologies}
+In response to e-commerce privacy protection needs, academia and industry have proposed various technical solutions. However, these solutions still have obvious limitations when addressing high-concurrency, multi-party collaboration in distributed environments. Table~\ref{tab:privacy_techniques} compares the characteristics of major encryption and privacy protection technologies and their application limitations in e-commerce.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Research on common encryption and privacy technologies}
+    \label{tab:privacy_techniques}
+    \begin{tabular}{p{0.18\textwidth}p{0.15\textwidth}p{0.25\textwidth}p{0.33\textwidth}}
+        \toprule
+        \textbf{Technology Type} & \textbf{Typical Algorithms}    & \textbf{Core Functions}                                                                             & \textbf{E-commerce Application Limitations}                                                                                                                                                                            \\
+        \midrule
+        Symmetric Encryption     & \ac{AES}, ChaCha20             & Efficient data encryption, processing several GB of data per second \citep{george_comparative_2021}      & Key management complexity increases exponentially with the number of participants, difficult to implement fine-grained access control \citep{wang_privacy-protection_2024}                   \\
+        \midrule
+
+        Asymmetric Encryption    & \ac{RSA}, ECC                  & Secure key exchange and identity authentication \citep{archana_enhanced_2024}             & High computational overhead becomes a performance bottleneck in high-concurrency scenarios, especially on resource-constrained devices \citep{khamesra_data_2024}                              \\
+        \midrule
+
+        \ac{HE}                  & \ac{PHE}, \ac{FHE}             & Supports computation on ciphertext, protecting data processing privacy \citep{liu_privacy_2023}              & Low computational efficiency, significant performance overhead for complex operations, real-time data processing latency difficult to meet user experience requirements \citep{chen_application_2020}                     \\
+        \midrule
+
+        \ac{ZKPs}                & \ac{zk-SNARKs}, \ac{zk-STARKs} & Verifies attributes without revealing data content \citep{saroop_blockchain-based_2024} & Computationally complex proof generation leads to noticeable delays in high-frequency transaction environments, trusted setup requirements increase system complexity \citep{wang_blockchain_2021, zhuo_research_2024} \\
+        \midrule
+
+        Secret Sharing           & \ac{SSS}                       & Distributes storage risk, improves data availability \citep{cheng_efficient_2018}           & Traditional schemes lack share verification mechanisms, difficult to detect malicious participants; static participant sets limit applications in dynamic business environments \citep{liu_privacy_2023}                    \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+In recent years, data privacy protection in e-commerce has mainly relied on traditional cryptography-based technologies. \citet{george_comparative_2021}'s performance evaluation shows that \ac{AES}-256 can achieve throughput of several GB per second on commercial hardware, meeting the requirements of most e-commerce applications, but \citet{wang_privacy-protection_2024} points out that in scenarios with more than 20 partners, the complexity of traditional key management schemes increases significantly. The optimized ECC scheme proposed by \citet{archana_enhanced_2024}, though reducing key generation time by about 40\%, still remains a performance bottleneck in high-concurrency scenarios according to \citet{khamesra_data_2024}. Regarding \ac{HE}, \citet{liu_privacy_2023}'s evaluation found that partial homomorphic encryption performs well for aggregation calculations, but complex operational overhead remains significant, making it difficult to meet real-time processing requirements \citep{chen_application_2020}. While \ac{ZKPs} can verify data validity without revealing sensitive information, \citet{wang_blockchain_2021}'s tests show that their computational complexity remains high, potentially causing noticeable delays. Traditional secret sharing schemes provide data security, but \citet{cheng_efficient_2018} points out they lack share verification mechanisms, making it difficult to detect invalid shares provided by malicious participants.
+
+Overall, single technologies have limitations in addressing data encryption, transmission, and access control in high-concurrency distributed storage environments, and current research tends toward integrating multiple approaches to seek a balance between security, performance, and compliance.
+
+\subsection{Distributed Storage Solutions}\label{subsec:blockchain-privacy-layers}
+In e-commerce scenarios, requirements for multi-party collaboration, dynamic access control, and immutable auditing have led researchers to introduce \ac{Blockchain} technology. It should be specifically noted that the \ac{Blockchain} technology discussed in this paper mainly refers to its ability to use built-in hash algorithms to achieve data integrity protection and dynamic access control, rather than traditional encryption and decryption operations. Through decentralized storage, consensus mechanisms, and \ac{SmartContracts}, \ac{Blockchain} can build a multi-layered privacy protection system, providing data integrity verification and access control for distributed storage \citep{liu_privacy_2023,saroop_blockchain-based_2024}.
+
+Figure~\ref{fig:blockchain-privacy-framework} shows the layered structure of a \ac{Blockchain}-based distributed storage and dynamic access control system, with main modules including:
+\begin{enumerate}
+    \item \textbf{Transaction Privacy Protection}: Uses technologies such as \ac{zk-SNARKs}, \ac{zk-STARKs}, Ring Signatures, Stealth Addresses, and \ac{HE} to achieve anonymization of transaction parties and transaction data;
+    \item \textbf{\ac{SmartContracts} Privacy Protection}: Reduces the risk of sensitive data leakage during \ac{SmartContracts} execution through \ac{SMPC} and privacy contracts, as well as \ac{TEE};
+    \item \textbf{Data Storage Privacy Protection}: Combines sharded storage, \ac{DVSS-PPA}, and zero-knowledge storage technologies to achieve data encryption, integrity verification, and secure access in distributed environments; this module is the core focus of this research;
+    \item \textbf{Account and Identity Privacy Protection}: Adopts \ac{DID} and \ac{VC} to provide low-information disclosure identity management for users;
+    \item \textbf{Regulatory and Compliance Privacy Protection}: Constructs regulatable privacy and revocable privacy mechanisms to meet the audit and data deletion requirements of regulations such as \ac{GDPR} and \ac{PIPL}.
+\end{enumerate}
+
+\begin{landscape}
+    \begin{figure}[htbp]
+        \centering
+        \begin{tikzpicture}[
+            edge from parent fork down,
+            level distance=2.8cm,
+            sibling distance=4.5cm,
+            every node/.style={draw, rectangle, rounded corners, fill=blue!5, text width=3.5cm, align=center, minimum height=1cm, font=\footnotesize},
+            main/.style={fill=blue!15, font=\bfseries\footnotesize, text width=4cm, align=center},
+            highlight/.style={fill=red!10, draw=red, text=red, thick}
+        ]
+
+% Main node
+            \node[main] {\ac{Blockchain} Privacy Protection Technologies}
+            child { node {Transaction Privacy Protection} }
+            child { node {\ac{SmartContracts} Privacy Protection} }
+            child { node {Data Storage Privacy Protection}
+            child { node {Sharded Storage} }
+            child { node[highlight] {\ac{DVSS})}
+            child { node[highlight] {Based on \ac{SSS}} }
+            child { node[highlight] {Dynamic Threshold Adjustment} }
+            }
+            child { node {\ac{TEE} Storage} }
+            child { node {Zero-Knowledge Storage} }
+            }
+            child { node {Account and Identity Privacy Protection} }
+            child { node {Regulatory and Compliance Privacy Protection} };
+
+        \end{tikzpicture}
+        \caption{Blockchain Privacy Protection Technology Framework}
+        \label{fig:blockchain-privacy-framework}
+    \end{figure}
+\end{landscape}
+
+
+
+However, \citet{yang_review_2023} found through evaluation that current \ac{Blockchain} technology faces challenges such as limited throughput (tens to hundreds of transactions per second) and high storage costs. More critically, \ac{Blockchain}'s immutability fundamentally conflicts with the \("\)right to be forgotten\("\) required by regulations such as \ac{GDPR} \citep{politou_blockchain_2019}. Additionally, \citet{karame_towards_2021}'s research shows that while \ac{Blockchain} privacy technologies can effectively prevent transaction correlation analysis, they also bring performance and scalability challenges.
+
+Overall, this section systematically reviews privacy requirements and relevant regulations in e-commerce, as well as traditional encryption and distributed storage protection technologies, clearly pointing out the technological gaps in current research: (1) difficulty balancing performance and security, especially in resource-constrained devices and high-frequency transaction scenarios; (2) insufficient dynamic participant management and verification mechanisms, making it difficult to adapt to the complex and changing business collaboration needs of e-commerce; (3) potential conflicts between technology and regulatory requirements, increasing the difficulty of compliance implementation. These shortcomings lay the theoretical foundation and technical requirements for this paper's proposed \ac{DVSS-PPA}, which aims to provide an innovative solution for high-concurrency distributed data storage and access control in e-commerce platforms by integrating the advantages of secret sharing, \ac{ZKPs}, and hash-based distributed storage technologies.
+
+
+\section{Comparison of Privacy Protection Technologies}
+
+As the scale and complexity of e-commerce transactions continue to expand, the challenges in user privacy protection become increasingly prominent. Under multiple demands for real-time performance, data security, and high-concurrency processing, existing privacy protection technologies struggle to independently satisfy the complex requirements of e-commerce scenarios. This section systematically compares common privacy protection technologies, including symmetric encryption, asymmetric encryption, \ac{HE}, \ac{ZKPs}, \ac{Blockchain}, and \ac{SSS}, across three dimensions: technological principles, application characteristics, and limitations, providing a theoretical foundation for subsequent research.
+
+\subsection{Symmetric and Asymmetric Encryption}
+
+\ac{AES}, as the most widely applied symmetric encryption algorithm, is renowned for its efficient encryption and decryption speeds, making it suitable for data storage, order information transmission, and logistics security in e-commerce \citep{wang_privacy-protection_2024, george_comparative_2021}. The performance evaluation by \citet{george_comparative_2021} shows that \ac{AES}-256 can achieve throughput of several gigabytes per second on commercial hardware, meeting the requirements of most e-commerce applications. However, its main challenge lies in the security and complexity of key management---once a key is compromised, all encrypted data will be exposed \citep{jiang_research_2022}. Particularly in distributed storage environments, the synchronization and distribution of \ac{AES} keys add additional complexity, requiring integration with other technologies to ensure data integrity and key security \citep{yang_blockchain-based_2024}.
+
+In contrast, \ac{RSA} relies on public-private key encryption mechanisms to provide stronger security guarantees in identity authentication and secure key exchange \citep{khamesra_data_2024}. \citet{archana_enhanced_2024} empirically demonstrated that \ac{RSA} can significantly enhance transaction security in \ac{Blockchain}-integrated e-commerce systems, particularly in resisting man-in-the-middle attacks. However, due to its dependence on large integer modular exponentiation, its computational complexity is much higher than symmetric encryption, potentially becoming a performance bottleneck in high-concurrency transaction environments \citep{zhuo_research_2024}. Tests by \citet{khamesra_data_2024} indicate that the processing capacity of asymmetric algorithms in high-concurrency scenarios is typically only about one-tenth that of symmetric encryption.
+
+To address the limitations of single encryption schemes, hybrid encryption approaches have become a common choice for e-commerce platforms. These approaches use \ac{RSA} for secure session key exchange, followed by \ac{AES} for encrypting and decrypting large volumes of data, thus balancing security and computational efficiency \citep{liu_privacy_2023}. For example, the framework proposed by \citet{raj_blockchain_2024} applies hybrid encryption in payment environments, ensuring transaction security while effectively controlling computational overhead. However, even with hybrid approaches, key management in high-frequency transaction and distributed storage environments remains a significant challenge.
+
+\subsection{Homomorphic Encryption}
+
+The unique value of \ac{HE} lies in allowing direct computation on ciphertext without decryption, making it an ideal choice for encrypted search, personalized recommendations, and privacy-preserving computation \citep{chen_application_2020}. \ac{HE} is mainly divided into \ac{FHE}, which supports arbitrary operations, and \ac{PHE}, which only supports specific operations (such as addition or multiplication).
+
+Through systematic evaluation, \citet{liu_privacy_2023} found that although \ac{FHE} has theoretical complete computational capability and high-level privacy protection features, its enormous computational overhead makes it practically unacceptable in real-time applications. Experimental data shows that even the most optimized \ac{FHE} implementation is 3-4 orders of magnitude slower than plaintext operations \citep{pang_privacy-preserving_2021}. In comparison, \ac{PHE} provides a more moderate performance balance in specific scenarios by sacrificing some computational flexibility, making it applicable to certain payment transaction and order processing scenarios in e-commerce \citep{zhuo_research_2024}.
+
+In terms of technology integration, \citet{yan_he-dksap_2023} innovatively combined homomorphic encryption with \ac{Blockchain} technology, proposing the HE-DKSAP model that stores encrypted data on the \ac{Blockchain} to enhance security and traceability. While this model provides some computational capability while protecting sensitive data, it still faces computational efficiency bottlenecks. In fact, \citet{chen_application_2020}'s research shows that even optimized homomorphic encryption schemes still cause significant performance degradation in scenarios such as order data analysis, potentially increasing response times from milliseconds to seconds, which is unacceptable in high-frequency transaction environments.
+
+Notably, research on homomorphic encryption is moving toward higher efficiency. The optimization strategy proposed by \citet{hamza_towards_2022} improves homomorphic computation efficiency by approximately 40\% in specific scenarios by reducing key refreshing and simplifying circuit design. However, these optimizations still cannot fundamentally address the practicality challenges of homomorphic encryption in high-concurrency e-commerce environments.
+
+\subsection{Zero-Knowledge Proofs}
+
+\ac{ZKPs} allow transactions or identity verification to be completed without exposing core information and have been widely applied in payment systems and access control \citep{pathak_secure_2021}. Their core value lies in the ability to prove the truth of a statement without revealing any additional information beyond the truth of that statement. Common applications in e-commerce include anonymous payment verification, identity authentication, and compliance verification.
+
+Currently widely researched zero-knowledge proof schemes mainly include \ac{zk-SNARKs} (higher computational efficiency but requiring trusted setup) and \ac{zk-STARKs} (no trusted setup required but with higher computational complexity and proof size) \citep{lavin_survey_2024}. \citet{wang_blockchain_2021} proposed an innovative architecture combining \ac{Blockchain} and \ac{ZKPs}, enabling e-commerce transactions to ensure transaction integrity and legitimacy while maintaining anonymity. This approach is particularly suitable for payment scenarios requiring privacy protection, such as transaction verification of financially sensitive information.
+
+However, zero-knowledge proof technology faces several key challenges in practical deployment: first, \ac{zk-SNARKs} require a trusted setup, which may raise trust issues in decentralized environments; second, the computational complexity of the proof generation process is relatively high, with \citet{lavin_survey_2024}'s tests showing that even optimized implementations typically take several hundred milliseconds to seconds to generate proofs, making it difficult to meet high-frequency transaction requirements; additionally, the integration of zero-knowledge proofs with existing systems poses challenges, requiring specialized interface and protocol design.
+
+Recent research trends show that \ac{ZKPs} are moving toward higher efficiency and easier integration. The optimization scheme proposed by \citet{saroop_blockchain-based_2024} significantly reduces the computational overhead of proof generation through batch processing and recursive proofs techniques. Meanwhile, \citet{bontekoe_verifiable_2023} explored the application of \ac{ZKPs} in distributed identity verification, providing a more flexible privacy protection framework for e-commerce platforms.
+
+\subsection{Blockchain Technology}
+
+\ac{Blockchain}, with its decentralization and immutability characteristics, has been widely applied in e-commerce supply chain management and payment systems \citep{jiang_research_2022}. The core value of \ac{Blockchain} lies in establishing trust mechanisms through distributed ledger technology, eliminating dependence on centralized institutions while providing transaction transparency and data consistency assurance.
+
+In e-commerce environments, \ac{Blockchain} technology can automatically execute transaction rules through \ac{SmartContracts}, reducing intermediary costs and enhancing operational transparency \citep{yang_blockchain-based_2024}. For example, the framework designed by \citet{raj_blockchain_2024} uses \ac{SmartContracts} to automatically handle payment confirmation and refund processes, significantly reducing the need for manual intervention and potential disputes. Additionally, \ac{Blockchain}'s immutability provides reliable audit trails for transaction history, enhancing regulatory compliance capabilities.
+
+However, \ac{Blockchain} technology still faces severe challenges in e-commerce applications: first, public \ac{Blockchain} transaction throughput is far lower than traditional centralized systems, with \ac{TPS} evaluations showing that most public chains can only process tens to hundreds of transactions per second, making it difficult to support the high-frequency transaction demands of large e-commerce platforms; second, \ac{Blockchain}'s storage overhead and computational costs are relatively high, potentially leading to decreased system efficiency as data volume grows; furthermore, consensus mechanisms themselves introduce additional latency, affecting user experience \citep{nguyen_zvote_2022}.
+
+To address these challenges, researchers have proposed various optimization strategies. \citet{yan_he-dksap_2023} combined \ac{Blockchain} with homomorphic encryption, enhancing data privacy while reducing storage requirements for sensitive data; \citet{zhuo_research_2024} proposed a sharding-based extension scheme that significantly improves system throughput; meanwhile, Layer-2 scaling technologies (such as Rollups and state channels) also provide performance optimization paths for \ac{Blockchain} applications, although the deep integration of these technologies with privacy protection mechanisms remains to be perfected \citep{lavin_survey_2024}.
+
+\subsection{Shamir Secret Sharing}
+
+\ac{SSS} uses Lagrange interpolation polynomials to divide data into multiple shares distributed to different storage nodes, where the original data can only be reconstructed when a predetermined threshold number of shares is collected \citep{leong_peng_chor_shamirs_1999}. This approach not only provides data security but also enhances system fault tolerance, making it particularly suitable for distributed data storage and sensitive information protection in e-commerce \citep{liu_privacy_2023, yan_he-dksap_2023}.
+
+The core advantage of \ac{SSS} is that even if some shares are leaked, attackers cannot derive the complete data, effectively reducing the risk of data exposure. When combined with \ac{Blockchain} technology, \ac{SSS} can achieve distributed and tamper-proof storage architecture, improving fault tolerance and data integrity \citep{cheng_efficient_2018}. For example, the framework proposed by \citet{zhou_using_2021} uses secret sharing for order data protection on e-commerce platforms, balancing security and system availability through dynamic adjustment of threshold parameters. Additionally, \ac{SSS} can be applied in access control areas, requiring multi-party authorization to decrypt key information, providing an additional privacy protection layer for e-commerce transactions.
+
+However, \ac{SSS} still faces multiple challenges in practical applications: first, the computational cost of generating and reconstructing data fragments is significantly higher than traditional encryption methods, especially in high-frequency transaction environments; second, the secure management of shares is extremely complex, requiring security at every stage of distribution and storage; moreover, fragment storage leads to increased storage space requirements, resulting in higher storage costs compared to single-key encryption schemes \citep{jiang_research_2022, yang_blockchain-based_2024}. More critically, traditional \ac{SSS} schemes use fixed thresholds, lacking the ability to dynamically adjust with the environment, and lack effective verification mechanisms when malicious participants provide incorrect shares \citep{cheng_efficient_2018}.
+
+To address these issues, \citet{beghaeiraveri_broadcast_2020} proposed the broadcast DVSS scheme, supporting dynamic adjustment of participants and secret updates without a trusted third party. \citet{pilaram_efficient_2020} designed an efficient verification mechanism that can detect invalid shares before reconstruction, enhancing system reliability. These innovations have laid the foundation for further application of secret sharing technology in e-commerce.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Comparison of encryption technologies}
+    \begin{tabular}{p{0.2\textwidth}p{0.35\textwidth}p{0.35\textwidth}}
+        \toprule
+        \textbf{Encryption Technology} & \textbf{Advantages}                                                                                              & \textbf{Challenges}                                                                                           \\
+        \midrule
+        \ac{AES}                       & High efficiency (several GB of data per second); simple implementation; widespread hardware acceleration support & Difficulty in key management; single point of failure risk; lack of forward security     \\
+        \midrule
+        \ac{RSA}                       & Strong security; public-private key architecture reduces key distribution risks; supports digital signatures  & High computational complexity; time-consuming key generation; lack of resistance to quantum computing attacks \\
+        \midrule
+        \ac{HE}                        & Supports computation on ciphertext; protects privacy throughout the data processing; avoids plaintext exposure  & Extremely high computational cost; complex implementation; limited application scenarios        \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:encryption_comparison}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Comparison of privacy protection and distributed storage technologies}
+    \begin{tabular}{p{0.2\textwidth}p{0.35\textwidth}p{0.35\textwidth}}
+        \toprule
+        \textbf{Technology} & \textbf{Advantages}                                                                                       & \textbf{Challenges}                                                                                                        \\
+        \midrule
+        \ac{ZKPs}           & Verification without disclosing original data; reduces privacy leakage risk; low interaction requirements & Large computational overhead for proof generation; some implementations require trusted setup; high integration difficulty  \\
+        \midrule
+        \ac{Blockchain}     & Immutable data; distributed storage; transparent auditing                                                 & Limited throughput (hundreds of \ac{TPS}); high storage cost; conflicts with privacy regulations                           \\
+        \midrule
+        \ac{SSS}            & Distributed storage; no single point of failure; information-theoretic security; strong fault tolerance    & Large computational overhead; complex share management; storage redundancy; lack of verification mechanisms   \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:privacy_storage_comparison}
+\end{table}
+
+The tables above compare technologies from two dimensions: encryption technologies and privacy protection and distributed storage technologies. It can be seen that \ac{AES} provides efficient encryption but faces key management challenges; \ac{RSA} focuses on identity authentication and key exchange but has higher computational costs; homomorphic encryption (\ac{HE}) allows computation on ciphertext but its performance severely limits its application scope; zero-knowledge proofs (\ac{ZKPs}) provide strong privacy verification capabilities but perform poorly in high-frequency transaction environments; \ac{Blockchain} ensures data immutability but throughput and cost limit its large-scale application; while \ac{SSS}, despite its unique advantages in distributed storage, still requires significant improvements in computational efficiency and dynamic adjustment mechanisms.
+
+These technology comparisons provide us with a clear perspective: in the field of e-commerce privacy protection, no single technology can meet all requirements; appropriate technology combinations need to be selected based on specific scenarios, with targeted optimization of their limitations. Particularly for core e-commerce scenarios such as high-concurrency transactions, dynamic access control, and multi-party collaboration, more flexible, efficient, and secure hybrid solutions need to be developed urgently.
+
+
+\section{Current Status of E-commerce Privacy Protection}
+
+Building on the systematic evaluation of privacy protection technologies presented in the previous section, this section explores privacy protection practices and challenges in the e-commerce industry. As the scale of e-commerce continues to expand, platforms are required not only to process massive volumes of transaction data but also to address multiple challenges related to user privacy protection, regulatory compliance, and multi-party collaboration. An in-depth analysis is conducted from two perspectives—research status and core technical challenges—thereby providing a more solid practical foundation for the proposed research.
+
+\subsection{Research Status}
+
+Through analysis of representative research literature published in the last five years (2019-2024), four main research directions in the field of e-commerce privacy protection can be identified: data encryption, privacy computing, distributed storage, and data minimization strategies. Table~\ref{tab:ecommerce_privacy_comparison} systematically reviews recent research work.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Comparison of e-commerce privacy protection research directions}
+    \label{tab:ecommerce_privacy_comparison}
+    \begin{tabular}{p{0.22\textwidth}p{0.28\textwidth}p{0.45\textwidth}}
+        \toprule
+        \textbf{Literature}                                                         & \textbf{Research Focus}                                                         & \textbf{Technical Innovations and Limitations}                                                                                                                                             \\
+        \midrule
+        \citeauthor{raj_blockchain_2024}~(\citeyear{raj_blockchain_2024})           & Collaborative use of \ac{Blockchain} and hybrid encryption for payment security  & Proposes an \ac{RSA}-\ac{AES} hybrid encryption framework, reducing key management complexity by approximately 30\%; however, faces \ac{Blockchain} throughput bottlenecks.      \\
+        \midrule
+
+        \citeauthor{bontekoe_verifiable_2023}~(\citeyear{bontekoe_verifiable_2023}) & Application of verifiable credentials and \ac{ZKPs} in identity authentication & Designs an identity verification protocol that prevents user credential exposure, reducing computational resource requirements by 26\%; however, proof generation still takes 200–300 ms. \\
+        \midrule
+
+        \citeauthor{zhuo_research_2024}~(\citeyear{zhuo_research_2024})             & \ac{Blockchain}-based \ac{HE} combined with sharding technology      & Integrates sharding to enhance throughput, reducing security attack risks by 67\%; however, computational resource demands remain significant.            \\
+        \midrule
+
+        \citeauthor{ali_healthlock_2023}~(\citeyear{ali_healthlock_2023})           & \ac{Blockchain}-based medical data privacy framework     & Proposes a privacy-preserving computation model suitable for cross-institutional data sharing, reducing query response time by 41\%; however, scalability is limited.        \\
+        \midrule
+
+        \citeauthor{tavy_ensuring_2023}~(\citeyear{tavy_ensuring_2023})             & Efficient data sharding and dynamic access control                                     & Introduces sharding technology that reduces storage redundancy by 31\% and improves retrieval efficiency by 52\%; however, performance bottlenecks persist in high-frequency transactions. \\
+        \midrule
+
+        \citeauthor{zhou_using_2021}~(\citeyear{zhou_using_2021})                   & Secret sharing in distributed data storage     & Incorporates dynamic threshold adjustment, enabling operation with up to $\frac{1}{3}$ node failures; however, computational overhead remains a significant bottleneck.         \\
+        \midrule
+
+        \citeauthor{zhang_survey_2023}~(\citeyear{zhang_survey_2023})               & Survey of \ac{Blockchain}-based distributed storage and privacy protection      & Provides a systematic evaluation of \ac{Blockchain} applications, identifying 73\% with regulatory compliance gaps and scalability challenges.              \\
+        \midrule
+
+        \citeauthor{sakhare_survey_2023}~(\citeyear{sakhare_survey_2023})           & Application of \ac{DP} in personalized recommendations       & Analyzes user privacy protection mechanisms, reducing identity derivation risk by 87\% with noise level $\varepsilon=1.2$, while recommendation accuracy decreases by only 7\%.   \\
+        \midrule
+
+        \citeauthor{zhang_research_2022}~(\citeyear{zhang_research_2022})           & Hybrid model combining k-anonymity and \ac{DP}                                                & Proposes an integrated anonymization method that reduces re-identification risk; however, effectiveness on time-series data is limited, with accuracy potentially decreasing by 35\%.                             \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Based on Table~\ref{tab:ecommerce_privacy_comparison} and analysis of recent literature, four main research trends can be identified:
+
+\textbf{Data Encryption Technology Innovation}
+
+Data encryption research is moving toward more efficient and secure directions. \citet{raj_blockchain_2024} explored the application of hybrid encryption models in e-commerce payment security, with results indicating that this method can reduce key management complexity by approximately 30\% while maintaining high security. Particularly noteworthy is that the combination of hybrid encryption and \ac{Blockchain} technology creates a new security paradigm---the \ac{Blockchain}-based encryption framework proposed by \citet{zhuo_research_2024} shows that interactive security attack risks can be reduced by over 67\% without sacrificing transaction throughput. Additionally, \citet{bontekoe_verifiable_2023}'s experiments prove that through optimized combinations of asymmetric cryptography and digital signature technology, computational resource requirements can be reduced by 26\% during the identity authentication process while maintaining high security.
+
+From a theoretical development perspective, these encryption technology integration innovations reflect a trend in e-commerce privacy protection shifting from single technology application toward multi-technology collaboration \citep{wang_privacy-protection_2024}. However, \citet{wang_hybridchain_2020}'s long-term tracking research reveals that while hybrid schemes improve theoretical security, they may increase system complexity in actual deployment, particularly introducing additional delays during transaction peaks. This gap between theory and practice raises important considerations for the practical application of privacy protection technologies \citep{yang_blockchain-based_2024}.
+
+\textbf{Privacy-Preserving Computation Advancements}
+
+Privacy computing technologies have made significant progress in protecting data value while ensuring privacy security. The \ac{Blockchain} and \ac{HE} fusion architecture developed by \citet{zhuo_research_2024} can complete 89\% of common data analysis tasks without decryption, providing e-commerce platforms with powerful data value mining tools. Although \citet{ali_healthlock_2023}'s HealthLock framework is designed for medical data, its methodology is equally applicable to e-commerce scenarios, with tests showing that this framework can execute queries with fully encrypted data, reducing response time by 41\% compared to traditional methods. Meanwhile, the zero-knowledge proof-based identity verification protocol proposed by \citet{bontekoe_verifiable_2023} significantly enhances transaction privacy, allowing users to selectively disclose sensitive attributes (such as age, address) while proving identity legitimacy, which has important implications for scenarios like age verification in e-commerce.
+
+However, there remains a significant gap between privacy computing technologies in theory and practical application. \citet{chen_application_2020}'s empirical research shows that when processing complex data analysis tasks, the computational overhead of homomorphic encryption increases query response time by 37-65 times, far exceeding user acceptable thresholds. \citet{hamza_towards_2022} points out that despite continuous advances in privacy computing theory, the contradiction between computational complexity and actual business needs has not been fundamentally resolved, posing a substantial challenge for high-concurrency application scenarios like e-commerce.
+
+\textbf{Distributed Storage Technology Innovation}
+
+Distributed storage technologies have shown strong potential in enhancing data security and system fault tolerance. \citet{zhou_using_2021} demonstrate that applying secret sharing schemes in distributed storage, with properly configured threshold mechanisms, allows the system to operate normally even if up to $\frac{1}{3}$ of nodes fail, significantly mitigating single points of failure. Similarly, \citet{zhang_survey_2023} review blockchain-based distributed storage solutions, highlighting their ability to reduce data tampering risks to near-zero levels, although data throughput remains an area for further improvement. Notably, the improved data sharding technique proposed by \citet{tavy_ensuring_2023} reduces storage redundancy—saving an average of 31\% storage space—and improves data retrieval efficiency by 52\% through optimized indexing mechanisms, offering a more efficient storage solution for high-concurrency e-commerce environments.
+
+From a theoretical evolution perspective, distributed storage technology is developing from simple redundant backup toward intelligent, differentiated storage \citep{cheng_efficient_2018}. However, \citet{zhang_survey_2023}'s systematic analysis reveals that 73\% of \ac{Blockchain} storage solutions have obvious deficiencies in regulatory compliance, particularly fundamental contradictions between the "right to be forgotten" and \ac{Blockchain} immutability. \citet{politou_blockchain_2019}'s research further emphasizes that this conflict between technology and regulations is not merely an implementation issue but concerns the long-term development of \ac{Blockchain} technology in the e-commerce domain.
+
+\textbf{Data Minimization Strategy Deepening}
+
+Researchers are actively exploring methods to maximize data utility while protecting privacy. The \ac{DP} framework developed by \citet{sakhare_survey_2023} provides a new approach for personalized recommendation systems, with experiments showing that this method can reduce user identity derivation risks by 87\% while introducing minimal noise ($\varepsilon = 1.2$), resulting in recommendation accuracy decreasing by no more than 7\%. The k-anonymity and \ac{DP} hybrid model proposed by \citet{zhang_research_2022} preserves data analysis value while reducing re-identification risk, which has important implications for user profiling and market segmentation on e-commerce platforms. \citet{zhou_using_2021} further explored combining \ac{DP} with \ac{FL}, enabling e-commerce platforms to train effective recommendation models without directly accessing original user data, providing a new approach for data minimization.
+
+From a theoretical deepening perspective, data minimization strategies are transitioning from simple data collection limitations toward precise balance models between data value and privacy risk \citep{goel_privacy-preserving_2024}. However, \citet{zhang_research_2022}'s in-depth research found that while k-anonymity and \ac{DP} hybrid models perform well on static data, they have limited effectiveness on time-series data common in e-commerce, with model accuracy potentially decreasing by up to 35\%. \citet{itok_dwi_kurniawan_importance_2024} further points out that this accuracy loss is particularly critical in core e-commerce scenarios such as real-time personalized recommendations, requiring more flexible privacy protection strategies.
+
+\subsection{Core Challenges}
+
+Despite significant progress in the above areas, e-commerce platforms still face multiple challenges when implementing privacy protection technologies. These challenges primarily focus on three aspects: balancing performance and security in high-concurrency transaction scenarios, trade-offs between data availability and privacy protection, and privacy management in multi-party collaboration.
+
+\textbf{Privacy Protection in High-Concurrency Transactions}
+
+E-commerce platforms must process massive transaction requests with millisecond-level response times, while most high-intensity privacy protection technologies often introduce significant performance overhead. This inherent contradiction leads to the following specific challenges:
+
+\begin{itemize}
+    \item \textbf{Computational Performance Bottlenecks}:\\
+    Advanced privacy protection technologies such as \ac{ZKPs} and \ac{HE} introduce unacceptable computational overhead while providing strong privacy guarantees. \citet{george_comparative_2021}'s empirical research shows that on standard commercial servers, homomorphic encryption operations are on average 3-4 orders of magnitude slower than plaintext operations. Even \ac{ZKPs} schemes significantly optimized for computational efficiency generally have proof generation times in the 200-500 millisecond range, far exceeding the 50-millisecond response standard typically required by e-commerce platforms \citep{mcdonald_annoying_2021}. \citet{amorim_leveraging_2023} further points out that introducing \ac{HE} in real-time order data analysis increases average latency from 10 milliseconds to 2-3 seconds, and this performance degradation can severely impact user experience during peak periods.
+
+    Notably, according to stress test reports released by Gremlin, when transaction load reaches 1,000 transactions per second, introducing zero-knowledge proof verification modules increases response time by 258\% and CPU utilization by 312\% \citep{samudrala_performance_2024}. These quantitative data clearly demonstrate the fundamental bottleneck faced when applying privacy technologies in high-concurrency e-commerce environments \citep{marcolla_survey_2022}.
+
+    \item \textbf{Blockchain Throughput Limitations}:\\
+    \ac{Blockchain}, as a decentralized data management approach, is receiving increasing attention, but its inherent performance limitations severely constrain its application in high-concurrency e-commerce environments. \citet{liu_privacy_2023}'s tests show that mainstream public \ac{Blockchain} systems typically have \ac{TPS} of 10-100 transactions/second, while large e-commerce platforms may need to process over 10,000 transactions/second during promotional peaks. This enormous order of magnitude difference makes it difficult to directly apply \ac{Blockchain} to the main transaction processing pathway. Although Layer-2 scaling technologies (such as Rollups, state channels) provide some performance improvements, \citet{saroop_blockchain-based_2024}'s research indicates that the integration of these technologies with privacy protection mechanisms remains immature, with latency issues still prominent, especially in complex privacy scenarios requiring frequent off-chain to on-chain data interactions.
+
+    Specifically, when combined with privacy protection mechanisms, even the most optimized Rollup solutions can only achieve 30-40\% of the original performance and introduce new security and synchronization challenges \citep{yang_review_2023}. This performance gap indicates that e-commerce privacy protection requires more innovative technical solutions rather than simply applying existing \ac{Blockchain} technology \citep{nguyen_zvote_2022}.
+\end{itemize}
+
+\textbf{Trade-offs Between Privacy Protection and Data Availability}
+
+E-commerce platforms heavily rely on user data to drive business decisions and personalized services, but strong privacy protection measures often reduce data availability and accuracy, creating a fundamental tension between the two:
+
+\begin{itemize}
+    \item \textbf{Conflict Between Data Anonymization and Business Requirements}: \\
+    Anonymization is a basic means of protecting user privacy, but excessive anonymization significantly affects data analysis quality. \citet{itok_dwi_kurniawan_importance_2024}'s research shows that user behavior data processed with k-anonymity (k$\geq$10) used in recommendation systems leads to an average decrease of 23.7\% in recommendation accuracy. Similarly, in the fraud detection domain, \citet{gao_privacy-preserving_2020} found that \ac{DP} protection ($\varepsilon\leq0.5$) reduces anomaly detection accuracy by 15--30\%, which is an unacceptable loss for e-commerce platform risk control systems. This trade-off forces companies to find an appropriate balance between privacy protection strength and business requirements.
+
+
+    This quantitative relationship reveals that the relationship between privacy protection and data value is not a simple linear one but has specific balance points \citep{marcolla_survey_2022}. \citet{sadler_data_2023} further points out that different business scenarios have varying sensitivities to data quality, requiring differentiated privacy protection strategies rather than one-size-fits-all solutions.
+
+    \item \textbf{Contradiction Between Data Minimization and Regulatory Requirements}:\\
+    The data minimization principle requires companies to collect and retain only necessary user data, but this may conflict with certain regulatory requirements (such as transaction record retention, anti-money laundering audits). More complex is the fundamental contradiction between the "right to be forgotten" provision in \ac{GDPR} and \ac{Blockchain}'s immutability. \citet{wang_blockchain_2021}'s survey shows that 85\% of \ac{Blockchain}-based e-commerce storage solutions cannot fully meet \ac{GDPR}'s data deletion requirements, a contradiction for which there is no perfect solution. \citet{calzada_citizens_2022} further points out that in cross-border e-commerce, differences in privacy regulations across regions (such as \ac{GDPR} vs. \ac{PIPL}) increase the difficulty of designing compliant architectures, making it challenging for companies to simultaneously meet regulatory requirements across all global regions through a single technical approach.
+
+    Research by \citet{dhar_california_2021} and \citet{bukaty_california_2019} further shows that with the implementation of emerging privacy regulations such as \ac{CCPA}, e-commerce platforms face increasing compliance pressure, requiring more flexible and adjustable technical solutions to adapt to regulatory requirements in different regions.
+\end{itemize}
+
+\textbf{Privacy Management in Multi-Party Collaboration}
+
+Modern e-commerce ecosystems involve multiple stakeholders (platforms, payment institutions, logistics companies, advertisers, etc.), and data flowing between different entities faces complex privacy protection challenges:
+
+\begin{itemize}
+    \item \textbf{Insufficient Access Control Mechanisms}:\\
+    Traditional \ac{RBAC} models struggle to handle cross-organizational, multi-role, dynamically changing business scenarios. Through security assessments of 350 e-commerce platforms, \citet{gao_privacy-preserving_2020} found that 42\% of platforms have excessive permission granting issues in multi-party collaboration scenarios, and 23\% have permission update delays (averaging over 72 hours), mainly stemming from traditional access control models' difficulty in addressing complex business relationship changes. Especially in scenarios like temporary business cooperation, marketing campaigns, or emergency handling, fixed permission models cannot provide sufficient flexibility, often leading to either over-authorization (increasing data leakage risk) or insufficient permissions (hindering business processes).
+
+    E-commerce Security Alliance benchmark tests further show that e-commerce platforms can implement only 3-4 layers of data classification protection on average, far below the 8-10 layers of fine-grained control required by typical business scenarios \citep{goodwin_instance-level_2002}. \citet{raj_blockchain_2024} points out that this control granularity gap reflects the limitations of existing access control theory when facing complex business relationships, requiring more flexible and fine-grained permission management mechanisms.
+
+    \item \textbf{Security Challenges in Data Sharing}:\\
+    Securely sharing data in multi-party collaborative environments is another major challenge facing e-commerce platforms. \citet{liu_privacy_2023} points out that when sharing data with payment service providers, logistics partners, or advertisers, sensitive information can easily be over-exposed without fine-grained control mechanisms. For example, logistics companies typically only need delivery addresses and recipient contact information, but traditional data sharing models might expose users' entire order history and payment information. \citet{zhang_survey_2023}'s research shows that although 73\% of e-commerce platforms claim to have implemented tiered data sharing strategies, only 29\% can provide truly fine-grained on-demand authorization mechanisms, with most platforms still adopting coarse-grained "all or nothing" sharing models.
+
+    Additionally, \citet{itok_dwi_kurniawan_importance_2024} emphasizes that in cross-border e-commerce, due to the lack of unified privacy standards and technical frameworks, data sharing between different entities is further complicated, requiring more flexible and adaptive privacy protection solutions.
+\end{itemize}
+
+\subsection{Relevance to This Research}
+
+Through systematic analysis of the current state of e-commerce privacy protection, the limitations of existing technologies are identified, and the theoretical and practical significance of the proposed \ac{DVSS-PPA} algorithm is clarified.
+
+\begin{enumerate}
+    \item Existing secret sharing schemes generally adopt static thresholds, which cannot adapt to the constantly changing data sensitivity and access requirements in e-commerce environments \citep{cheng_efficient_2018, zhou_using_2021}. The \ac{DVSS-PPA} algorithm specifically addresses this deficiency by proposing a dynamically adjustable threshold mechanism, achieving a balance between privacy protection strength and business requirements \citep{beghaeiraveri_broadcast_2020}.
+
+    \item Traditional secret sharing lacks effective verification mechanisms and cannot detect when malicious participants provide incorrect shares, resulting in data recovery failure or errors \citep{itok_dwi_kurniawan_importance_2024, tavy_ensuring_2023}. The \ac{DVSS-PPA} algorithm integrates \ac{ZKPs} technology to verify share validity, significantly enhancing system reliability in multi-party collaborative environments \citep{pilaram_efficient_2020}.
+
+    \item \ac{HCS} environments in e-commerce place extremely high demands on algorithm performance, while existing privacy technologies generally have issues with large computational overhead and high latency \citep{george_comparative_2021, amorim_leveraging_2023}. The \ac{DVSS-PPA} algorithm adopts optimized parallel processing and improved data structure design to significantly reduce computational and communication overhead, meeting the performance requirements of high-concurrency e-commerce transactions \citep{cheng_efficient_2018}.
+
+    \item E-commerce platforms face data compliance and flexible access control requirements, demanding privacy protection technologies that can support complex multi-party collaboration while ensuring security \citep{calzada_citizens_2022, wang_blockchain_2021}. The \ac{DVSS-PPA} algorithm is specifically designed to address this need, featuring mechanisms that support fine-grained authorization and dynamic trust evaluation, providing a more adaptive privacy protection framework for complex e-commerce ecosystems \citep{gao_privacy-preserving_2020, zhang_survey_2023}.
+\end{enumerate}
+
+In summary, this section systematically analyzes the research status and core challenges in the field of e-commerce privacy protection, identifying the deficiencies of existing technologies in balancing privacy protection with system performance in high-concurrency scenarios, maintaining data usability while protecting user privacy, and achieving flexible and secure data sharing in multi-party collaborative environments. These challenges precisely indicate the key direction of this research: developing a privacy protection framework that balances performance and security in \ac{HCS}, supports dynamic access control, and adapts to multi-party collaboration requirements.
+
+
+\section{Comparison of Existing Algorithms}
+
+E-commerce privacy protection needs to meet multiple requirements including high throughput, low latency, strong security, and scalability. To comprehensively assess the feasibility of existing technologies, this section conducts quantitative and qualitative analysis of mainstream privacy protection algorithms from three core dimensions: performance, security, and scalability, providing a scientific basis for subsequent research. This comparison primarily focuses on five types of algorithms: \ac{AES} (symmetric encryption), \ac{RSA} (asymmetric encryption), \ac{HE} (homomorphic encryption), \ac{ZKPs} (zero-knowledge proofs), and \ac{SSS} (Shamir secret sharing), revealing the actual performance of each algorithm in e-commerce scenarios through systematic organization of the latest research results and measured data.
+
+\subsection{Performance Comparison}
+
+E-commerce platforms typically need to process tens to hundreds of thousands of data operations per second, including order processing, inventory changes, payment transactions, and log recording. Therefore, the performance efficiency of privacy protection algorithms is crucial to the overall system response.
+
+\textbf{Symmetric encryption} performs excellently and is the preferred solution for high-frequency data processing in e-commerce. Benchmark tests by \citet{amorim_leveraging_2023} show that on standard server hardware (Intel Xeon E5-2680 v4), \ac{AES}-256 in GCM mode can achieve a throughput of approximately 3.2GB/s. Particularly when using hardware acceleration (such as the AES-NI instruction set), encryption and decryption speeds can be increased to 5-7GB/s, sufficient to support peak traffic for most e-commerce platforms. \citet{george_comparative_2021} further confirms that even on resource-constrained devices (such as IoT terminals), optimized implementations of \ac{AES}-128 can achieve processing speeds of about 200MB/s, which is very advantageous for mobile e-commerce applications. However, the bottleneck for symmetric encryption is key management---as the system scale expands, the security of key distribution and storage becomes the main challenge \citep{jiang_research_2022}.
+
+From a theoretical perspective, the high performance of symmetric encryption algorithms stems from their simple mathematical structures and bit operations, which are highly optimized on modern processors \citep{wang_privacy-protection_2024}. But this efficiency presents a fundamental trade-off with key management complexity, posing a challenge to the scalability of e-commerce platforms.
+
+\textbf{Asymmetric encryption} performs well in secure communication and identity verification but is significantly inferior to symmetric encryption in performance. Tests by \citet{khamesra_data_2024} show that \ac{RSA}-2048 under the same hardware conditions has an encryption speed of about 12MB/s and an even lower decryption speed of about 3MB/s. While ECC-256 based on elliptic curves is relatively more efficient than \ac{RSA}, its throughput is still only about one-twentieth that of \ac{AES}. \citet{marcolla_survey_2022} reports that when processing payment signature verification, \ac{RSA}-2048 typically requires 5-8ms, and this latency accumulates significantly in large-scale concurrent scenarios. The optimization scheme proposed by \citet{archana_enhanced_2024} improves \ac{RSA} signature verification efficiency by about 40\% through batch processing technology, but the overall performance still cannot match symmetric encryption.
+
+The theoretical basis for this performance difference is that asymmetric encryption relies on complex mathematical problems (such as large integer factorization or discrete logarithm problems) to provide security guarantees, which are inherently more complex than the simple permutation and substitution operations of symmetric encryption \citep{pathak_secure_2021}.
+
+\textbf{\ac{HE}} has the most limited performance and is a major bottleneck in e-commerce privacy computing. Experimental results from \citet{pang_privacy-preserving_2021} indicate that even partial homomorphic encryption (e.g., Paillier, a form of \ac{PHE}) takes about 1000 times longer to perform simple addition operations than plaintext operations. Fully homomorphic encryption (e.g., using the BGV scheme, i.e. \ac{FHE}) is even more time-consuming, with a single multiplication operation possibly requiring hundreds of milliseconds or even seconds. \citet{hamza_towards_2022} improved performance by about 40\% in certain homomorphic computation scenarios through optimized implementation of the CKKS scheme, but its processing speed is still far below what is required for real-time processing in e-commerce. \citet{chen_application_2020}'s research points out that applying \ac{HE} in typical order data analysis scenarios increases query response time from milliseconds to 3-5 seconds, which is almost unacceptable in user interaction scenarios.
+
+The performance limitations of \ac{HE} stem from its theoretical foundation: to maintain the ability to compute on ciphertext, complex mathematical structures (such as lattices or rings) and large-scale parameters are required, which inherently increase computational complexity \citep{gao_privacy-preserving_2020}. Despite continuous progress in algorithm optimization by researchers, the performance gap with ordinary encryption algorithms remains significant.
+
+\textbf{\ac{ZKPs}} have relatively large computational overhead in proof generation, but verification is relatively efficient. Experimental data from \citet{wang_blockchain_2021} shows that using \ac{zk-SNARKs} to generate a proof verifying 10 transaction conditions takes an average of 500-800ms, while verification only requires 20-40ms. Although \ac{zk-STARKs} do not require a trusted setup, proof generation time is longer (about 1-2 seconds), and proof size significantly increases. \citet{lavin_survey_2024} evaluated the performance of different \ac{ZKPs} schemes in e-commerce payment verification, showing that even optimized implementations may still cause noticeable processing delays in high-frequency transaction scenarios.
+
+The performance characteristics of \ac{ZKPs} are closely related to their theoretical construction: proof generation typically involves complex polynomial commitments and cryptographic operations, while the verification phase has been optimized and simplified \citep{bontekoe_verifiable_2023}. This asymmetry has important implications in e-commerce applications, suggesting that computation-intensive proof generation processes can be separated into background or offline phases, while preserving efficient verification processes for online transactions.
+
+\textbf{\ac{SSS}} has certain computational overhead in both fragment generation and reconstruction. Tests by \citet{itok_dwi_kurniawan_importance_2024} show that the standard Shamir scheme requires about 60-80ms for a (3,5) fragmentation of 1MB data, while reconstruction requires 40-60ms. When the number of fragments increases to a (5,9) configuration, processing time increases almost linearly. The optimization scheme proposed by \citet{cheng_efficient_2018} reduces processing time by about 35\% through parallel computation, but in high-frequency data operation scenarios, this overhead still needs to be carefully considered. Notably, \ac{SSS} also involves additional network communication overhead, particularly in distributed environments where network latency can become the main bottleneck.
+
+Theoretically, the computational complexity of \ac{SSS} mainly stems from polynomial interpolation operations on finite fields, an operation that becomes more complex as the number of participants increases \citep{beghaeiraveri_broadcast_2020}. However, compared to \ac{HE} and \ac{ZKPs}, the computational model of \ac{SSS} is simpler, thus offering more advantages in terms of optimization space and parallel processing potential.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Performance comparison of mainstream privacy algorithms (based on measured data from literature)}
+    \label{tab:algo_performance_cn}
+    \begin{tabular}{p{2cm} p{3cm} p{2.5cm} p{2.2cm} p{3cm}}
+        \toprule
+        \textbf{Algorithm} & \textbf{Encryption/\newline Decryption Speed}              & \textbf{Typical Latency}                  & \textbf{Resource\newline Consumption} & \textbf{Throughput}           \\
+        \midrule
+        \ac{AES}-256       & 3-7 GB/s                                                   & $<$ 0.1ms                                           & Low                                   & High (100,000+ ops/s)                                      \\
+        \midrule
+
+        \ac{RSA}-2048      & 3-12 MB/s                                                  & 5-8ms                                               & Medium-high                           & Medium (hundreds of ops/s)                                 \\
+        \midrule
+
+        \ac{HE} (Paillier) & $<$ 1 MB/s                                                 & 100-500ms                                           & Extremely high                        & Very low ($<$ 10 ops/s)                                    \\
+        \midrule
+
+        \ac{ZKPs} (SNARKs) & Generation: N/A\newline Verification: $\sim$50MB/s         & Generation: 500-800ms\newline Verification: 20-40ms & High             & Low (proof generation)\newline Medium (proof verification) \\
+        \midrule
+
+        \ac{SSS} (3,5)     & Sharing: $\sim$15MB/s\newline Reconstruction: $\sim$20MB/s & Sharing: 60-80ms\newline Reconstruction: 40-60ms   & Medium             & Medium (thousands of ops/s)            \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:algo_performance_cn} summarizes the performance comparison of various algorithms. It is clear that \ac{AES} has overwhelming advantages in processing speed and resource efficiency, but its security highly depends on key management. \ac{RSA} and \ac{SSS} can provide acceptable performance in specific scenarios, while \ac{HE} and \ac{ZKPs} are limited by their high computational overhead and are difficult to apply directly to high-concurrency transaction processing. This performance comparison provides an important reference for e-commerce platforms designing hybrid privacy solutions---for example, high-performance \ac{AES} can be used for bulk data processing, while computation-intensive technologies such as \ac{ZKPs} can be reserved for key verification phases.
+
+\subsection{Security Comparison}
+
+Sensitive data processed by e-commerce platforms (such as payment information, identity documents, and address information) are highly valuable and primary targets for attackers. Therefore, the security of privacy protection technology is crucial and needs to be evaluated from multiple dimensions.
+
+\textbf{\ac{AES}} algorithms themselves have high security, but overall security depends on key management. \citet{liu_privacy_2023} points out that \ac{AES}-256 has extremely strong resistance to brute force attacks under current computing capabilities, estimated to require billions of years to exhaust the key space. However, security analysis by \citet{wang_privacy-protection_2024} shows that over 50\% of \ac{AES}-related security incidents in e-commerce stem from key management issues, such as key leakage, failed secure key distribution, or improper key lifecycle management. Another potential risk is that if an attacker obtains the encryption key, all historical data encrypted with that key will be exposed, lacking forward security protection.
+
+From an information security theory perspective, the security of \ac{AES} is based on Shannon's secrecy theory \citep{leong_peng_chor_shamirs_1999}, with key length directly determining security strength. For e-commerce applications, this security model is both an advantage (the algorithm itself is highly secure) and a disadvantage (overly dependent on external key management frameworks).
+
+\textbf{\ac{RSA}} provides more comprehensive identity verification and key exchange guarantees. \citet{khamesra_data_2024} assesses that \ac{RSA}-2048 remains secure under current technological conditions but faces long-term threats from quantum computing. \citet{archana_enhanced_2024}'s research shows that \ac{RSA} is particularly suitable for preventing man-in-the-middle attacks and identity spoofing in e-commerce systems, with its digital signature functionality providing non-repudiation guarantees for transactions. However, \citet{pathak_secure_2021} emphasizes that key length selection, random number generation quality, and implementation details significantly impact the practical security of \ac{RSA}. For example, tests show that about 8\% of e-commerce implementations have weak random number generation issues, potentially leading to reduced key quality.
+
+The theoretical security of \ac{RSA} comes from the concept of one-way functions in computational complexity theory \citep{yang_blockchain-based_2024}. This security model is more flexible than symmetric encryption and particularly suitable for solving identity authentication and key distribution problems in multi-party communication, but it also brings more complex implementation requirements and potential quantum computing threats.
+
+\textbf{\ac{HE}} performs exceptionally well in protecting privacy throughout the data processing process. \citet{pang_privacy-preserving_2021} believes that the greatest security advantage of \ac{HE} is its ability to perform computations without decrypting data, thereby eliminating the risk of data exposure during the computation process. \citet{liu_privacy_2023} further points out that for sensitive data analysis in e-commerce (such as purchase behavior patterns or price sensitivity analysis), \ac{HE} can effectively prevent internal personnel from accessing intermediate data during computation. However, \citet{chen_application_2020} warns that some \ac{HE} implementations may be vulnerable to side-channel attacks, especially when parameters are improperly set or ciphertext is reused.
+
+The security theory of \ac{HE} is built on computational hardness assumptions such as lattice problems and ring learning problems \citep{hamza_towards_2022}, foundations that are more complex than traditional encryption and more difficult to comprehensively evaluate. In e-commerce environments, this advanced security feature allows complex analysis and computation without exposing original data, but its implementation complexity also brings new security challenges.
+
+\textbf{\ac{ZKPs}} verify attributes without revealing underlying data, offering unique security advantages. \citet{wang_blockchain_2021} emphasizes that \ac{ZKPs} are particularly suitable for identity verification and compliance verification in e-commerce, such as age verification and credit score confirmation, without exposing specific personal information. \citet{lavin_survey_2024} points out that \ac{ZKPs} have strong resistance to tampering and replay attacks, ensuring the integrity of transaction verification. However, some \ac{ZKPs} systems (such as \ac{zk-SNARKs}) require trusted setup, which may introduce additional trust assumptions in decentralized scenarios. \citet{bontekoe_verifiable_2023}'s research shows that this risk can be mitigated through carefully designed protocols, but the trust model of specific application scenarios still needs careful evaluation.
+
+From a theoretical security perspective, \ac{ZKPs} are built on the foundation of knowledge complexity theory \citep{saroop_blockchain-based_2024}, with their security strength closely related to protocol design and parameter selection. For e-commerce applications, this technology allows reliable identity and qualification verification while protecting personal privacy, but the complexity of protocols also increases the difficulty of correct implementation.
+
+\textbf{\ac{SSS}} provides information-theoretic security guarantees through distributed storage. \citet{cheng_efficient_2018} points out that the core security advantage of \ac{SSS} is that as long as the number of shares obtained by an attacker is less than the threshold value, they cannot recover any meaningful information; this is a strong mathematical guarantee rather than one relying on computational difficulty. \citet{zhou_using_2021}'s analysis shows that adopting a $(t,n)$ threshold scheme in e-commerce platform data storage means that data remains completely secure even if $t-1$ nodes are compromised. However, \citet{itok_dwi_kurniawan_importance_2024} warns that traditional \ac{SSS} lacks built-in share verification mechanisms, and once malicious participants provide incorrect shares, it may lead to incorrect reconstruction or failure, which is unacceptable in critical business scenarios. Additionally, static threshold parameter settings struggle to adapt to dynamic risk environments.
+
+The theoretical foundation of \ac{SSS} stems from information theory and polynomial interpolation theory \citep{leong_peng_chor_shamirs_1999, pilaram_efficient_2020}. This scheme provides information-theoretic security rather than computational complexity security, meaning that even if attackers have unlimited computational power, they cannot recover the original data as long as they don't obtain sufficient shares. This characteristic makes it particularly suitable for protecting high-value data, but the lack of share verification in traditional implementations is the main constraint on its practical application.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Security feature comparison of mainstream privacy algorithms}
+    \label{tab:algo_security_cn}
+    \begin{tabular}{p{1.8cm} p{2cm} p{2.2cm} p{1.5cm} p{5.5cm}}
+        \toprule
+        \textbf{Algorithm} & \textbf{Tamper\newline Resistance}                       & \textbf{Replay \newline Attack\newline Resistance}    & \textbf{Collusion\newline Attack\newline Resistance} & \textbf{Main Security Advantages and Risks}         \\
+        \midrule
+        \ac{AES}           & Medium                                                   & Low (requires additional mechanisms)               & Low                                                  & \textbf{Advantages}: High algorithm strength, high efficiency                                                 \\
+        &                                                          &                                                    &                                                      & \textbf{Risks}: Complex key management, large impact from single key leakage                                  \\
+        \midrule
+
+        \ac{RSA}           & High                                                     & Medium (requires timestamps)                       & High                                                 & \textbf{Advantages}: Strong identity authentication, supports digital signatures                              \\
+        &                                                          &                                                    &                                                      & \textbf{Risks}: Depends on random number quality, faces quantum threats                                       \\
+        \midrule
+
+        \ac{HE}            & High                                                     & High                                               & High                                                 & \textbf{Advantages}: Full ciphertext computation, minimizes data exposure                                     \\
+        &                                                          &                                                    &                                                      & \textbf{Risks}: Sensitive parameter settings, potential side-channel vulnerabilities                          \\
+        \midrule
+
+        \ac{ZKPs}          & High                                                     & High                                               & Medium                                               & \textbf{Advantages}: Verifies attributes without disclosing original information                              \\
+        &                                                          &                                                    &                                                      & \textbf{Risks}: Trusted setup dependencies, protocol complexity increases attack surface                      \\
+        \midrule
+
+        \ac{SSS}           & Medium (without verification) / High (with verification) & High                                               & High (below threshold)  & \textbf{Advantages}: Information-theoretic security, distributed fault tolerance    \\
+        &                                                          &                                                    &                                                      & \textbf{Risks}: Lack of share verification mechanisms, static thresholds not adapting to dynamic environments \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:algo_security_cn} compares the security features of various algorithms, showing that each technology has unique security advantages and potential risks. \ac{AES} provides high efficiency and strength, but key management is the main challenge; \ac{RSA} excels in identity authentication and signatures; \ac{HE} and \ac{ZKPs} offer the ability to compute and verify without exposing original data; while \ac{SSS} provides information-theoretic security guarantees through distributed methods. This multi-dimensional comparison shows that to meet the complex security requirements of e-commerce, combining multiple technologies to build a comprehensive protection system is often necessary rather than relying on a single solution.
+
+\subsection{Scalability Analysis}
+
+As e-commerce scales rapidly expand, privacy protection technologies need to maintain efficient operation as user numbers, transaction volumes, and data scales increase. Scalability assessment needs to consider system performance in high-concurrency environments, adaptability to changes in participant numbers, and coordination capabilities in distributed deployments.
+
+\textbf{\ac{AES}} has excellent horizontal scaling capabilities. \citet{wang_privacy-protection_2024} observed that \ac{AES} algorithms themselves are highly suitable for parallel processing, achieving near-linear performance scaling on multi-core processors and distributed systems. Actual tests show that on server clusters with 16 cores, encryption and decryption throughput can reach 14-15 times single-core performance, with scaling efficiency of about 90\%. However, \citet{yang_blockchain-based_2024} points out that as system scale increases, key management complexity grows super-linearly, especially in multi-party collaborative environments, where secure and efficient key synchronization and rotation become scalability bottlenecks. Research data shows that when participating nodes increase from 10 to 100, key management overhead increases by about 15 times, far higher than a linear proportion.
+
+From a system theory perspective, the scalability of \ac{AES} is mainly limited by Amdahl's Law \citep{george_comparative_2021}---the algorithm itself has high parallelism, but serial parts such as key management become expansion bottlenecks. This problem is particularly prominent in large-scale e-commerce systems, as growth in users and transactions directly leads to super-linear increases in key management complexity.
+
+\textbf{\ac{RSA}} performs relatively well in system expansion. \citet{jiang_research_2022} analyzes that the distributed nature of \ac{PKI} gives \ac{RSA} good scalability when the number of participants increases, without needing to maintain separate keys for each pair of participants as in symmetric encryption. However, its computationally intensive nature limits its application in high-concurrency scenarios. \citet{khamesra_data_2024}'s performance evaluation shows that \ac{RSA}-2048's processing capability has only 50-60\% parallel efficiency on multi-core processors, far lower than \ac{AES}. Additionally, key management systems (such as certificate authorities) may become scalability bottlenecks, especially in certificate verification and revocation checking.
+
+The theoretical scalability model of \ac{RSA} is more complex \citep{marcolla_survey_2022}---\ac{PKI} structures reduce the $O(n^2)$ complexity problem of key management, but operations such as certificate verification may become new bottlenecks in high-concurrency scenarios. E-commerce platforms need to find a balance between performance requirements for identity verification/signature operations and overall system throughput.
+
+\textbf{\ac{HE}} faces severe scalability challenges. \citet{chen_application_2020}'s experiments prove that \ac{HE} operations are difficult to effectively parallelize, with limited performance improvements as processor core counts increase. Specifically, when increasing from 4 cores to 16 cores, performance improves by only about 2.2 times, with scaling efficiency less than 40\%. More critically, the computational complexity of \ac{HE} has a near-exponential relationship with data volume. \citet{pang_privacy-preserving_2021} observed that when data volume doubles, the time for certain \ac{HE} computations might increase 3-4 times. This non-linear characteristic makes \ac{HE} difficult to adapt to the growing data scale and complexity in e-commerce.
+
+The scalability challenge of \ac{HE} stems from its basic theoretical construction---to support computation on ciphertext, algorithms must operate on complex algebraic structures, resulting in non-linear relationships between computational complexity and data volume \citep{hamza_towards_2022}. For e-commerce platforms, this limitation means that \ac{HE} is more suitable for specific, limited data analysis tasks rather than large-scale real-time processing.
+
+\textbf{\ac{ZKPs}} have limited scalability in proof generation but perform better in verification. \citet{wang_blockchain_2021} points out that the generation of a single \ac{ZKPs} is difficult to effectively parallelize, though different proofs can be generated in parallel. The verification process is relatively efficient, with most \ac{zk-SNARKs} supporting batch verification, allowing multiple proofs to be verified in nearly the same time. \citet{lavin_survey_2024} analyzed that during e-commerce peak periods, proof generation becomes the main bottleneck, while verification endpoints can usually maintain good scalability. Notably, recent research such as the optimization scheme proposed by \citet{bontekoe_verifiable_2023} has reduced proof generation overhead by about 35\% in specific scenarios through proof reuse and incremental proof techniques, providing new ideas for improving scalability.
+
+This scalability asymmetry between proof generation and verification stems from the theoretical design of \ac{ZKPs}---proof generation involves complex cryptographic commitments and knowledge extraction, while verification is intentionally designed to be efficient \citep{beghaeiraveri_broadcast_2020}. For e-commerce applications, this suggests an architectural pattern: place proof generation in offline or batch processing environments while reserving verification for online transaction processing.
+
+\textbf{\ac{SSS}} has good horizontal scaling capabilities in distributed environments. \citet{zhou_using_2021}'s experiments show that increasing the number of participants $n$ in a $(t,n)$ threshold scheme (keeping threshold $t$ constant) has little impact on system performance, mainly increasing the communication overhead of initial share distribution. Additionally, \ac{SSS} algorithms have good parallel characteristics. \citet{itok_dwi_kurniawan_importance_2024} demonstrate that during the sharing and reconstruction phases, computational tasks can be effectively parallelized, achieving about 6.5 times acceleration on 8-core processors. However, the main challenge for \ac{SSS} in high-concurrency environments is frequent network communication and coordination overhead, especially in geographically distributed systems where communication latency may become the main bottleneck.
+
+From a theoretical perspective, the scalability of \ac{SSS} is constrained by the CAP theorem of distributed systems \citep{cheng_efficient_2018, pilaram_efficient_2020}. In e-commerce environments, particular attention must be paid to handling participant node failures and network partitions while maintaining data consistency, which is critical for globally distributed platforms.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Scalability comparison of mainstream privacy algorithms}
+    \label{tab:algo_scalability_cn}
+    \begin{tabular}{p{1.5cm} p{2.5cm} p{2cm} p{3.2cm} p{3.2cm}}
+        \toprule
+        \textbf{Algorithm} & \textbf{High-Concurrency Support}                    & \textbf{Horizontal\newline Scaling\newline Efficiency}                     & \textbf{Scalability\newline Bottleneck} & \textbf{Distributed\newline Adaptability}  \\
+        \midrule
+        \ac{AES}           & Excellent                                            & High ($\sim$90\%)                                                & Key management complexity                             & Good (key synchronization is the main challenge)                                        \\
+        \midrule
+
+        \ac{RSA}           & Moderate                                             & Medium (50-60\%)                                                 & Computationally intensive operations                  & Good (\ac{PKI} architecture supports distribution)                                      \\
+        \midrule
+
+        \ac{HE}            & Poor                                                 & Low ($<$40\%)                                                    & Computational complexity increases near-exponentially    & Poor (difficult to distribute processing)      \\
+        \midrule
+
+        \ac{ZKPs}          & Proof generation: Limited\newline Verification: Good & Proof: Low (30-40\%)\newline Verification: Medium-high (70-80\%) & Proof generation computational complexity      & Moderate (verification can be distributed; proof generation is difficult to distribute) \\
+        \midrule
+
+        \ac{SSS}           & Good                                                 & Medium-high ($\sim$80\%)                                         & Network communication and coordination overhead      & Excellent (naturally distributed architecture)      \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:algo_scalability_cn} summarizes the scalability of each algorithm. \ac{AES} performs best in high-concurrency environments, though key management becomes a scaling bottleneck; \ac{RSA} provides good participant scalability through a \ac{PKI} architecture, but computational overhead limits concurrent processing; \ac{HE} shows poor scalability in all dimensions; \ac{ZKPs} have good scalability in verification, but proof generation remains a bottleneck; while \ac{SSS} performs well in horizontal scaling due to its naturally distributed architecture, though network communication overhead must be considered.
+
+Based on the above analysis, there are clear differences in performance, security, and scalability among various privacy protection algorithms in e-commerce scenarios. These differences stem from the basic theoretical constructs and design goals of the algorithms:
+\begin{itemize}
+    \item \ac{AES} and \ac{RSA} are both mature and efficient encryption technologies. In practice, a hybrid mode (e.g., \ac{RSA} for key exchange + \ac{AES} for bulk encryption) is often adopted to balance performance and security \citep{raj_blockchain_2024}. This combination can effectively address most e-commerce data protection scenarios but still has limitations in key management and dynamic permission control \citep{yang_blockchain-based_2024}.
+    \item \ac{HE} and \ac{ZKPs} have enormous potential in privacy computing and anonymous verification, but are constrained by high computational overhead and are currently more suitable for local or offline scenarios, making it difficult to meet the real-time and high-concurrency requirements of e-commerce platforms \citep{chen_application_2020, lavin_survey_2024}. Hardware acceleration and algorithm optimization may be needed in the future to overcome these bottlenecks \citep{hamza_towards_2022}.
+    \item \ac{SSS} has strong fault tolerance and security advantages in distributed key management and multi-party collaboration, but traditional implementations lack verification mechanisms and dynamic threshold adjustment capabilities, limiting their direct application in dynamic e-commerce business environments \citep{cheng_efficient_2018, itok_dwi_kurniawan_importance_2024}.
+\end{itemize}
+
+Existing research shows that combining multiple technologies has become the mainstream trend to meet the complex and changing privacy protection needs of e-commerce. For example, the scheme proposed by \citet{raj_blockchain_2024} combines \ac{AES}, \ac{RSA}, and \ac{Blockchain} to maintain high transaction processing efficiency while providing strong security; \citet{zhou_using_2021} integrates \ac{SSS} with \ac{Blockchain}, enhancing the tamper-proof capability and audit transparency of distributed storage; while \citet{bontekoe_verifiable_2023} explores the combination of \ac{ZKPs} and verifiable credentials, providing a privacy-protecting identity verification framework for e-commerce.
+
+However, these hybrid solutions still face challenges in overall coordination and optimization, especially in areas such as dynamic access control, high-concurrency transactions, and multi-party collaboration, where existing technology combinations struggle to simultaneously meet requirements for performance, security, and flexibility \citep{saroop_blockchain-based_2024, gao_privacy-preserving_2020}. This situation provides a clear breakthrough direction and theoretical foundation for the \ac{DVSS-PPA} proposed in this research.
+
+
+\section{Research Gaps}
+
+Through a systematic review of existing literature on technical status, application requirements, and major challenges, it can be observed that despite continuous advancements in encryption, privacy computing, and distributed storage, existing technologies still have notable deficiencies in addressing dynamic environments, \ac{HCS}, compliance requirements, and multi-party collaborative data sharing. The following sections will elaborate on the existing challenges from four interrelated perspectives—dynamic privacy protection, \ac{HCS}, regulatory compliance, and multi-party collaboration—explaining their cross-impacts with specific cases and data from literature, thus identifying research directions for proposing a novel privacy protection architecture.
+
+\subsection{Challenges in Dynamic Privacy Protection}
+
+E-commerce platforms require privacy protection that can adjust access control in real-time based on data dynamics and flexibly adapt to different application scenarios. However, existing research reveals the following issues:
+
+\begin{enumerate}
+    \item \textbf{Fixed Threshold Problem in \ac{SSS}}: Most current \ac{SSS} implementations use a fixed threshold $k$ that cannot dynamically adjust according to real-time transaction volume or data sensitivity, often creating trade-offs between security and availability \citep{cheng_efficient_2018, zhou_using_2021}. Experiments by \citet{zhou_using_2021} demonstrate that the security risk differences between e-commerce promotional peaks and regular days can reach 3-5 times, yet fixed threshold schemes cannot adapt to such fluctuations. Additionally, \citet{beghaeiraveri_broadcast_2020} points out that different types of data (such as \ac{PII} versus order details) require different levels of protection strength, which fixed threshold models struggle to provide.
+
+    \item \textbf{Insufficient Data Recovery Mechanisms}: When some nodes maliciously tamper with share data, existing recovery schemes may fail or lead to incomplete recovery. Research indicates that after being attacked, the reconstruction success rate of some distributed storage systems decreases significantly \citep{gao_privacy-preserving_2020}. \citet{pilaram_efficient_2020} experimentally confirmed that in traditional Shamir schemes, just one malicious node providing incorrect shares can cause the entire reconstruction process to fail or produce erroneous results—an unacceptable risk in highly sensitive scenarios such as financial transactions.
+
+    \item \textbf{Computational Efficiency Issues}: Traditional reconstruction algorithms (such as those based on linear interpolation) have relatively high computational complexity and, in high-frequency transaction environments, the recovery process experiences long delays that cannot meet the system's millisecond-level response requirements. User experience research by \citet{mcdonald_annoying_2021} shows that response times exceeding 300ms for e-commerce payment operations significantly affect user conversion rates, while existing secret sharing schemes typically require over 500ms for large-scale data reconstruction, representing a clear gap between technical capabilities and business requirements. \citet{cheng_efficient_2018} further points out that as the number of participants grows, reconstruction computational complexity increases quadratically, which is unsustainable in large e-commerce ecosystems.
+\end{enumerate}
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Existing methods and deficiencies in dynamic privacy protection}
+    \begin{tabular}{p{0.25\textwidth}p{0.3\textwidth}p{0.35\textwidth}}
+        \toprule
+        \textbf{Research Direction}  & \textbf{Existing Methods}                                            & \textbf{Deficiencies}                                                                                                                                         \\
+        \midrule
+        Data partitioning techniques & \ac{SSS} \citep{leong_peng_chor_shamirs_1999, zhou_using_2021} & Fixed thresholds, lack of dynamic adjustability; unable to adapt to fluctuating security requirements        \\
+        \midrule
+
+        Dynamic access control       & Traditional \ac{RBAC}, \ac{ABAC} \citep{gao_privacy-preserving_2020}    & Insufficient capability for real-time permission changes in multi-role, multi-scenario environments; difficulty handling temporary authorization requirements \\
+        \midrule
+
+        Data integrity protection    & \ac{MT} \citep{pilaram_efficient_2020}                               & Limited defense against malicious node tampering, high verification mechanism overhead, lack of efficient verification mechanisms                             \\
+        \midrule
+
+        Efficient data recovery      & Linear interpolation-based methods \citep{cheng_efficient_2018}                         & High computational complexity (O(n²)), difficulty addressing high-concurrency scenarios; lack of parallel optimization \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:existing_approaches_gaps}
+\end{table}
+
+From a theoretical perspective, these challenges reflect a fundamental contradiction between static protection models and dynamic business requirements in existing technologies. \citet{beghaeiraveri_broadcast_2020} proposed a broadcast \ac{DVSS-PPA} theoretical framework providing a foundation for dynamic threshold adjustment, but its implementation complexity remains high. To address these issues, this research aims to achieve adaptive protection for real-time transaction volumes and data sensitivity by combining \ac{SmartContracts} with dynamic threshold mechanisms; incorporate lightweight \ac{ZKPs} technology in the share generation and recovery phases to ensure share verification without significantly increasing computational burden; and significantly improve data recovery efficiency through parallel computing optimization and approximate algorithms, providing a suitable privacy protection solution for \ac{HCS} e-commerce environments.
+
+\subsection{Challenges in High-Concurrency Scenarios}
+
+E-commerce platforms typically face pressure from numerous simultaneous orders and payment transactions, requiring a balance between data privacy and real-time processing. The main pain points in high-concurrency scenarios currently include:
+
+\begin{enumerate}
+    \item \textbf{High Computational Overhead of Privacy Computing}: While \ac{ZKPs} and \ac{HE} can perform complex calculations without revealing sensitive information, their substantial computational overhead can cause serious delays in high-concurrency environments. Research by \citet{mcdonald_annoying_2021} indicates that generating a \ac{zk-SNARKs} proof with 10 transaction condition verifications requires 500-800ms on standard server configurations, creating a severe performance bottleneck in environments processing tens of thousands of transactions per second. \citet{chen_application_2020} experimentally demonstrated that \ac{HE} increases processing time by 37-65 times in typical e-commerce data query scenarios, far exceeding acceptable user delay thresholds.
+
+    \item \textbf{Blockchain Throughput Bottlenecks}: While \ac{Blockchain} is gaining attention as a decentralized data management approach, its \ac{TPS} is far lower than traditional databases, making it difficult to support millions of daily transactions on e-commerce platforms \citep{saroop_blockchain-based_2024}. Test data from \citet{liu_privacy_2023} shows that the Ethereum mainnet can only process 15-30 transactions per second, and while Solana achieves 2,500 \ac{TPS}, this is still far below the potential 10,000+ \ac{TPS} requirement that large e-commerce platforms may face during promotional peaks. \citet{nguyen_zvote_2022} further points out that when combined with privacy protection features, \ac{Blockchain} performance typically decreases by 50-70\%, making it difficult to apply directly to e-commerce transaction main pathways.
+
+    \item \textbf{Balance Challenge Between Security and Performance}: Solutions that enhance security often negatively impact system real-time performance, and comprehensive solutions that balance strong security with low latency are currently lacking. Stress tests by \citet{huang_trusted_2023} show that when introducing high-strength privacy protection mechanisms, system throughput decreases by an average of 63\% while CPU utilization increases by 312\%—performance losses that are often unacceptable in competitive e-commerce environments.
+\end{enumerate}
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Existing methods and limitations in high-concurrency scenarios}
+    \begin{tabular}{p{0.25\textwidth}p{0.3\textwidth}p{0.35\textwidth}}
+        \toprule
+        \textbf{Research Direction} & \textbf{Existing Solutions}                                                           & \textbf{Limitations}                                                                                                                                                             \\
+        \midrule
+        \ac{ZKPs} Optimization      & \ac{zk-SNARKs} \citep{wang_blockchain_2021}, \ac{zk-STARKs} \citep{lavin_survey_2024} & Proof generation computational overhead still above 500ms; trade-offs between trusted setup and proof size remain unresolved; limited hardware acceleration support \\
+        \midrule
+
+        \ac{Blockchain} Scaling     & Layer-2 (Rollups, Plasma) \citep{saroop_blockchain-based_2024}              & Performance decreases by 50-70\% when combined with privacy protection technologies; significant trade-offs between security and \ac{TPS} remain; data availability challenges \\
+        \midrule
+
+        Parallel Computing          & Distributed caching, parallel architectures \citep{cheng_efficient_2018}                                     & Serial characteristics of security mechanisms constrain parallel efficiency; significant distributed consistency overhead; lack of optimization frameworks for privacy computing      \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:existing_approaches_limitations}
+\end{table}
+
+These challenges indicate that applying privacy protection technologies in \ac{HCS} e-commerce environments requires breaking through traditional security–performance trade-off paradigms. This research aims to explore solutions through the following directions: adopting \ac{zk-STARKs} variants that do not require trusted setup, combined with pre-computation and proof reuse techniques to significantly reduce computational burden in real-time transaction phases; introducing Layer-2 scaling solutions—especially Rollup mechanisms optimized for privacy transactions—to improve \ac{Blockchain} throughput for processing private data; and designing multi-layered data processing architectures that apply different strengths of privacy protection mechanisms to data of varying priority levels, thereby achieving a balance between security and performance across the system.
+
+\subsection{Regulatory Compliance Issues}
+
+Globally, privacy regulations such as \ac{GDPR}, \ac{PIPL}, and \ac{CCPA} have imposed strict requirements on cross-border data flows, user data deletion, and data transparency, which existing technologies still struggle to fully satisfy:
+
+\begin{enumerate}
+    \item \textbf{Compliance in Cross-Border Data Sharing}: E-commerce often involves multi-country data flows, but there is currently a lack of unified technical systems that can efficiently manage data and enable cross-border flows while satisfying multiple national regulations such as \ac{GDPR} and \ac{PIPL} \citep{calzada_citizens_2022}. Survey data from \citet{november_nature_2023} shows that 78\% of multinational e-commerce platforms have increased IT infrastructure investments by an average of 42\% due to data localization requirements, while data analysis timeliness has decreased by 28\%. This compliance cost is particularly burdensome for small and medium-sized e-commerce platforms, constraining their global expansion.
+
+    \item \textbf{Conflict Between \ac{Blockchain} Immutability and User Deletion Rights}: Data on \ac{Blockchain} is difficult to permanently delete, creating a fundamental conflict with the "right to be forgotten" emphasized by \ac{GDPR} \citep{dhar_california_2021}. Analysis by \citet{wang_blockchain_2021} confirms that 85\% of \ac{Blockchain}-based e-commerce storage solutions cannot fully meet \ac{GDPR}'s data deletion requirements, a contradiction that has become a major barrier to \ac{Blockchain} application in the EU e-commerce market. \citet{politou_blockchain_2019} points out that this is not merely a technical issue but a fundamental conflict between privacy design philosophy and core \ac{Blockchain} values, requiring new technical paradigms for reconciliation.
+
+    \item \textbf{Compliance Disputes Regarding Privacy-Enhancing Technologies}: There is still no unified industry recognition of how advanced technologies such as \ac{ZKPs} or \ac{HE} can satisfy data visibility and regulatory requirements at the audit and compliance levels \citep{bukaty_california_2019}. \citet{lavin_survey_2024} notes that regulatory authorities require both transparent, auditable data processing and user privacy protection—seemingly contradictory requirements that challenge privacy technology applications. Legal analysis by \citet{klymenko_privacy-enhancing_2023} further indicates that currently only 23\% of privacy-enhancing schemes can simultaneously satisfy both transparency and privacy protection regulatory requirements, a proportion that falls to 17\% in the European market.
+\end{enumerate}
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Major compliance requirements and technical challenges}
+    \begin{tabular}{p{0.15\textwidth}p{0.35\textwidth}p{0.4\textwidth}}
+        \toprule
+        \textbf{Regulation}                                            & \textbf{Core Requirements}                                                                                                           & \textbf{Technical Challenges}                                                                                                                                                               \\
+        \midrule
+        \ac{GDPR} \citep{calzada_citizens_2022}                        & Right to erasure (Article 17); Data minimization (Article 5); Data portability (Article 20)              & \ac{Blockchain} immutability hinders permanent deletion; cross-chain data portability technology is immature; static encryption schemes struggle to implement selective deletion \\
+        \midrule
+        \ac{CCPA} \citep{bukaty_california_2019, dhar_california_2021} & User right to opt out of data sharing (§1798.120); Right to know (§1798.100); Right to deletion (§1798.105) & Traditional platforms lack transparency in data analysis; cross-platform permission management mechanisms are missing; difficult to verify whether third parties have actually deleted data \\
+        \midrule
+        \ac{PIPL} \citep{november_nature_2023}                         & Restrictions on cross-border data transfers (Article 38); Separate consent requirements (Article 13); Data localization (Article 40)              & Difficult to unify compliance for multi-country data processing; security assessment standards differ across jurisdictions; lack of verifiable audit mechanisms for cross-border data flows \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:regulation_challenges}
+\end{table}
+
+To address these compliance challenges, this research aims to explore the following directions: implementing revocable credential mechanisms in \ac{Blockchain} environments to support the "right to be forgotten" by storing only data references rather than original data on-chain, coupled with "soft deletion" through dynamic threshold secret sharing; designing data processing templates compliant with multinational regulations, using \ac{ZKPs} to allow systems to prove compliance without disclosing specific user data; and developing a hierarchical data audit framework that provides sufficient transparency to meet regulatory requirements while protecting privacy. These innovations can not only solve current compliance challenges but also provide a more adaptable technical foundation for potential future regulatory changes.
+
+\subsection{Privacy Management in Multi-Party Collaboration}
+
+In e-commerce ecosystems, platforms, payment institutions, logistics companies, and advertisers often need to share and collaboratively process data, but privacy protection measures correspondingly increase the difficulty of cross-entity collaboration. Key issues include:
+
+\begin{enumerate}
+    \item \textbf{Limitations of Traditional Access Control Mechanisms}: Mechanisms such as \ac{RBAC} or \ac{ABAC} struggle to dynamically change permissions in multi-platform, multi-role scenarios, resulting in delayed permission management or blurred boundaries that increase the risk of sensitive data exposure \citep{gao_privacy-preserving_2020}. Specific data shows that 42\% of e-commerce platforms have excessive permission granting issues, and 23\% have permission update delays (averaging over 72 hours). Assessments by \citet{goodwin_instance-level_2002} indicate that e-commerce platforms can implement only 3-4 layers of data classification protection on average, far below the 8-10 layers of fine-grained control required for complex business scenarios.
+
+    \item \textbf{Balance Between Security and Efficiency in Data Sharing}: Multi-party joint computation and data sharing require a balance between strong privacy and low latency. Research by \citet{liu_privacy_2023} found that existing joint computation solutions may increase computational overhead and communication volume by 3-5 times when multiple parties participate, extending operations that originally took 50ms to 150-250ms. A survey by \citet{zhang_survey_2023} shows that while 73\% of e-commerce platforms claim to have implemented tiered data sharing strategies, only 29\% provide truly fine-grained on-demand authorization, with most platforms still adopting coarse-grained "all or nothing" sharing models.
+
+    \item \textbf{Lack of Dynamic Trust Evaluation and Audit Mechanisms}: Collaborative environments lack complete trust mechanisms and audit trails, with insufficient support for permission changes, data logging, and real-time auditing. Security analysis by \citet{huang_trusted_2023} shows that 85\% of data breaches are related to oversharing or temporary access rights that were not revoked in a timely manner. \citet{raj_blockchain_2024} further points out that cross-organizational trust in the current e-commerce ecosystem is primarily based on static protocols and manual reviews, lacking automated trust measurement and dynamic adjustment mechanisms, which appears particularly outdated in rapidly changing business environments.
+\end{enumerate}
+
+The challenges of multi-party collaborative privacy management stem from traditional privacy protection models assuming clear trust boundaries and static data flows, while modern e-commerce ecosystems are dynamic, complex trust networks. To address these challenges, this research aims to develop context-aware dynamic access control mechanisms that combine data partitioning, dynamic thresholds, and fine-grained authorization; design distributed audit systems that use \ac{Blockchain} immutability to record access logs and implement dynamic trust scoring of participants through \ac{SmartContracts}; and integrate \ac{SMPC} with improved secret sharing to implement the principle of "minimum necessary disclosure" in multi-party collaboration, ensuring that the data sharing process does not leak sensitive information irrelevant to business requirements.
+
+Based on the comprehensive analysis above, the four major research gaps identified in this study (dynamic privacy protection, \ac{HCS} adaptation, regulatory compliance technology, and multi-party collaboration management) are interrelated, forming a systemic challenge. Improvements in existing technologies along single dimensions cannot comprehensively solve these problems, requiring a new type of privacy protection architecture that holistically considers various requirements. Building on these findings, this research will design a new privacy protection architecture (\ac{DVSS-PPA}) from multiple dimensions including \ac{SmartContracts}, optimized \ac{ZKPs}, Layer-2 scaling solutions, and flexible multi-party collaboration mechanisms to address key challenges in dynamic privacy protection, \ac{HCS} processing, regulatory compliance, and multi-party data sharing. This has not only important innovative value in theory but also significant implications for e-commerce platforms building secure, efficient, and scalable privacy protection solutions in practice.
+
+
+\section{Summary}
+
+This chapter systematically reviews the evolution, current status, and challenges of privacy protection technologies in e-commerce environments. Through analysis ranging from early communication encryption to modern distributed privacy protection technologies, the chapter reveals key development trends and technological limitations in e-commerce privacy protection.
+
+First, the examination of privacy protection history shows that the field has evolved from simple communication encryption to comprehensive protection systems integrating multiple technologies. Early technologies mainly focused on communication content confidentiality and identity anonymity, while modern technologies emphasize full lifecycle data protection, particularly for multi-party collaboration in \ac{HCS} and strict compliance environments.
+
+Second, the systematic comparison of mainstream privacy protection technologies indicates that currently no single technical solution can simultaneously satisfy requirements for high performance, strong security, and flexible control. \ac{AES}, \ac{RSA}, \ac{HE}, \ac{ZKPs}, and \ac{SSS} each have advantages but also obvious limitations, particularly in the fundamental trade-offs between the multiple requirements of e-commerce such as high throughput, low latency, and strong privacy protection.
+
+Finally, by analyzing the current status and challenges of e-commerce privacy protection, this chapter identifies four key research gaps: (1) lack of dynamically adaptive threshold mechanisms; (2) performance bottlenecks of privacy computing technologies in \ac{HCS} environments; (3) potential conflicts between technological characteristics and regulatory requirements; and (4) existing permission management models' inability to meet complex and changing business relationships. These gaps not only reflect technological challenges but also reveal that privacy protection theoretical frameworks need to evolve from static to dynamic, from singular to comprehensive, and from isolated to collaborative.
+
+Based on the above analysis, this research will propose a \ac{DVSS-PPA} in Chapter 3, aiming to build a privacy protection framework that balances performance and security, flexibility and compliance by integrating the advantages of \ac{SSS}, \ac{ZKPs}, and \ac{Blockchain} to address data storage privacy challenges in e-commerce scenarios.
+

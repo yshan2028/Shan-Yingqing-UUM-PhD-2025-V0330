@@ -1,0 +1,249 @@
+% Chapter 1: Introduction
+% English version based on Chinese draft content
+% This dissertation is for the proposal defense, titled: Research on E-commerce Privacy Protection Algorithm Based on Dynamic Verifiable Secret Sharing
+
+\chapter{Introduction}\label{ch:introduction}
+
+\section{Research Background}\label{sec:background}
+
+Grid computing emerged from meta-computing in the mid-1990s with the introduction of middleware to serve as a wide area infrastructure. Similarly, e-commerce platforms have become essential infrastructure in the digital economy. Their rapid growth has led to massive accumulation of user-sensitive data, including personal identity information, transaction histories, and payment credentials \citep{bosri2021}. During this time, several privacy protection methods have been developed to support e-commerce applications. However, while these data provide important support for business intelligence and personalized services, they also expose users to serious privacy and security risks. The centralized data storage model used by most e-commerce platforms creates single points of failure, making them attractive targets for cybercriminals. This situation exposes users to privacy breaches and cyber threats that were previously unimaginable \citep{padmashree2022,pramanik2022,wahshat2023}.
+
+The Massachusetts Office of Consumer Affairs and Business Regulation (OCABR) data reveals the severity of this privacy crisis. Reported data breaches in the state increased dramatically from 32 incidents affecting 17,503 residents in 2007 to 2,429 incidents affecting 6,936,499 residents in 2023. System intrusions remain the main attack method, accounting for 36\% of breach incidents. These attacks typically involve stolen credentials or ransomware deployment. Each incident costs millions of dollars to affected organizations.
+
+Table \ref{tab:ecommerce_breaches} presents eleven significant privacy breach incidents that occurred in the e-commerce sector between 2020 and 2024. These incidents demonstrate the escalating frequency and severity of data security threats in digital commerce environments. The incidents collectively affected over 1.5 billion individuals and highlight the urgent need for enhanced privacy protection mechanisms in e-commerce platforms.
+
+\vspace{-5cm}
+
+\begin{landscape}
+\begin{table}[t!]
+\centering
+\caption{Significant privacy breach incidents in the e-commerce sector (2020-2024)}
+\label{tab:ecommerce_breaches}
+{\footnotesize
+\begin{tabular}{p{3cm} p{3.5cm} p{3.5cm} p{6cm} p{2.5cm} p{3.5cm}}
+\toprule
+\textbf{Date} & \textbf{Organization} & \textbf{Industry} & \textbf{Description} & \textbf{Affected Individuals} & \textbf{Reference} \\
+\midrule
+June 25, 2024 & Ticketing Platform & Entertainment & Personal info and payment data breach & 560 million & \cite{ticketmaster2024} \\
+June 18, 2024 & Luxury Retailer & Retail & Customer data and partial credit card info leaked & 31 million & \cite{neiman2024} \\
+June 2, 2024 & Fashion Retailer & Fashion & Customer records and payment data stolen & 57 million & \cite{advance2024} \\
+May 22, 2024 & Australian Ticketing Company & Entertainment & User records stolen and sold on dark web & 30 million & \cite{ticketek2024} \\
+May 5, 2023 & Clothing Enterprise & Fashion & ALPHV ransomware attack, personal data exposed & 35.5 million & \cite{puma2023} \\
+April 11, 2023 & UK Sports Retailer & Sports Retail & Customer order data from 2018-2020 leaked & 10 million & \cite{jdsports2023} \\
+March 15, 2023 & Weee! Grocery Service & Food E-commerce & User shopping data and personal info breach & 1.1 million & \cite{weee2023} \\
+April 9, 2022 & Food Delivery Platform & Food Service & Personal info and partial payment data exposed & 4.9 million & \cite{doordash2022} \\
+March 28, 2022 & Outdoor Apparel Brand & Apparel & Customer personal and billing info leaked & 194,000 & \cite{patagonia2022} \\
+February 11, 2021 & Men's Clothing Brand & Fashion & Cloud database stolen, customer data leaked & 12 million & \cite{bonobos2021} \\
+January 30, 2020 & Alcohol Delivery Platform & Beverage Delivery & Consumer personal info and delivery data stolen & 2.5 million & \cite{drizly2020} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\end{landscape}
+
+The evolution of privacy protection technologies in e-commerce environments is depicted in Figure \ref{fig:privacy_tech_trends}. The figure shows the adoption rates of various security mechanisms from 2015 to 2025. It demonstrates a clear trend toward dynamic adaptive algorithms. This reflects the industry's recognition of the limitations of static protection methods and the growing demand for more advanced privacy protection solutions.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.3]
+        \begin{axis}[
+            xlabel={Year},
+            ylabel={Technology Adoption Rate (\%)},
+            xmin=2015, xmax=2025,
+            ymin=0, ymax=100,
+            xtick={2015,2017,2019,2021,2023,2025},
+            ytick={0,20,40,60,80,100},
+            legend pos=north west,
+            ymajorgrids=true,
+            grid style=dashed,
+        ]
+
+            \addplot[
+                color=blue,
+                mark=square,
+            ]
+            coordinates {
+                (2015,10)(2017,15)(2019,25)(2021,40)(2023,48)(2025,55)
+            };
+
+            \addplot[
+                color=red,
+                mark=triangle,
+            ]
+            coordinates {
+                (2015,5)(2017,12)(2019,22)(2021,35)(2023,55)(2025,68)
+            };
+
+            \addplot[
+                color=green,
+                mark=o,
+            ]
+            coordinates {
+                (2015,3)(2017,8)(2019,15)(2021,25)(2023,42)(2025,65)
+            };
+
+            \addplot[
+                color=black,
+                mark=diamond,
+                dashed
+            ]
+            coordinates {
+                (2015,40)(2017,50)(2019,62)(2021,75)(2023,88)(2025,95)
+            };
+
+            \legend{Static Secret Sharing,\ac{VSS},Dynamic Adaptive Algorithms,Security Needs Growth Trend}
+        \end{axis}
+    \end{tikzpicture}
+    \caption[E-commerce Privacy Protection Technology Development Trends]{E-commerce Privacy Protection Technology Development Trends (2015--2025)}
+    \label{fig:privacy_tech_trends}
+\end{figure}
+
+Furthermore, the overall growth rate of data breaches across multiple years demonstrates an increasing trend globally. In the first half of 2025 alone, dozens of major breach incidents have been reported. These incidents cover critical industries such as healthcare, retail, and finance \citep{baig2025,drapkin2025,liu2025}. Given this increasing trend, it becomes important to rethink existing protection methods rather than relying only on static models.
+
+Table \ref{tab:2025_breaches} illustrates this alarming trend. The year 2025 has witnessed a continuation of this pattern with ten major data breach incidents across various sectors. These incidents affected millions of individuals and demonstrate the persistent vulnerabilities in current data protection frameworks.
+
+\begin{landscape}
+\begin{table}[t!]
+\centering
+\caption{Selected data breach cases reported in 2025}
+\label{tab:2025_breaches}
+{\footnotesize
+\begin{tabular}{p{3cm} p{3.5cm} p{3.5cm} p{6cm} p{2.5cm} p{3.5cm}}
+\toprule
+\textbf{Date} & \textbf{Organization} & \textbf{Industry} & \textbf{Description} & \textbf{Affected Individuals} & \textbf{Reference} \\
+\midrule
+June 25, 2025 & Sony Pictures & Media Entertainment & Ransomware attack with confidential data leaked & 1.1 million & \cite{sonypictures2025} \\
+June 18, 2025 & Delta Airlines & Aviation & Third-party supplier attack, passenger data breach & 790,000 & \cite{delta2025} \\
+June 2, 2025 & Alibaba Cloud & Cloud Services & Supply chain misconfiguration, massive log exposure & 3.5 million & \cite{alibaba2025} \\
+May 22, 2025 & eBay & Retail & Payment card and address data leaked & 2.6 million & \cite{ebay2025} \\
+May 5, 2025 & Citibank & Financial Services & Sensitive financial data breach & 1.4 million & \cite{citibank2025} \\
+April 11, 2025 & Yale New Haven Health & Healthcare & Massive healthcare data breach & 5.6 million & \cite{yale2025} \\
+April 9, 2025 & Blue Shield of California & Health Insurance & Three-year data breach exposure & 4.7 million & \cite{blueshield2025} \\
+March 28, 2025 & Frederick Health & Healthcare & Extensive breach with sensitive health data & 934,326 & \cite{frederick2025} \\
+February 11, 2025 & New Era Life Insurance & Insurance & Sensitive insurance data breach & 335,506 & \cite{newera2025} \\
+January 30, 2025 & Community Health Center & Healthcare & Largest health data breach of the year & 1 million+ & \cite{chc2025} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\end{landscape}
+
+\ac{DVSS} technology has emerged as a promising privacy protection method. Shamir \citep{shamir_secretsharing_1979} first proposed the secret sharing scheme that established the theoretical foundation. Feldman \citep{feldman_vss_1987} further developed the verification mechanism. Recent research by \citep{dziembowski_secretsharing_2024} demonstrates that \ac{DVSS} can provide strong security guarantees in distributed environments. However, \citep{xing_evolvingsecret_2024} identified significant gaps between theory and practice when existing \ac{DVSS} technologies are applied to e-commerce environments.
+
+Given the high sensitivity of personal data in e-commerce environments and the complex stakeholder ecosystem, there is an urgent need for a \ac{DVSS} framework that can dynamically adjust parameters. This framework must support detailed permission control and maintain strong security guarantees. It must effectively balance privacy, performance, and usability while providing realistic pathways for practical deployment and scaling.
+
+\section{Problem Statement}\label{sec:problem_statement}
+
+Identifying and reducing privacy risks in dynamic e-commerce environments is complex due to their distributed and diverse nature \citep{bosri2021,padmashree2022}. In typical privacy protection algorithms, the data classification and protection methods often consider static risk assessments when implementing security measures. However, they do not consider the dynamic business context or real-time threat landscape. This may lead to uncertain protection effectiveness. Data with low static risk scores could have high vulnerability under specific business scenarios.
+
+Despite growing awareness of privacy protection requirements, existing technologies face significant limitations when used in e-commerce environments. Traditional cryptographic methods provide strong theoretical security guarantees but lack the flexibility required for dynamic business scenarios \citep{duarte2024protection,mishra2023enhancing}. These methods fail to properly balance privacy protection with operational efficiency. This creates a pressing need to rethink the basic foundations of privacy protection for e-commerce applications.
+
+Current secret sharing schemes present additional challenges due to their reliance on static thresholds and fixed committee structures. This makes them unsuitable for the dynamic, high-concurrency, and multi-stakeholder nature of e-commerce transactions. Furthermore, most existing solutions do not include business-driven sensitivity assessment methods. This requires a more adaptive approach that aligns with real-world operational requirements.
+
+This uniform treatment of data creates critical problems, regardless of actual business value and risk levels. Organizations face either over-protection that reduces system performance or under-protection that exposes sensitive information to unnecessary risks. Therefore, it is essential to design methods that are sensitive to both risk context and business value.
+
+Current verifiable secret sharing privacy protection algorithms mainly use static threshold secret sharing and fixed encryption strategies for e-commerce data protection. Recent studies demonstrate that these models lack the necessary flexibility to adapt to changing user contexts, access requirements, or evolving network threats in e-commerce environments.
+
+For instance, \citep{privacy2024federated} established that schemes based on fixed key distribution cannot support real-time removal or reconfiguration of access permissions. This limitation creates significant security vulnerabilities in high-concurrency environments, such as flash sales or collaborative supply chains.
+
+Although \ac{VSS} technology has achieved some progress, existing research mainly remains at the theoretical level. \citep{Amir2020} proposed dynamic adversary model formalization. However, these approaches have not been fully adapted to the complex practical requirements of real-time e-commerce operations.
+
+Specifically, existing protocols often rely on static threshold mechanisms that do not support dynamic adjustment based on transaction sensitivity or server load. This limitation makes them vulnerable to brute force K-value attacks and severely limits their effectiveness in high-concurrency scenarios.
+
+Through comprehensive analysis, three key problems emerge in existing privacy protection methods.
+
+First, there is a lack of business data-driven sensitivity assessment methods. Existing research, such as \citep{Amir2020}, fails to integrate business-driven access control and user-centered consent models. This oversight ignores the dynamic characteristics of multiple stakeholders—buyers, sellers, and third-party validators—in e-commerce platforms. Recent studies on consumer data privacy protection \citep{jia_consumer_2024} highlight the importance of understanding individual perspectives on privacy and preferences for data disclosure in e-commerce settings. Traditional privacy protection strategies cannot adjust data sensitivity classification according to different business scenarios. These scenarios include user permission changes, regional data regulations, or dynamic marketing requirements. As a result, a gap exists between protection strategies and actual business requirements.
+
+Several advanced privacy protection methods have been applied in related systems. These include homomorphic encryption and zero-knowledge proofs \citep{zhang2025}. However, these solutions typically consider only cryptographic reliability and lack effective integration with actual business workflows. Although studies conducted by \citep{subhalakshmi2025,sun2025} attempt to consider context-aware data utility, system adoption rates in production environments remain limited.
+
+Second, existing schemes lack effective methods for dynamic balance between performance and security. Although multiple studies by \citep{fabian2016,han2018,jenipher2022,wang2025} emphasize the need to ensure strong privacy protection while maintaining performance, most existing schemes use a binary approach. They either focus on maximizing security using resource-intensive cryptographic primitives or pursue system performance at the expense of privacy guarantees.
+
+Traditional static privacy protection strategies are no longer sufficient. These include fixed threshold access control, static encryption strategies, and non-adaptive key management schemes. These strategies cannot dynamically adjust according to changing risk contexts, user behaviors, or real-time threats. As a result, they become increasingly ineffective in high-concurrency and data-intensive e-commerce environments.
+
+The challenge of balancing performance and security becomes particularly severe in high-transaction-volume scenarios. These include flash sales and promotional activities. In these contexts, system responsiveness is crucial, yet data misuse threats also increase correspondingly \citep{zhou2017}.
+
+Third, existing schemes lack security assessment methods during dynamic adjustment processes. Most existing research lacks business awareness and pays insufficient attention to business context considerations \citep{gdpr2023attitude}. Although these schemes are carefully designed from a cryptographic perspective, they often overlook the operational realities of e-commerce environments.
+
+These operational realities include real-time analysis requirements, customer experience requirements, and system scalability challenges. As a result, privacy solutions may introduce performance bottlenecks or reduce system availability. This results in low actual adoption rates or security mechanisms being bypassed.
+
+Furthermore, existing models mainly lack the flexibility to adjust access permissions in real-time. They cannot easily integrate with diverse business workflows and are rarely systematically evaluated under high-throughput operational conditions.
+
+The absence of security and effectiveness assessment frameworks specifically designed for dynamic adjustment processes presents significant challenges. This deficiency prevents systems' ability to verify their protection effectiveness when facing constantly evolving threat environments. Therefore, a comprehensive and verifiable assessment approach is required.
+
+These identified limitations highlight the critical need for a comprehensive privacy protection framework. This framework must support dynamic, verifiable, and detailed control of sensitive data while maintaining operational efficiency and regulatory compliance.
+
+Existing research solutions show insufficient scalability, context-awareness, and adaptability to the dynamic characteristics of real e-commerce environments. Therefore, establishing a modular, performance-oriented, and compliant framework represents both a timely and necessary advancement.
+
+The proposed \ac{DVSS-PPA} framework addresses these limitations by enhancing trust, resilience, and efficiency in the evolving e-commerce environment.
+
+\section{Research Questions}\label{sec:research_questions}
+
+Focusing on the above problem statement, this research addresses the following core research questions:
+
+\begin{enumerate}
+    \item How to establish a business-driven sensitivity assessment model?
+    \item How to achieve dynamic balance between performance and security?
+    \item How to ensure the security of dynamic adjustment processes?
+\end{enumerate}
+
+\section{Research Objectives}\label{sec:research_objectives}
+
+The main objective of this research is to develop an enhanced \ac{DVSS}-based algorithm for dynamic privacy protection in e-commerce environments. This algorithm will classify data according to business context, identify vulnerabilities and ways to mitigate them, and adjust protection parameters dynamically whenever required. It will apply adaptive security measures based on real-time risk assessment, overcome performance bottlenecks, minimize computational overhead, and balance the security requirements across the entire e-commerce ecosystem.
+
+Specific objectives of the research are:
+
+\begin{enumerate}
+    \item To establish a complete two-dimensional sensitivity assessment theoretical framework.
+    \item To design efficient dynamic threshold optimization algorithms.
+    \item To ensure the theoretical security of \ac{DVSS-PPA} algorithms.
+\end{enumerate}
+
+\section{Research Significance}\label{sec:significance}
+
+E-commerce privacy protection is emerging as a critical requirement to address challenging security issues in digital commerce, economics, and consumer trust. As a consequence, e-commerce architecture must consider managing distributed, heterogeneous and dynamically changing data sensitivity levels in efficient ways. Therefore, managing sensitive data and privacy risks is crucial in e-commerce environments. This ensures that every component of the whole transaction process works securely and efficiently \citep{bosri2021,padmashree2022}.
+
+The outcome of this research contributes to a new variant of \ac{DVSS} algorithm with business-aware privacy protection capability. It uses dynamic threshold adjustment to accommodate different risk scenarios. This capability ensures that sensitive data will be protected appropriately according to its actual business context and risk level \citep{duarte2024protection}. In addition, the business-driven sensitivity assessment technique allows the system to adapt protection strategies based on real-time business requirements. The aspects of performance optimization and security enhancement are improved. This enhances the basic approach of traditional privacy protection algorithms by dynamically adjusting security parameters using effective and reliable methodologies. At the same time, it tries to balance the protection strength across different data categories to ensure appropriate security measures and optimal system performance in the presence of varying business loads. Eventually, it is possible to implement the proposed algorithm in other types of distributed computing systems. These include cloud computing, IoT networks and mobile computing environments.
+
+\subsection{Theoretical Significance}
+
+This research is expected to address the critical gap in the literature regarding the integration of \ac{DVSS} into privacy protection architectures. Existing methodologies typically rely on static threshold mechanisms or non-adaptive access control. This renders them unsuitable for matching the dynamic and high-frequency transaction characteristics of modern e-commerce. By introducing business-driven \ac{DVSS} algorithms, this research extends the theoretical framework of privacy-enhancing technologies and cryptographic computing in distributed environments. It provides new perspectives and baselines for academic discourse.
+
+\subsection{Practical Significance}
+
+This research provides a robust and scalable privacy protection framework for practical e-commerce applications. It addresses key challenges such as adaptive access control and real-time data security. The proposed \ac{DVSS} algorithm supports selective disclosure, dynamic threshold adjustment, and fine-grained permission control. It offers practical solutions for e-commerce platforms to mitigate risks of data breaches and unauthorized access. From business and policy perspectives, this framework achieves privacy-aware data utilization while meeting regulatory requirements. It enhances trust between consumers and platforms, improves data governance, and reduces liability arising from privacy violations.
+
+\subsection{Social Significance}
+
+This research is expected to restore public trust in digital services by improving consumer data protection levels. As breach incidents involving sensitive personal and financial data become increasingly frequent and destructive, secure and dynamic management of such data becomes increasingly critical. By integrating advanced encryption methodologies into e-commerce processes to protect consumer privacy, this research may ultimately promote a safer, more ethical, and more resilient digital economy ecosystem.
+
+\section{Expected Contributions}\label{sec:contributions}
+
+This research will propose a business-aware sensitivity model based on data types and business loads. By comprehensively evaluating the sensitivity level of data categories and their risk performance under real-time business loads, it provides fine-grained risk characterization for privacy protection strategies. Unlike traditional static or single-dimensional classification models, this model can accurately reflect risk changes in dynamic business environments. It improves context adaptability and addresses the theoretical gap in risk-aware privacy modeling in commercial environments.
+
+An important theoretical contribution of this research is the construction of a dynamic threshold adjustment framework. Traditional secret sharing mechanisms typically adopt fixed thresholds. These prove inadequate in dynamic and high-concurrency e-commerce environments. By introducing an adaptive threshold mechanism that can respond to changing system conditions, risk levels, and user roles, this research improves the flexibility and responsiveness of verifiable secret sharing schemes. This framework can achieve superior trade-offs between performance and privacy enforcement. It thereby addresses a key deficiency in existing approaches.
+
+This research designs a dynamic threshold verification \ac{DVSS} algorithm specifically for e-commerce system operations and privacy requirements. Unlike general cryptographic algorithms, this algorithm integrates business-driven logic, contextual access control, and verifiability. This renders it more effective in real-time environments with large volumes of sensitive transactions. This contribution bridges the technical and application gap between advanced cryptographic models and actual e-commerce privacy requirements.
+
+An important empirical contribution is the rigorous validation of the proposed framework using actual e-commerce scenarios and datasets. Through simulation and case studies, this research demonstrates the practical feasibility, scalability, and compliance of the framework under various threat models and performance benchmarks. This not only proves the technical reliability of the solution but also provides deployable tools for industry stakeholders to enhance consumer data protection.
+
+\section{Research Scope}\label{sec:scope}
+
+This research focuses on the security and privacy protection of consumer personal data throughout the entire \ac{B2C} e-commerce transaction chain. At the scenario level, the research encompasses key stages from product browsing and ordering to payment and after-sales service, capturing the dynamic impact of business processes on data sensitivity. At the functional level, it covers four core modules: business-driven sensitivity modeling, \ac{DVSS-PPA} dynamic threshold and committee adjustment, verifiable data recovery, and audit and multi-party accountability. It spans the full process from model definition and protocol design to prototype implementation and operational monitoring.
+
+At the data level, this research focuses on \ac{PII}, payment credentials, and transaction behavior data, combined with business context to generate risk-level labels. Logistics and advertising-derived data are temporarily excluded from scope. At the parameter level, it examines key algorithmic factors affecting \ac{DVSS-PPA} effectiveness and explores dynamic adjustment strategies in large-scale, concurrent environments.
+
+At the evaluation level, a five-dimensional assessment framework is constructed, comprising security, performance, usability, compliance, and business adaptability. Systematic validation is performed using prototype systems under real business workloads, distributed deployment, and stress-testing tools such as JMeter and Locust.
+
+\section{Thesis Organization}\label{sec:thesis_organization}
+
+The structure of this thesis is as follows. In Chapter 2, an overview of \ac{DVSS-PPA} core concepts and research progress in e-commerce scenarios are discussed. This covers the limitations of existing technologies and improvement motivations. In addition, issues and challenges are also elaborated upon.
+
+Chapter 3 presents the proposed methodology for establishing the business-driven sensitivity assessment framework and the overall \ac{DVSS-PPA} algorithm design. The chapter provides detailed descriptions of the algorithm components, including the dynamic threshold adjustment mechanism and the verification framework.
+
+Chapter 4 presents the implementation details of the proposed \ac{DVSS-PPA} algorithm. This includes the system architecture, algorithm implementation, and experimental setup for performance evaluation.
+
+Chapter 5 analyzes the experimental results and performance evaluation of the proposed algorithm. It compares the performance with existing privacy protection schemes in various e-commerce scenarios and discusses the trade-offs between security and performance.
+
+Chapter 6 discusses the implications of the research findings, addresses limitations, and provides recommendations for future work.
+
+Chapter 7 concludes the research with a summary of contributions, limitations, and future research directions.

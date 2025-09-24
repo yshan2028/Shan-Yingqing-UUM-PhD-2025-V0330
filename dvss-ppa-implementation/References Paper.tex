@@ -1,0 +1,189 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{cite}
+\usepackage{url}
+
+\begin{document}
+
+\chapter{INTRODUCTION}
+
+In recent years, with the development of various wireless network technologies, there are many kinds of wireless networks, such as cellular network, Wireless Local Area Network (WLAN), Wireless Metropolitan Area Network (WMAN), etc. These wireless networks coexist and form Heterogeneous Wireless Networks (HWNs) \cite{ref1, ref2}. At the same time, the wireless access capability of mobile terminal equipment is also expanding, which can support access to a variety of different wireless networks. Access selection is one of the key technologies of HWNs. At present, the access selection technology for HWNs mainly adopts single and common network performance parameter as access selection criteria, ignoring the user preferences. It easily leads to generate access selection schemes that do not meet the actual user requirements, and it cannot improve user experience. How to make mobile terminals in HWNs access the most suitable network has become an important issue in the future development of HWNs \cite{ref3, ref4}.
+
+In this chapter, firstly, the background and current situation of this research are introduced. Then, the research motivation, problem statement, research questions, research objectives, research scope, research steps and research significance are introduced in sequence. Finally, the organizational structure of this research is introduced.
+
+\section{Overview of Heterogeneous Wireless Networks (HWNs)}
+
+\subsection{Overview of Wireless Network Development}
+
+In order to realize the purpose that human beings can exchange any kind of information whenever and wherever, mobile communication has been widely concerned and developed rapidly. In recent years, the trend of wireless network technology diversification has become increasingly obvious, forming a multi-network system including cellular network, WLAN and WMAN.
+
+\subsubsection{Cellular Network}
+
+Table \ref{tab:mobile_comm_dev} shows the development of cellular network from the first generation mobile communication system (1G) to the fifth generation mobile communication system (5G): Technical Standard, Proposed Time, Data Rate (peak), Service Type. Long Term Evolution (LTE) is a long-term evolution of the technical standards of Universal Mobile Telecommunications System (UMTS) developed by the Third Generation Partnership Project (3GPP), which can be smoothly transited to 4G through LTE-A. 5G is an upgrade of 4G. It will be a new generation mobile communication system after 2020. It is not a single wireless access technology, nor a totally new wireless access technology. It is a high integration of new wireless access technology and existing wireless access technology \cite{ref5}.
+
+\begin{table}[htbp]
+\centering
+\caption{The Development of Mobile Communication Technology}
+\label{tab:mobile_comm_dev}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Generation} & \textbf{Technical Standard} & \textbf{Proposed} & \textbf{Data rate} & \textbf{Service type} \\
+ & \textbf{Name} & \textbf{time} & \textbf{(peak)} &  \\ \midrule
+1G & AMPS, TACS & 1980s & -- & Voice \\
+2G & GSM, N-CDMA & 1990s & -- & Voice, SMS, Data \\
+2.5G & GPRS &  & 100kbps &  \\
+2.75G & EDGE &  & 1Mbps &  \\
+3G & UMTS, WCDMA, & 1999 & 300Kbps-2Mbps & Audio, Video, Data \\
+ & TD-SCDMA, CDMA2000 &  &  &  \\
+3.5G & HSPA & 2000(HSDPA, R5) & 14.4Mbps(DL) &  \\
+ &  & 2001(HSUPA, R6) & 5.4Mbps(UL) &  \\
+3.75G & HSPA+ & 2002(R7) & 168Mbps(DL) &  \\
+ &  &  & 22Mbps(UL) &  \\
+4G & LTE & 2007(R8) & 300Mbps(DL) & High quality audio \\
+ &  &  & 75Mbps(UL) & and video, Data, \\
+ &  &  &  & wearable equipment \\
+ & LTE-A & 2010(R10) & 3Gbps(DL) &  \\
+ &  &  & 1.5Gbps(UL) &  \\
+4.5G & LTE-A Pro & 2015(R13) & 10Gbps(DL) &  \\
+5G & -- & --(R15) & Dozens of Gbps & Large traffic data, \\
+ &  &  &  & wearable devices, \\
+ &  &  &  & Internet of Things \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Wireless Local Area Networks (WLAN)}
+
+Wireless Local Area Networks (WLAN) is a kind of local area network which uses radio frequency (RF) technology to replace the traditional twisted pair, and can provide wireless peer-to-peer data communication system. WLAN combines wireless communication technology with computer network and transmits and receives data using electromagnetic wave. The communication range is not limited by environmental conditions, so it has the flexibility that traditional wired LAN cannot match \cite{ref6}. The most typical representative of WLAN is based on the IEEE 802.11 family of standards, using 2.4~GHz or 5~GHz RF bands for communication. The IEEE 802.11 family of standards evolved from 802.11a to 802.11ae, the most widely used of which is the 802.11b standard.
+
+\subsubsection{Wireless Metropolitan Area Network (WMAN)}
+
+Wireless Metropolitan Area Network (WMAN) refers to a locally distributed wireless network that transmits information between distributed nodes covering cities and their suburbs. WiMAX (World Interoperability for Microwave Access) technologies belong to the category of WMAN \cite{ref7, ref8}. WiMAX has fast data transmission speed and wide coverage, but it is limited by its voice support ability and mobility. WiMAX focuses on the ``last mile'' broadband wireless access, which can provide wireless technology covering tens of kilometers without access through DSL or cable infrastructure. The IEEE 802.16 working group has released WiMAX series standards such as 802.16, 802.16a, 802.16d, 802.16e and 802.16m, among which 802.16m standard can support wireless transmission rate over 1Gbps.
+
+The various network development trends described above are shown in Figure \ref{fig:wireless_trend}. Although cellular mobile communication technology and broadband wireless access technology evolve in different directions, providing personalization and diversified services for users in different scenarios, their ultimate evolution direction tends to be consistent. Mobile, broadband and unified all-network are the main characteristics of future mobile communication technology \cite{ref9, ref10, ref11}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{wireless_network_trend.png}
+\caption{Development Trend of Wireless Network}
+\label{fig:wireless_trend}
+\end{figure}
+
+In summary, different networks have their own characteristics in performance, coverage, data rate and mobility support, and their application occasions also have their own emphasis. It is difficult to replace each other and cannot meet the requirements of personalization and diversified services in future mobile communications only by a single network. Therefore, the development goal of the next generation mobile communication technology is not to build a new, unified and powerful network with perfect functions, but to integrate the existing HWNs, complement each other, work together, and ultimately achieve the goal of any kind of data exchange with anybody anytime and anywhere \cite{ref9, ref10, ref11}.
+
+\subsection{Architecture of Heterogeneous Wireless Networks (HWNs)}
+
+The next generation wireless networks will be HWNs coexisting with public mobile communication networks (such as 2G, 3G, 4G, 5G), WLAN (such as Wi-Fi), WPAN (such as Bluetooth), WMAN (such as WiMAX) and Ad Hoc networks \cite{ref6}. The important reason why the next generation wireless network becomes the convergence of HWNs is that: based on heterogeneous network convergence, users can choose appropriate networks and provide better QoS according to user characteristics (e.g. on-board users), service characteristics (e.g. high real-time demand) and network characteristics.
+
+At present, there are many kinds of access networks in mobile communication system, each of which has its own characteristics and application scenarios. However, no single mobile communication access network can provide users with comprehensive services of high bandwidth, wide coverage, high transmission quality and multi-type services at the same time. Therefore, the future mobile communication network must be a heterogeneous architecture, as shown in Figure \ref{fig:hwns_architecture}. Different kinds of mobile communication networks adopt corresponding technologies to connect with the public core network as access network \cite{ref14, ref15}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{hwns_architecture.png}
+\caption{Architecture of Heterogeneous Wireless Networks (HWNs)}
+\label{fig:hwns_architecture}
+\end{figure}
+
+\section{Research Motivation}
+
+Due to the heterogeneous cascading of wireless access signal ranges, an important issue is how to effectively manage users in HWNs, thereby improving network service efficiency and guaranteeing QoS. With the development of the mobile Internet, users are more concerned about the service itself and its own experience, rather than a single, common network performance indicator. User evaluation for QoS depends not only on the efficiency of service acquisition, but also on whether the results are closely related to user requirements. That is, users are more inclined to accurately match their own requirements through the reasonable adaptation of network and service performance, so as to obtain the ultimate user experience.
+
+Since 2012, the EU has started projects such as METIS and 5G-AURA, focusing on user-centered communication theory and corresponding technical systems. The METIS project is attended by 28 units including Huawei, Ericsson, Deutsche Telekom and Telefonica, aiming to improve the user experience by studying key technologies such as multi-node and multi-antenna transmission, multiple access and multi-layer networks. The 5G-AURA project pays more attention to the research of programmable network architecture, and realizes application awareness and user experience through cloud computing, software-defined network, and network virtualization. In the international academic community, IEEE Communications Magazine launched a special issue on ``Human-Driven Edge Computing and Communications'' in February 2018. IEEE Journal on Selected Areas in Communications also launched a special issue on ``Human in the Loop Mobile Networks'' in April 2017. In addition, IEEE Globecom, IEEE ICC and other communications association flagship conferences have set up a topic on QoE, attracting the participation of many scholars. Huawei not only plays a leading role in the research projects of METIS, but also cooperates with Telefonica to conduct research on 5G User Centric and No cell (5G UCNC).
+
+In an environment of increasingly fierce commercial competition between network operators and service providers in the communications industry, in order to better attract and retain more users, satisfying user personalization service requirements and enhancing user experience have become the focus of competition and development in the industry. The IMT-2020 (5G) promotion group pointed out in the 5G vision: ``5G will penetrate into all areas of the future society and build a comprehensive information ecosystem with users as the center.'' The TeleManagement Forum (TMF), the world's leading telecommunications industry organization, is also evolving QoS management into user experience management and establishing user-centric satisfaction management metrics.
+
+This research focuses on the users served by the communication system in HWNs. The core research direction of this research is to establish user-centered access selection scheme by digging deeply into user service models and personality characteristics, which is consistent with the long-term development trend of communication industry. It has important theoretical significance and application value. In this research, aiming at solving the key problems of unreliable quality of service, poor user experience and low resource utilization efficiency in HWNs, a new access selection mechanism based on user preference is obtained, which becomes the motivation of this research.
+
+\section{Problem Statement}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{network_selection_problem.png}
+\caption{Network selection problem in HWNs}
+\label{fig:network_selection}
+\end{figure}
+
+In the scenarios of HWNs, mobile terminals with multi-mode interfaces can access different networks for service transmission \cite{ref16}. Therefore, how to make mobile terminals in HWNs access the most suitable network is a key problem, as shown in Figure \ref{fig:network_selection}. To choose the most suitable network, we should take into account the following three aspects: service characteristics, network attributes and different user preferences. However, most existing access selection mechanisms either consider only single criterion, or did not take into account services characteristics, or did not take into account the user preferences, or cannot well reflect the fuzzy information of user preferences. Further, the specific problem statement is listed as follows:
+
+Firstly, literature \cite{ref17} connect users to the highest RSS network. Literatures \cite{ref18} and \cite{ref19} connect users to the network with the lowest load. Although these access selection algorithms based on single criteria have low computational complexity, they are designed based on single criterion and do not take into account multiple network attribute criteria between different networks. Because access selection needs to consider user level, service level and network level, using these single criterion algorithms in HWNs has poor effectiveness and limited application scenarios. This would be an inadequate solution for the future HWNs environments due to the required support for a plethora of new applications and horizontal views, so it is necessary to consider multi-criteria access selection mechanism.
+
+Secondly, literature \cite{ref20} consider multiple network attribute criteria, hoping that users can access the network with the best comprehensive performance, but they do not take into account services characteristics. It will lead to poor QoS. Due to the diversity of user services in HWNs, each type of service has different requirements for various network attributes, such as real-time guarantees for some user services, high bandwidth guarantees for some user services, and lower service prices for others \cite{ref21}. At present, many access selection algorithms only assume that the user service is a single type of service, and do not fully consider the diversity of user services. Therefore, users cannot access the network which is most suitable for user service requirements according to the service characteristics.
+
+Thirdly, literature \cite{ref22, ref23, ref24} consider the three services of voice, video and best effort, as well as the weight of different network attributes. However, they did not take into account the user preferences, so it cannot improve the user experience \cite{ref25}. With the development of various wireless access technologies and the expansion of user scale, different users often have different preferences and habits. For example, for the same video, high-demand users and ordinary users have different expectations for QoS: compared with ordinary users, high-demand users often have higher requirements for video quality, such as clarity and fluency. When the network performance is certain, accessing the same network for two kinds of users may result in poor user experience and loss of users. On the basis of guaranteeing the service requirements of ordinary users, it is a better strategy to select more suitable networks for high-demand users.
+
+Finally, user preference means that users can set different importance ratings for network attributes (including five ratings: ``very high'', ``high'', ``medium'', ``low'' and ``very low'') according to their own preferences, and can directly apply different degrees of preference to each candidate network, and also can customize different access selection strategies, so that can affect the process of accessing the network. Although some literatures \cite{ref26, ref27, ref28, ref29} considering the user preference, the user preferences in these literatures only include the single user preference by calculating the subjective weight or the utility value of some network attribute, without comprehensive consideration of various user preferences. Literatures \cite{ref30, ref31} also consider user preferences, but the algorithm they use to calculate user preferences cannot well reflect the fuzzy information of user preferences, and no performance metrics for evaluating the user experience. As a result, the calculated user preference value does not reflect the user preferences and willingness well, and the user experience cannot be further improved.
+
+Therefore, access selection methods that support user preference are still an open research topic in academia, and it need further research. At present, most research on HWNs access selection is still based on the comprehensive judgment of traditional network performance parameters. It is rare to study in combination with the user perspective. So far, a relatively complete theoretical system has not yet been formed. To this end, it is urgent to create a multi-criteria access selection mechanism based on user preference in HWNs.
+
+\section{Research Questions}
+
+The main research question is how to design an access selection mechanism based on different service characteristics and different user preferences. Further, the specific research questions are as follows:
+
+\begin{enumerate}
+\item How to obtain the utility value of network attribute parameters according to the service characteristics?
+\item How to well reflect user preferences for network attributes and candidate networks?
+\item How to implement and evaluate the performance of proposed multi-criteria access selection mechanism?
+\end{enumerate}
+
+\section{Research Objectives}
+
+The overall goal of this research is to design a new user access mechanism in HWNs according to service characteristics, network performance parameters and user preferences. Through reasonable access for mobile users, it can satisfy different user QoS requirements, and improve user satisfaction, so as to obtain the theoretical guidance of access selection mechanism in HWNs with complex scenarios. Further, the specific objectives are as follows:
+
+\begin{enumerate}
+\item To design an access selection scheme to support multi-service requirements based on service characteristics.
+\item To design a calculation scheme for user preferences.
+\item To evaluate the performance of proposed multi-criteria access selection mechanism and compare with some of the existing strategies in the simulation network environment.
+\end{enumerate}
+
+\section{Research Scope}
+
+The overall goal of this research is to design a multi-criteria access selection mechanism in HWNs that supports different service characteristics and user preferences. Access in HWNs is mainly divided into three stages: network discovery stage, access decision stage, and execution stage. This research concentrates on access decision stage.
+
+The access decision stage refers to performing an access selection mechanism based on the collected information, such as network quality, terminal status, service type, and user preference, and selecting the most suitable network. The quality of the network selection mechanism in the access decision directly affects whether the user can access the most suitable network, and also affects the effective use of the entire network resources. Therefore, the access selection mechanism in HWNs is one of the key technologies related to the user experience, and it is also the main research scope of this research.
+
+In addition, for user service types, this research is based on the classification criteria of mobile services of 3GPP. The research scope mainly focuses on background traffic service, conversational traffic service, streaming traffic service and interactive traffic service, and analyzes the characteristics and differences of these four types of services.
+
+For candidate networks, UMTS, LTE, WiMAX, WLAN and 5G are taken as research scopes of this research. UMTS and LTE are both based on 3GPP standard. UMTS is the typical representative of 2G, and LTE is the typical representative of 4G. WiMAX is a typical representative of WMAN. WLAN is the most widely used LAN at present. 5G is the mainstream network of the future. So these five networks are typical representatives of cellular network, WMAN and WLAN. In real application scenarios, these five network signals coexist in the same area.
+
+For the judgment parameters, bandwidth, delay, jitter, packet loss rate and price are taken as the judgment parameters of access selection in this research, because these five judgment parameters are closely related to user services and are adopted by most relevant literatures.
+
+Finally, this research uses MATLAB and NS-3 as simulation platform to evaluate the performance of the algorithm. MATLAB is mainly used to execute the numerical calculation in the algorithm, and NS-3 is used to simulate the numerical simulation calculation in the real use environment.
+
+\section{Research Steps}
+
+In order to achieve the objectives of this research, I plan to continue the research by the following steps:
+
+\begin{enumerate}
+\item Analyze the related literature of access selection in HWNs;
+\item Use utility functions to calculate utility values of network attributes according to the service characteristics;
+\item Use entropy method to calculate the objective weight of network attributes;
+\item Use Fuzzy Analytic Hierarchy Process (FAHP) to calculate subjective weights of network attributes;
+\item Calculate user preference value for network and network attributes;
+\item Calculate comprehensive weights;
+\item Use fuzzy logic to calculate candidate network score in the selection process;
+\item Use Multiple Attribute Decision Making (MADM) to calculate candidate network comprehensive score, and then implement access selection mechanism;
+\item Build the simulation environment based on MATLAB and NS-3 and evaluate the performance of proposed multi-criteria access selection mechanism.
+\end{enumerate}
+
+\section{Research Significance}
+
+According to Wireless World Research Forum (WWRF), the development trend of next generation mobile communication is to integrate existing and emerging wireless access networks seamlessly and heterogeneously, making use of the respective advantages of different networks to provide users with high-quality and diversified service requirements. At the same time, future services will not only be a single type of services, but also contain a variety of services. Therefore, how to ensure the effective transmission of multiple services in HWNs will be a research hotspot in the future, and the first step of transmission is how to design effective access selection.
+
+If the access selection mechanism is unreasonable, for users, it will affect their experience; for the network, it will reduce the utilization of the entire wireless network resources. Therefore, a well-designed access control mechanism can not only make full use of the network resources of the system, but also increase the maximum number of users the system can accommodate. No matter from the perspective of users or operators, access selection will be one of the most worthy core issues in the next generation network development.
+
+At present, the traditional access selection mechanism cannot meet the requirements of more and more service types. At the same time, with the development of 5G and the emerging new services, there is an urgent need to provide a new access selection mechanism. This research designs a new access selection mechanism to support service characteristics and design a calculation scheme for user preferences, which enable multi-mode terminals to access the most suitable wireless network according to the current network performance, terminal characteristics, service types and user preferences in HWNs \cite{ref32}. Therefore, the proposed access selection mechanism can improve the QoS and the QoE \cite{ref33}. This research has important research significance.
+
+% Bibliography would go here
+% \bibliographystyle{IEEEtran}
+% \bibliography{references}
+
+\end{document}

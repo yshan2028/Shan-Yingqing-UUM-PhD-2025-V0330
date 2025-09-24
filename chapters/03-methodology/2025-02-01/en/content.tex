@@ -1,0 +1,1085 @@
+\chapter{Research Methodology}
+
+
+\section{Overview}
+This chapter details the design methodology and technical implementation of the \ac{DVSS-PPA} framework, focusing on systematically addressing the research gaps identified in Chapter~\ref{ch:review}. With the expansion of e-commerce, large volumes of sensitive data being generated, increasingly complex multi-party collaboration, and continuously evolving global privacy regulations, traditional privacy protection methods struggle to balance data security, system performance, and regulatory compliance.
+
+\subsection{Research Methodology Overview}\label{subsec:research_methodology_overview}
+This research employs a systematic methodology to design and implement the \ac{DVSS-PPA} framework, as shown in Figure~\ref{fig:research_methodology}, which consists of four interconnected research phases:
+
+\begin{figure}[htbp]
+        % \centering
+    \resizebox{\textwidth}{!}{
+        \begin{tikzpicture}[node distance=0.8cm, auto,
+            block/.style={rectangle, draw, fill=blue!10, text width=2.8cm, text centered, rounded corners, minimum height=2.5cm, minimum width=3.2cm},
+            arrow/.style={thick,->,>=stealth}]
+
+            % 四个主要研究阶段，确保所有框大小一致
+            \node[block] (problem) {Problem \& Analysis\\[0.1cm]{\footnotesize\color{gray} Based on Literature \& Practical Challenges}};
+            \node[block, right=of problem, xshift=0.5cm] (design) {Framework Design\\[0.1cm]{\footnotesize\color{gray} Three Design Principles\\Core Algorithm Development}};
+            \node[block, right=of design, xshift=0.5cm] (implement) {System Implementation\\[0.1cm]{\footnotesize\color{gray} Three-Layer Architecture\\Five Data Workflows}};
+            \node[block, right=of implement, xshift=0.5cm] (evaluate) {Performance Evaluation\\[0.1cm]{\footnotesize\color{gray} Security \& Efficiency\\Compliance Verification}};
+
+            % 连接箭头 - 增加垂直距离
+            \draw [arrow] (problem) -- (design);
+            \draw [arrow] (design) -- (implement);
+            \draw [arrow] (implement) -- (evaluate);
+            \draw [arrow, dashed] (evaluate) -- ++(0,-3.0) -| (problem);
+
+            % 添加注释标签 - 位置下移，避免与连接线重叠
+            \node[below=1.5cm of problem, text width=3.5cm, align=center, font=\small] {Research Gap Identification};
+            \node[below=1.5cm of design, text width=3.5cm, align=center, font=\small] {Dynamic Privacy Protection Mechanism Design};
+            \node[below=1.5cm of implement, text width=3.5cm, align=center, font=\small] {Blockchain-Based Distributed Architecture};
+            \node[below=1.5cm of evaluate, text width=3.5cm, align=center, font=\small] {High-Concurrency Environment Testing};
+
+        \end{tikzpicture}
+    }
+    \caption{\ac{DVSS-PPA} Framework Research Methodology}
+    \label{fig:research_methodology}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Problem Definition and Requirements Analysis}: Through systematic literature review and e-commerce practical challenges, three major research gaps were identified: dynamic privacy protection, high-concurrency performance, and compliance issues, which formed specific research questions and technical requirements.
+
+    \item \textbf{Framework Design and Algorithm Development}: Based on three design principles (dynamic privacy protection, multi-party security collaboration, and global privacy regulation compliance), core algorithms and technical mechanisms were developed, including dynamic threshold calculation methods, zero-knowledge verification protocols, and compliance deletion mechanisms.
+
+    \item \textbf{System Implementation and Architecture Deployment}: A three-layer architecture (blockchain layer, off-chain storage layer, privacy protection layer) and five core data workflows were designed, implementing full-process management from user behavior to security verification, access control to compliance auditing.
+
+    \item \textbf{Performance Evaluation and Optimization}: The actual performance of the \ac{DVSS-PPA} framework was evaluated through security analysis, high-concurrency stress testing, and compliance verification, with iterative optimization targeting bottlenecks.
+\end{enumerate}
+
+To address these challenges, the \ac{DVSS-PPA} framework integrates  \ac{SSS}, \ac{Blockchain}, and \ac{ZKPs}, with innovative improvements for high-throughput scenarios, cross-border data governance, and dynamic risk environments. Figure~\ref{fig:dvss-ppa-concept-framework} shows the overall conceptual architecture of the \ac{DVSS-PPA} framework, visually presenting the relationships between components and data flows.
+
+\begin{figure}[htbp]
+        % \centering
+    \hspace{-1cm}
+    \begin{tikzpicture}[
+        node distance=1.5cm,
+        box/.style={rectangle, draw, rounded corners, fill=blue!10,
+        minimum height=1.2cm, text centered, font=\footnotesize}, % Added font=\large
+        smallbox/.style={rectangle, draw, rounded corners, fill=green!10,
+        minimum width=2.5cm, minimum height=1.2cm, text centered, font=\footnotesize}, % Added font=\large
+        arrow/.style={thick,->,>=stealth},
+        layer/.style={rectangle, draw=gray, dashed, rounded corners,
+        inner sep=0.8cm, fill=gray!5, minimum height=3.5cm,font=\footnotesize}
+    ]
+
+        % 增加层间距
+        % 三层架构 - 增加宽度确保标签在框内
+        \node[layer, minimum width=16cm] (privacy) at (0,0) {};
+        \node[layer, minimum width=16cm] (blockchain) at (0,-4.5) {};
+        \node[layer, minimum width=16cm] (offchain) at (0,-9) {};
+
+        % 隐私保护层 - 调整三个框的位置，增大间距
+        \node[box, minimum width=3.0cm, align=center] (userdata) at (-5,0) {User Sensitive\\ Data};
+        \node[box, minimum width=3cm, align=center] (sss) at (0,0) {Dynamic Secret\\ Sharing};
+        \node[smallbox, minimum width=3.0cm, align=center] (threshold) at (0,3) {Dynamic Threshold\\ Control};
+        \node[box, minimum width=3cm, align=center] (zkp) at (5,0) {Zero-Knowledge\\ Verification};
+
+        % 区块链层 - 同样增大间距
+        \node[box, minimum width=3cm] (smartcontract) at (-5,-4.5) {Smart Contract};
+        \node[box, minimum width=3cm] (metadata) at (0,-4.5) {Metadata Storage};
+        \node[box, minimum width=3cm] (audit) at (5,-4.5) {Compliance Audit};
+
+        % 链下存储层 - 同样增大间距
+        \node[box, minimum width=3.0cm] (shard1) at (-5,-9) {Shard 1};
+        \node[box, minimum width=3.5cm] (shard2) at (0,-9) {Shard 2...n-1};
+        \node[box, minimum width=3.0cm] (shardn) at (5,-9) {Shard n};
+
+        % 连接箭头
+        \draw[arrow] (userdata) -- (sss);
+        \draw[arrow] (threshold) -- (sss);
+        \draw[arrow] (sss) -- (zkp);
+
+        % 从隐私层到区块链层的连接改为曲线
+        \draw[arrow] (sss) to[out=-90,in=90] (smartcontract);
+        \draw[arrow] (smartcontract) -- (metadata);
+        \draw[arrow] (metadata) -- (audit);
+
+        % 从隐私层到链下存储的箭头调整为绕过区块链层
+        \draw[arrow] (sss) to[out=-100,in=90] node[pos=0.3,right,font=\small] {Sharding} (shard1);
+        \draw[arrow] (sss) to[out=-90,in=90] (shard2);
+        \draw[arrow] (sss) to[out=-80,in=90] (shardn);
+
+        % 层标签 - 增加字体大小
+        \node[above right=0.1cm, font=\small] at (privacy.north west) {\textbf{Privacy Protection Layer}};
+        \node[above right=0.1cm, font=\small] at (blockchain.north west) {\textbf{Blockchain Layer}};
+        \node[above right=0.1cm, font=\small] at (offchain.north west) {\textbf{Off-Chain Storage Layer}};
+
+        % 关键功能标注 - 调整位置避免与虚线重叠
+        % 将标签移动到虚线框内部，保持小字体以区分注释
+        \node[below=0.8cm of sss, text width=7.5cm, align=right, font=\footnotesize, anchor=west] (zkplabel) {Data privacy Identity \& permission verification};
+        \node[below=0.8cm of metadata, text width=7.5cm, align=right, font=\footnotesize, anchor=west] (auditlabel) {\ac{GDPR} support Right to be forgotten};
+        \node[below=0.8cm of shard2, text width=7.5cm, align=right, font=\footnotesize, anchor=west] (shardlabel) {Distributed storage Preventing\\ single point of failure};
+
+    \end{tikzpicture}
+    \caption{\ac{DVSS-PPA} Framework Conceptual Architecture}
+    \label{fig:dvss-ppa-concept-framework}
+\end{figure}
+
+\subsection{Key Concept Definitions}
+
+To establish clear foundations for discussion, this chapter defines the following key concepts:
+
+\begin{itemize}
+    \item \textbf{System Load (\(L\))}: A multi-dimensional metric combining CPU utilization, memory usage, active user sessions, and transactions per second (\ac{TPS}), representing real-time system performance requirements.
+
+    \item \textbf{Data Sensitivity (\(S\))}: A quantitative score of the criticality and confidentiality of target data, based on factors such as order amount, payment risk level, and personal identifiable information (\ac{PII}), directly affecting the required protection strength.
+
+    \item \textbf{Dynamic Threshold (\(k\))}: The reconstruction threshold value in secret sharing schemes, calculated by function \(f(L, S)\), adaptively adjusted according to changes in system load and data sensitivity.
+\end{itemize}
+
+\subsection{Threat Model}
+
+The design of the \ac{DVSS-PPA} framework is based on the following threat model:
+
+\begin{itemize}
+    \item \textbf{Attacker Capabilities}: Assumes attackers may be external threat actors or internal malicious participants, capable of intercepting communications, collecting partial shards, launching replay attacks, and attempting collusion.
+
+    \item \textbf{High-Concurrency Environment Challenges}: In peak scenarios with thousands of transactions per second, the attack surface expands while performance pressure increases, raising the risk of potential vulnerabilities.
+
+    \item \textbf{Compliance Risks}: Cross-border data flows may violate privacy regulations in different regions, requiring solutions to address compliance challenges across different jurisdictions.
+\end{itemize}
+
+
+\section{Design Principles}\label{sec:design_principles}
+The \ac{DVSS-PPA} framework is based on three core design principles: \textbf{(1) Dynamic Privacy Protection, (2) Multi-party Security Collaboration, (3) Global Privacy Regulation Compliance}. Unlike previous research~\citep{chen_untraceable_2019, ohata_recent_2020, hineman_modified_2022} that primarily employed static sharding, fixed thresholds, and basic monitoring approaches, this framework strengthens threshold management and concurrent processing through adaptive mechanisms and extended auditing capabilities. Each principle is explained below, highlighting how \ac{DVSS-PPA} overcomes typical limitations of existing designs.
+
+\subsection{Dynamic Privacy Protection}
+
+When protecting sensitive data \(D\), \ac{DVSS-PPA} applies \ac{SSS} to divide \(D\) into \(n\) shards and sets a threshold \(k\) for reconstruction. Unlike traditional fixed sharding and fixed threshold models, a dynamic threshold mechanism is introduced, allowing the reconstruction threshold to adapt based on real-time system load \(L\) and data sensitivity \(S\). Specifically,
+\[
+    k = f(L, S),
+\]
+
+where \(f\) can be set as a linear or non-linear function depending on the application scenario. When \(L\) or \(S\) is at a high level (such as traffic peaks during promotional events or when handling high-risk financial data), the system automatically increases \(k\) to enhance security; conversely, when system load is low or data sensitivity is not high, \(k\) maintains at a basic level \(k_0\) to reduce computational overhead. The main advantages include:
+
+\begin{itemize}
+    \item \textbf{Threshold Adaptivity:}
+    A real-time monitoring component regularly samples \(L\) and \(S\) (through parallel data collection mechanisms) to ensure the data input to the adaptive function is accurate. In practical implementation, the framework can set multiple discrete levels (e.g., \(k_0\), \(k_0 + 1\), \(k_0 + 2\)), triggered by different \(L\) and \(S\) thresholds to respond to dynamic operational risks.
+    \item \textbf{Balanced Computational Overhead:}
+    Although dynamically adjusting \(k\) increases control plane complexity, by using lightweight machine learning algorithms (such as decision trees or random forests~\citep{hineman_modified_2022}) and multi-threaded parallelization, the additional overhead can be kept within acceptable limits. This allows the system to add minimal latency while processing thousands of \ac{TPS}.
+\end{itemize}
+
+In practical implementation, parallel preprocessing and batch shard generation are employed~\citep{pillai_enhancing_2024} to alleviate pressure from sudden request surges. System logs are combined with predictive analytics to proactively adjust \(k\) prior to anticipated high loads, rather than reactively responding afterward. However, the effectiveness of this mechanism largely depends on the accuracy of the monitoring system. Therefore, the calibration method of the \(f(L, S)\) model is continuously optimized. To further enhance the precision of dynamic threshold adjustment, more advanced prediction models or meta-learning techniques may be explored in future research.
+
+\subsection{Security in Multi-party Collaboration}
+In multi-party ecosystems, systems must defend against both external intrusions and potential collusion among internal nodes. For this purpose, \ac{DVSS-PPA} combines blockchain-based \ac{SmartContracts}, \ac{ZKPs}, and anti-collusion threshold strategies:
+
+\begin{itemize}
+    \item \textbf{Blockchain and Smart Contracts:}
+    By recording shard metadata and permission policies on a distributed ledger, transparency and auditability can be ensured in multi-party environments. The inherent fault tolerance of \ac{Blockchain} also reduces the risk of single-point failures, although the chain's throughput itself may become a bottleneck in high-load scenarios. Multi-chain parallelism or layer-two scaling solutions can be adopted to support higher \ac{TPS}.
+    \item \textbf{Zero-Knowledge Proofs:}
+    \ac{DVSS-PPA} utilizes Groth16-based~\citep{el-hajj_evaluating_2024} \ac{zk-SNARKs} to verify identity and transaction legitimacy without exposing sensitive information. Although \ac{ZKPs} still carry considerable computational overhead, verification times can be significantly reduced through hardware acceleration such as \ac{GPU} or \ac{FPGA}, particularly suitable for peak load scenarios or complex multi-party negotiation scenarios like supply chain finance and large-scale e-commerce events.
+    \item \textbf{Anti-Collusion Threshold:}
+    If a group of malicious nodes collectively possess fewer shards than \(t\), they cannot recover the original data; assuming even distribution of shards among nodes, their probability of successful attack is approximately \(\frac{1}{P^{\,t-k}}\). When unusual activity intelligence emerges, \ac{DVSS-PPA} can dynamically increase threshold \(t\), adding security margin against collusion attacks.
+\end{itemize}
+
+Additionally, this framework verifies data integrity through \ac{MT} and timestamped validity periods to identify tampered shards or duplicate submissions. By combining \ac{Blockchain} immutability, \ac{SSS} sharding, and \ac{ZKPs}-based access verification, \ac{DVSS-PPA} offers advantages over single-technology solutions in fine-grained security protection.
+
+\subsection{Compliance with Global Privacy Regulations}
+E-commerce platforms often operate across multiple jurisdictions, such as the EU's \ac{GDPR}, China's \ac{PIPL}, and California's \ac{CCPA}. These regulations require both access control and strong data deletion capabilities, while balancing \ac{Blockchain} immutability with the legitimate "right to be forgotten." To address these complexities, \ac{DVSS-PPA} is designed with:
+
+\begin{itemize}
+    \item \textbf{Dynamic Access Control:}
+    By storing and executing \ac{RBAC} policies in \ac{SmartContracts}, the framework can quickly adjust permissions based on the latest regulatory requirements or changes in user authorizations. Threshold and shard allocation strategies also update with role revocations or tightening cross-regional data restrictions.
+    \item \textbf{Soft Deletion vs. Hard Deletion:}
+    \ac{Blockchain} immutability permanently preserves operation records, but the actual sensitive content is stored in encrypted shards off-chain. When users exercise their "right to be forgotten," the system performs soft deletion operations on shards in the off-chain storage layer. Specifically, this involves destroying the encryption keys or index markers for these shards, rendering the data non-recoverable, while only recording evidence of the operation on the \ac{Blockchain} ledger. This approach satisfies data erasure requirements while ensuring audit process integrity.
+\end{itemize}
+
+\medskip
+\noindent
+\textbf{(Differences between \ac{GDPR}, \ac{PIPL}, \ac{CCPA}, and other regulations)}\\
+For example, \ac{GDPR} emphasizes deletion rights and consent-based data usage; \ac{PIPL} has stricter requirements for cross-border data transfer assessment and local storage; \ac{CCPA} highlights data transparency and user choice regarding data sales. These differences affect how \ac{DVSS-PPA} is parameterized, such as the time intervals for consent revocation and the sharding strategies adopted when cross-regional data restrictions become more stringent. In practical deployment, different shards or partial data can be distributed across off-chain nodes in their respective regions, with each node setting corresponding deletion or retention policies according to local regulations.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Comparison of Three Design Principles}
+    \label{tab:design_principles_comparison}
+    \begin{tabular}{p{2.8cm} p{2.5cm} p{4cm} p{3.5cm}}
+        \toprule
+        \textbf{Principle} & \textbf{Technologies Used} & \textbf{Key Features} & \textbf{Challenges} \\
+        \midrule
+        Dynamic Privacy Protection
+        & \ac{SSS}, Dynamic Threshold
+        & Adaptive balance between security and performance
+        & Monitoring precision, Additional overhead \\
+        \midrule
+        Multi-party Security
+        & \ac{Blockchain}, \ac{ZKPs}, \ac{MT}
+        & Anti-collusion, Anti-tampering, Anti-replay
+        & \ac{ZKPs} computational cost, Node coordination \\
+        \midrule
+        Global Compliance
+        & \ac{RBAC}, Soft Deletion
+        & Compliant with \ac{GDPR}, \ac{PIPL}, \ac{CCPA}
+        & \ac{Blockchain} immutability, Cross-border data \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\vspace{1em}
+
+In summary, these three design principles guide the technical architecture of \ac{DVSS-PPA}, ensuring the framework can address high-concurrency scenarios, dynamically adjust security thresholds, and comply with evolving international data protection laws. The following sections will introduce the system's three-layer architecture and five core data workflows, further explaining how these principles are implemented in practical e-commerce environments.
+
+
+\section{System Architecture Design}\label{sec:system_architecture}
+
+Based on the design principles outlined earlier, this section presents an overview of the \ac{DVSS-PPA} framework, including a three-layer system architecture and five core data workflows (Flow 1 to Flow 5). Through the hierarchical design of the \ac{Blockchain}, off-chain storage, and privacy protection layers, the framework seeks to balance the scalability requirements of high-throughput e-commerce systems with strict privacy and regulatory compliance demands. The key data workflows illustrate the process from user operations to dynamic sharding, \ac{ZKPs}-based security checks, role-based data retrieval, and ultimately to auditing or data deletion.
+
+\subsection{System Layering}
+
+The \ac{DVSS-PPA} framework adopts a three-layer architecture design, as shown in Figure~\ref{fig:three_layer_architecture}, where each layer is responsible for different functions and collaborates with others:
+
+\begin{figure}[htbp]
+        % \centering
+    \hspace{-1cm}
+    \begin{tikzpicture}[
+        node distance=1.5cm,
+        layer/.style={rectangle, draw, fill=blue!10, text width=16cm, minimum height=3cm, rounded corners, text centered, align=center, text depth=2.2cm},
+        arrow/.style={thick,->},
+        component/.style={rectangle, draw, fill=green!10, text width=2.5cm, minimum height=0.8cm, align=center, rounded corners, font=\small},
+        interface/.style={rectangle, draw, dashed, text width=3cm, minimum height=0.6cm, align=center, font=\footnotesize}
+    ]
+
+        % 三层架构 - 文字放在底部
+        \node[layer] (privacy) {Privacy Protection Layer\\{\footnotesize Dynamic Threshold Calculation, Intelligent Access Control, Compliance Management}};
+        \node[layer, below=1.2cm of privacy] (blockchain) {Blockchain Layer\\{\footnotesize Metadata Storage, \ac{SmartContracts} Execution, Transaction Verification, Audit Logging}};
+        \node[layer, below=1.2cm of blockchain] (offchain) {Off-Chain Storage Layer\\{\footnotesize Shard Storage, Data Retrieval, Soft Deletion Implementation, Cache Management}};
+
+        % 组件
+        \node[component, right=1cm of privacy.west, yshift=-0.8cm] (dynamic) {Dynamic \ac{SSS}};
+        \node[component, right=1cm of dynamic] (zkp) {\ac{ZKPs}};
+        \node[component, right=1cm of zkp] (rbac) {Access Control};
+        \node[component, right=1cm of rbac] (monitor) {Monitoring Engine};
+
+        \node[component, right=1cm of blockchain.west, yshift=-0.8cm] (contract) {\ac{SmartContracts}};
+        \node[component, right=1cm of contract] (meta) {Metadata};
+        \node[component, right=1cm of meta] (consensus) {Consensus};
+        \node[component, right=1cm of consensus] (audit) {Audit};
+
+        \node[component, right=1cm of offchain.west, yshift=-0.8cm] (shard) {Shard Management};
+        \node[component, right=1cm of shard] (index) {Indexing System};
+        \node[component, right=1cm of index] (cache) {Cache};
+        \node[component, right=1cm of cache] (backup) {Backup};
+
+        % 层间接口
+        \node[interface, below=0.2cm of privacy.south, xshift=-2cm] (api1) {API Interface};
+        \node[interface, below=0.2cm of privacy.south, xshift=2cm] (event1) {Event Bus};
+
+        \node[interface, below=0.2cm of blockchain.south, xshift=-2cm] (api2) {Storage API};
+        \node[interface, below=0.2cm of blockchain.south, xshift=2cm] (event2) {Status Notification};
+
+        % 连接箭头
+        \draw[arrow] (api1) -- ++(0,-0.4);
+        \draw[arrow] (event1) -- ++(0,-0.4);
+        \draw[arrow] (api2) -- ++(0,-0.4);
+        \draw[arrow] (event2) -- ++(0,-0.4);
+
+        % 外部系统
+        \node[above=0.5cm of privacy, align=center] (users) {\textbf{Users and Application Systems}};
+        \draw[arrow] (users) -- (privacy);
+
+    \end{tikzpicture}
+    \caption{Three-Layer Architecture of the \ac{DVSS-PPA} Framework}
+    \label{fig:three_layer_architecture}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Privacy Protection Layer:}\\
+    This layer logically sits above the blockchain and off-chain storage layers, coordinating dynamic \ac{SSS}, \ac{ZKPs} verification, adaptive access control, and compliance-driven data lifecycle management (including "right to be forgotten" requests). It continuously collects real-time metrics of system load (\(L\)) and data sensitivity (\(S\)) for calculating thresholds during sharding and reconstruction. Access control policies are executed here and finalized and recorded through \ac{SmartContracts}.
+
+    \item \textbf{Blockchain Layer:}\\
+    Responsible for storing metadata of shards (after secret sharing) and executing \ac{SmartContracts} that manage data access and deletion workflows. \ac{PoS} or \ac{BFT} consensus mechanisms are adopted to ensure consistency and fault tolerance under adversarial conditions. In high-throughput scenarios, layer-two protocols or sidechain technologies can be integrated to extend the \ac{TPS} of the underlying \ac{Blockchain}, thereby alleviating congestion during peak periods.
+
+    \item \item \textbf{Off-Chain Storage Layer:}\\
+    Sensitive data shards generated by \ac{SSS} are stored in this layer, distributed across multiple storage nodes or cloud environments. Only the corresponding encrypted hashes or metadata of shards are recorded on the \ac{Blockchain}, not the actual data. To support thousands of \ac{TPS}, the off-chain layer typically combines distributed caching, \ac{CDN} acceleration, and node clustering~\citep{pillai_enhancing_2024}. Consistent hashing algorithms are commonly used for load balancing, allowing new nodes to join without causing large-scale data migration.
+\end{itemize}
+
+Each layer addresses different types of challenges: the blockchain layer ensures data immutability and trustless audit capability, the off-chain storage layer handles scalable data processing and high-speed queries, and the privacy layer integrates dynamic security and compliance logic. The following section briefly summarizes the five main data workflows that span these three layers.
+
+\subsection{Overall Architecture and Data Workflows}
+\label{subsec:data_flow}
+
+Figure~\ref{fig:overall_system_architecture} shows the overall system architecture of the \ac{DVSS-PPA} framework and the five core data workflows (Flow 1 to Flow 5), with each workflow representing different operational stages and functions of the system.
+
+\begin{figure}[htbp]
+        % \centering
+    \hspace{-2cm}  % 整体左移2cm
+    % 将 0.9\textwidth 替换为你想要的任何比例
+    \resizebox{1.2\textwidth}{!}{
+        \begin{tikzpicture}[
+            node distance=1.8cm,
+            startstop/.style={ellipse, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=yellow!30},
+            process/.style={rectangle, minimum width=3.5cm, minimum height=1cm, text centered, draw=black, fill=blue!30},
+            arrow/.style={thick,->,>=stealth},
+            feedback/.style={thick,->,>=stealth,dashed,color=blue!70},
+            process_detailed/.style={rectangle, minimum width=4cm, minimum height=1.5cm, text centered, draw=black, fill=blue!15, rounded corners}
+        ]
+
+            % 中心系统架构图
+            \node[process_detailed] (arch) {
+                \begin{tabular}{c}
+                    \textbf{\ac{DVSS-PPA} Framework}  \\
+                    \small Three-Layer Integration    \\
+                    \small Dynamic Privacy Protection \\
+                    \small Multi-party Security       \\
+                    \small Global Regulatory Compliance
+                \end{tabular}
+            };
+
+            % Flow 1-5 环绕布局
+            \node[process_detailed, above left=2cm and 1cm of arch] (flow1) {
+                \begin{tabular}{c}
+                    \textbf{Flow 1}                         \\
+                    \small User Behavior \& Data Generation \\
+                    \small Sensitive Information Capture
+                \end{tabular}
+            };
+
+            \node[process_detailed, above right=2cm and 1cm of arch] (flow2) {
+                \begin{tabular}{c}
+                    \textbf{Flow 2}                     \\
+                    \small Dynamic Sharding \& Recovery \\
+                    \small Adaptive Threshold Adjustment
+                \end{tabular}
+            };
+
+            \node[process_detailed, below left=2cm and 1cm of arch] (flow3) {
+                \begin{tabular}{c}
+                    \textbf{Flow 3}                          \\
+                    \small Multi-party Security Verification \\
+                    \small \ac{ZKPs} \& Contract Checking
+                \end{tabular}
+            };
+
+            \node[process_detailed, below=3cm of arch] (flow4) {
+                \begin{tabular}{c}
+                    \textbf{Flow 4}               \\
+                    \small Role-Based Data Access \\
+                    \small Fine-Grained Permission Control
+                \end{tabular}
+            };
+
+            \node[process_detailed, below right=2cm and 1cm of arch] (flow5) {
+                \begin{tabular}{c}
+                    \textbf{Flow 5}                            \\
+                    \small Regulatory Compliance \& Audit      \\
+                    \small Soft Deletion \& On-Chain Recording
+                \end{tabular}
+            };
+
+            % 连接箭头 - 主数据流使用实线
+            \draw[arrow] (flow1) -- (arch);
+            \draw[arrow] (arch) -- (flow2);
+            \draw[arrow] (arch) -- (flow3);
+            \draw[arrow] (arch) -- (flow4);
+            \draw[arrow] (arch) -- (flow5);
+
+            % 反馈机制使用不同颜色的虚线，并添加明确标签
+            \draw[feedback] (flow2.west) to[out=180,in=45]
+            node[pos=0.5,above,font=\footnotesize] {Data Collection Strategy Feedback} (flow1.east);
+
+            \draw[feedback] (flow3) -- ++(0,-3.5cm) -| ([xshift=-3mm]flow4)
+            node[pos=0.25,left,font=\footnotesize] {Verification Results};
+            \draw[feedback] ([xshift=6mm]flow4) -- ++(0,-2.5cm) -| (flow5)
+            node[pos=0.25,right,font=\footnotesize] {Access Records};
+
+            % 注释
+            \node[above=0.2cm of flow1, align=center, font=\small] {Data Input Stage};
+            \node[above=0.2cm of flow2, align=center, font=\small] {Privacy Protection Stage};
+            \node[above=0.2cm of flow3, align=center, font=\small] {Security Verification Stage};
+            \node[above=0.2cm of flow4, align=center, font=\small] {Data Access Stage};
+            \node[above=0.2cm of flow5, align=center, font=\small] {Compliance Management Stage};
+
+        \end{tikzpicture}
+    }
+    \caption{Overall System Architecture and Data Workflows of the \ac{DVSS-PPA} Framework}
+    \label{fig:overall_system_architecture}
+\end{figure}
+
+Below is a detailed explanation of the five core workflows:
+
+\subsubfake{Flow 1: User Behavior and Data Generation}
+When users perform various operations on an e-commerce platform (such as adding items to shopping carts or completing payments), large amounts of sensitive information are generated. In high-concurrency scenarios, thousands of transactions may need to be processed every second, requiring the system to efficiently receive, pre-process, and encrypt this data.
+
+
+\begin{figure}[htbp]
+    \centering
+    \hspace{-1cm}  % 整体左移1cm
+    \resizebox{1.1\textwidth}{!}{%
+        \begin{tikzpicture}[
+            node distance=1.8cm,
+            startstop/.style={ellipse, draw, fill=yellow!30, text centered, minimum width=3cm, minimum height=1cm},
+            process/.style={rectangle, draw, fill=blue!30, text centered, minimum width=3cm, minimum height=1cm},
+            decision/.style={diamond, draw, fill=green!30, text centered, minimum width=3cm, minimum height=1cm},
+            arrow/.style={thick,->,>=stealth},
+            monitor/.style={rectangle, draw=black, dashed, fill=gray!10, minimum width=1.5cm, minimum height=5cm, text centered}
+        ]
+
+            % 主流程
+            \node (start) [startstop, align=center] {User Enters\\ E-commerce Platform};
+
+            \node (browse) [process, below of=start] {Browse Product Catalog};
+
+            \node (add) [process, below of=browse] {Add Products to Cart};
+
+            \node (checkout) [process, below of=add] {Checkout Order Process};
+
+            \node (payment) [process, below of=checkout, align=center] {Payment Transaction\\ Processing};
+
+            \node (generate) [process, below of=payment, align=center] {Generate Sensitive\\ Data Set};
+
+            \node (classify) [process, below of=generate, align=center] {Data Sensitivity (S)\\ Assessment};
+
+            \node (end) [startstop, below of=classify, align=center] {Proceed to Flow 2\\ Processing};
+
+            % 连接主流程
+            \draw[arrow] (start) -- (browse);
+            \draw[arrow] (browse) -- (add);
+            \draw[arrow] (add) -- (checkout);
+            \draw[arrow] (checkout) -- (payment);
+            \draw[arrow] (payment) -- (generate);
+            \draw[arrow] (generate) -- (classify);
+            \draw[arrow] (classify) -- (end);
+
+            % 数据类型标注
+            \node[right=0.5cm of add, text width=3.5cm, fill=gray!10, align=left, font=\footnotesize] {
+                Generated Data Types:\\
+                • Browsing History (Low Sensitivity)\\
+                • Shopping Preferences (Medium Sensitivity)
+            };
+
+            \node[right=0.5cm of payment, text width=3.5cm, fill=gray!10, align=left, font=\footnotesize] {
+                Generated Data Types:\\
+                • Payment Credentials (High Sensitivity)\\
+                • Credit Card Information (High Sensitivity)\\
+                • Identity Verification Data (High Sensitivity)
+            };
+
+            \node[right=0.5cm of classify, text width=5cm, fill=gray!10, align=left, font=\footnotesize] {
+                Sensitivity Scoring Mechanism:\\
+                • \ac{PII} Data (+3 Points)\\
+                • Payment Information (+2 Points)\\
+                • Order Details (+1 Point)\\
+                • Total S Score Determines Threshold Baseline
+            };
+
+            % 系统负载监测 - 修改为侧边并行监测
+            \node[monitor, right=7cm of checkout, yshift=-1.5cm] (monitor) {\rotatebox{90}{\textbf{System Load (L) Continuous Monitoring}}};
+            \draw[dashed, ->] (monitor) -- ++(-3.5,0) node[midway, above, font=\footnotesize] {Input Parameters};
+
+            % 说明监测贯穿整个流程
+            \node[below=0.2cm of monitor, text width=4.5cm, align=center, font=\footnotesize] {Monitoring Throughout Process\\Real-time Data Collection};
+
+        \end{tikzpicture}%
+    } % 结束 resizebox
+    \caption{Flow 1: User Behavior and Data Generation Process}
+    \label{fig:user_generation_flow}
+\end{figure}
+
+Figure~\ref{fig:user_generation_flow} shows how user operations generate sensitive information. The system scores data sensitivity based on data type and content while continuously monitoring the system load status, providing necessary parameters for the subsequent dynamic sharding process.
+
+
+\subsubfake{Flow 2: Dynamic Sharding and Recovery}
+The system performs dynamic secret sharing on newly generated sensitive data, calculating the most appropriate sharding threshold (\(k\)) based on real-time monitoring of system load (\(L\)) and data sensitivity (\(S\)).
+
+\begin{figure}[htbp]
+        % \centering  % <-- 建议先去掉，否则会先居中，再向左移
+    \hspace{-1cm}  % 整体左移1cm
+    \begin{tikzpicture}[
+        node distance=2cm,
+        startstop/.style={ellipse, draw, fill=yellow!30, text centered, minimum width=3cm, minimum height=1cm},
+        process/.style={rectangle, draw, fill=blue!30, text centered, minimum width=3cm, minimum height=1cm},
+        decision/.style={diamond, draw, fill=green!30, text centered, aspect=2},
+        arrow/.style={thick,->,>=stealth},
+        note/.style={rectangle, draw=gray, dashed, fill=gray!10, text width=3.5cm, align=left, font=\footnotesize}
+    ]
+
+        \node (start) [startstop] {Sensitive Data Arrives};
+        \node (preprocess) [process, below of=start] {Data Preprocessing};
+        \node (monitor) [process, below of=preprocess, align=center] {System Load (L) and\\ Data Sensitivity (S) Assessment};
+        \node (calculate) [process, below of=monitor, align=center] {Dynamic Threshold\\ Calculation $k = f(L, S)$};
+        \node (decision) [decision, below of=calculate] {$k > k_0$?};
+        \node (default) [process, left of=decision, xshift=-3cm] {Use Default Threshold $k_0$};
+        \node (dynamic) [process, right of=decision, xshift=3cm] {Use Calculated Threshold $k$};
+        \node (shamir) [process, below of=decision, yshift=-1cm] {Shamir Secret Sharing};
+        \node (upload) [process, below of=shamir, align=center] {Shard Storage and\\ Metadata Recording};
+        \node (end) [startstop, below of=upload, align=center] {Sharding Process\\ Complete};
+
+        % 注释说明
+        \node[note, right=0.5cm of calculate, text width=5.5cm] {
+            Threshold Calculation Example:\\
+            $k = k_0 + \alpha\cdot S + \beta\cdot L$\\
+            Where:\\
+            $\alpha, \beta$ are weight coefficients\\
+            $k_0$ is the base threshold
+        };
+
+        \node[note, right=0.5cm of shamir,text width=5.5cm] {
+            • Generate n shards\\
+            • Need k shards to reconstruct\\
+            • Calculate shard verification info\\
+            • Timestamp shards
+        };
+
+        \node[note, left=0.5cm of monitor, text width=3.5cm] {
+            • L: CPU utilization, memory usage, \ac{TPS}\\
+            • S: \ac{PII} level, payment risk level
+        };
+
+        \draw[arrow] (start) -- (preprocess);
+        \draw[arrow] (preprocess) -- (monitor);
+        \draw[arrow] (monitor) -- (calculate);
+        \draw[arrow] (calculate) -- (decision);
+        \draw[arrow] (decision) -- node[anchor=south] {No} (default);
+        \draw[arrow] (decision) -- node[anchor=south] {Yes} (dynamic);
+        \draw[arrow] (default) |- (shamir);
+        \draw[arrow] (dynamic) |- (shamir);
+        \draw[arrow] (shamir) -- (upload);
+        \draw[arrow] (upload) -- (end);
+
+    \end{tikzpicture}
+    \caption{Flow 2: Dynamic Sharding and Recovery Process}
+    \label{fig:dynamic_sharding_flow}
+\end{figure}
+
+Figure~\ref{fig:dynamic_sharding_flow} shows the detailed dynamic sharding decision process. This process first evaluates the current system state and data characteristics, then calculates the most appropriate threshold through the formula $k = f(L, S)$. During promotional events or when processing high-risk data, the system automatically increases the threshold to enhance security; when the load is high but data is less sensitive, it maintains the default threshold to optimize performance.
+
+\subsubfake{Flow 3: Multi-party Security Verification}
+When an entity requests data access, the system verifies the legitimacy of the request using \ac{ZKPs}, completing identity and permission verification without revealing sensitive information.
+
+\begin{figure}[htbp]
+        % \centering
+    \hspace{-1cm}  % 整体左移1cm
+    \begin{tikzpicture}[
+        node distance=2cm,
+        startstop/.style={ellipse, draw, fill=yellow!30, text centered, minimum width=3cm, minimum height=1cm},
+        process/.style={rectangle, draw, fill=blue!30, text centered, minimum width=3cm, minimum height=1cm},
+        decision/.style={diamond, draw, fill=green!30, text centered, aspect=2},
+        arrow/.style={thick,->,>=stealth},
+        note/.style={rectangle, draw=gray, dashed, fill=gray!10, text width=4cm, align=left, font=\footnotesize}
+    ]
+
+        \node (start) [startstop, align=center] {Access Request\\ Arrives};
+
+        \node (contract) [process, below of=start, align=center] {\ac{SmartContracts}\\ Preliminary Verification};
+
+        \node (zkpGen) [process, below of=contract] {Requester Generates \ac{ZKPs}};
+
+        \node (zkpVerify) [process, below of=zkpGen] {System Verifies \ac{ZKPs}};
+
+        \node (decision1) [decision, below of=zkpVerify] {Proof Valid?};
+
+        \node (shard) [process, below of=decision1, yshift=-1cm, align=center] {Collect Sufficient\\ Number of Shards ($\geq k$)};
+
+        \node (mtVerify) [process, below of=shard] {\ac{MT} Integrity Verification};
+
+        \node (decision2) [decision, below of=mtVerify] {Shards Intact?};
+
+        \node (reconstruct) [process, below of=decision2, yshift=-1cm] {Reconstruct Original Data};
+
+        \node (reject1) [process, right of=decision1, xshift=3cm] {Deny Access and Log};
+
+        \node (reject2) [process, right of=decision2, xshift=3cm, align=center] {Report Shard\\ Corruption};
+
+        \node (end) [startstop, below of=reconstruct, align=center] {Access Processing\\ Complete};
+
+        % 注释说明
+        \node[note, left=0.5cm of zkpVerify] {
+            \ac{ZKPs} Verification Checks:\\
+            • Identity Legitimacy\\
+            • Permission Validity\\
+            • Timestamp Verification\\
+            • Prevent Replay Attacks
+        };
+
+        \node[note, right=0.5cm of shard] {
+            Multi-layer Optimization:\\
+            • Shard Caching Strategy\\
+            • Priority Node Selection\\
+            • Parallel Shard Retrieval
+        };
+
+        \node[note, left=0.5cm of reconstruct,text width=5.5cm] {
+            Reconstruction Optimization:\\
+            • Lagrange Interpolation\\
+            • Hardware Acceleration\\
+            • Batch Processing
+        };
+
+        \draw[arrow] (start) -- (contract);
+        \draw[arrow] (contract) -- (zkpGen);
+        \draw[arrow] (zkpGen) -- (zkpVerify);
+        \draw[arrow] (zkpVerify) -- (decision1);
+        \draw[arrow] (decision1) -- node[anchor=east] {Yes} (shard);
+        \draw[arrow] (decision1) -- node[anchor=south] {No} (reject1);
+        \draw[arrow] (shard) -- (mtVerify);
+        \draw[arrow] (mtVerify) -- (decision2);
+        \draw[arrow] (decision2) -- node[anchor=east] {Yes} (reconstruct);
+        \draw[arrow] (decision2) -- node[anchor=south] {No} (reject2);
+        \draw[arrow] (reconstruct) -- (end);
+        \draw[arrow] (reject1.east) -- ++(1cm,0) -- ++(0,-12cm) -- (end.east);
+        \draw[arrow] (reject2) |- ++(0,-3.7) -| (end);
+
+    \end{tikzpicture}
+    \caption{Flow 3: Multi-party Security Verification Process}
+    \label{fig:security_verification_flow}
+\end{figure}
+
+Figure~\ref{fig:security_verification_flow} shows the complete security verification process, including \ac{SmartContracts} preliminary verification, \ac{ZKPs} generation and verification, shard collection, and \ac{MT} integrity verification mechanisms. This process ensures that only authorized entities can access data while preventing data tampering or corruption through shard verification mechanisms.
+
+\subsubfake{Flow 4: Role-Based Data Access}
+Based on the role type of the access request, the system implements fine-grained access control, ensuring each role can only access the data fields required for their business operations.
+
+\begin{figure}[htbp]
+        % \centering
+    \hspace{-1cm}  % 整体左移1cm
+    \begin{tikzpicture}[
+        node distance=2.2cm,
+        startstop/.style={ellipse, draw, fill=yellow!30, text centered, minimum width=3cm, minimum height=1.5cm},
+        process/.style={rectangle, draw, fill=blue!30, text centered, minimum width=3cm, minimum height=1cm},
+        decision/.style={diamond, draw, fill=green!30, text centered, aspect=2},
+        arrow/.style={thick,->,>=stealth},
+        data/.style={cylinder, draw, shape border rotate=90, aspect=0.3, fill=orange!20, minimum height=1cm, minimum width=2cm},
+        note/.style={rectangle, draw=gray, dashed, fill=gray!10, text width=3.5cm, align=left, font=\footnotesize}
+    ]
+
+        \node (start) [startstop, align=center] {Request Passes\\ Security Verification};
+
+        \node (data) [data, below of=start, yshift=-1cm, align=center] {Reconstructed\\ Original Data};
+
+        \node (role) [process, below of=data, align=center] {Role Identification\\ and Permission Mapping};
+
+        \node (decision) [decision, below of=role] {Role Type?};
+
+        \node (merchant) [process, left of=decision, xshift=-3.5cm] {Merchant Role};
+        \node (logistics) [process, below of=decision, yshift=-0.8cm] {Logistics Role};
+        \node (payment) [process, right of=decision, xshift=3.5cm] {Payment Role};
+
+        \node (filter1) [process, below of=merchant, align=center] {Filter Product\\ and Order Data};
+        \node (filter2) [process, below of=logistics, align=center] {Filter Address\\ and Logistics Data};
+        \node (filter3) [process, below of=payment, align=center] {Filter Payment\\ and Financial Data};
+
+        \node (deliver) [process, below=2cm of filter2] {Return Role-Filtered Data};
+
+        \node (log) [process, below of=deliver, align=center] {Record Access\\ Log and Usage};
+
+        \node (end) [startstop, below of=log, align=center] {Access Process\\ Complete};
+
+        % 角色权限映射说明（加宽度控制）
+        \node[note, right=0.5cm of role, text width=6cm, align=left] {
+            Permission Mapping Table:\\
+            • Merchant: Order ID, Products, Status\\
+            • Logistics: Shipping Address, Contact Info\\
+            • Payment: Transaction Amount, Payment Method
+        };
+
+        % 字段级筛选示例（商户）
+        \node[note, below=0.5cm of filter1, text width=3cm, align=left] {
+            Merchant Visible Fields:\\
+            • Order Number\\
+            • Product List\\
+            • Order Status\\
+            • Order Time
+        };
+
+        % 字段级筛选示例（支付）
+        \node[note, below=0.5cm of filter3, text width=4.5cm, align=left] {
+            Payment Visible Fields:\\
+            • Transaction Amount\\
+            • Payment Method\\
+            • Payment Status\\
+            • Transaction Timestamp
+        };
+
+        \draw[arrow] (start) -- (data);
+        \draw[arrow] (data) -- (role);
+        \draw[arrow] (role) -- (decision);
+        \draw[arrow] (decision) -- node[anchor=south, xshift=0.5cm] {Merchant} (merchant);
+        \draw[arrow] (decision) -- node[anchor=east] {Logistics} (logistics);
+        \draw[arrow] (decision) -- node[anchor=south, xshift=-0.5cm] {Payment} (payment);
+        \draw[arrow] (merchant) -- (filter1);
+        \draw[arrow] (logistics) -- (filter2);
+        \draw[arrow] (payment) -- (filter3);
+        \draw[arrow] (filter1) |- (deliver);
+        \draw[arrow] (filter2) -- (deliver);
+        \draw[arrow] (filter3) |- (deliver);
+        \draw[arrow] (deliver) -- (log);
+        \draw[arrow] (log) -- (end);
+
+    \end{tikzpicture}
+    \caption{Flow 4: Role-Based Data Access Process}
+    \label{fig:role_access_flow}
+\end{figure}
+
+Figure~\ref{fig:role_access_flow} shows the complete process of role-based data access. The system first identifies the requester's role, then extracts the data fields that the role is authorized to access according to the preset permission mapping table. For example, merchants can only see order numbers, product lists, and other related information; logistics companies can only access addresses and contact information; payment institutions can only access transaction amounts and payment status. This fine-grained access control not only protects user privacy but also complies with the "data minimization" regulatory requirement.
+
+\subsubfake{Flow 5: Regulatory Compliance and Audit}
+The system records all data access operations, processes user data deletion requests, and ensures compliance.
+
+\begin{figure}[htbp]
+        % \centering
+    \hspace{-2.5cm}  % 整体左移1cm
+    \begin{tikzpicture}[
+        node distance=2.2cm,
+        startstop/.style={ellipse, draw, fill=yellow!30, text centered, minimum width=3cm, minimum height=1.5cm},
+        process/.style={rectangle, draw, fill=blue!30, text centered, minimum width=2cm, minimum height=1cm},
+        decision/.style={diamond, draw, fill=green!30, text centered, minimum width=1.5cm, aspect=2},
+        arrow/.style={thick,->,>=stealth},
+        note/.style={rectangle, draw=gray, dashed, fill=gray!10, text width=3.5cm, align=left, font=\footnotesize}
+    ]
+
+        \node (start) [startstop, align=center] {Compliance Request\\ Arrives};
+
+        \node (identify) [process, below of=start, align=center] {Request Type\\ Identification};
+
+        \node (decision) [decision, below of=identify, align=center] {Request\\ Type?};
+
+        \node (audit) [process, left of=decision, xshift=-3cm] {Audit Request};
+
+        \node (delete) [process, right of=decision, xshift=3cm] {Deletion Request};
+
+        \node (collect) [process, below of=audit] {Collect Access History};
+
+        \node (verify) [process, below of=delete, align=center] {Verify Deletion\\ Authorization};
+
+        \node (report) [process, below of=collect, align=center] {Generate Compliance\\ Report};
+
+        \node (decisionDel) [decision, below of=verify, align=center] {Authorization\\ Valid?};
+
+        \node (reject) [process, right of=decisionDel, xshift=2.5cm, , align=center] {Reject\\ \& Log};
+
+        \node (softDelete) [process, below of=decisionDel, yshift=-1cm] {Execute Soft Deletion};
+
+        \node (blockchain) [process, below of=softDelete, align=center] {Record Deletion\\ Operation on Blockchain};
+
+        \node (notify) [process, below=2.5cm of report] {Notify Relevant Parties};
+
+        \node (end) [startstop, below=2.5cm of notify, align=center] {Compliance Process\\ Complete};
+
+        % 注释说明
+        \node[note, right=0.5cm of collect, text width=4.5cm] {
+            Audit Content:\\
+            • Who accessed the data\\
+            • When it was accessed\\
+            • Which fields were accessed\\
+            • For what purpose
+        };
+
+        \node[note, right=0.5cm of verify, text width=3.5cm] {
+            Authorization Check:\\
+            • Requester identity\\
+            • Data ownership\\
+            • Legal basis\\
+            • Regional regulations
+        };
+
+        \node[note, left=0.5cm of softDelete, text width=4.5cm] {
+            Soft Deletion Mechanism:\\
+            • Destroy shard keys\\
+            • Remove index records\\
+            • Preserve operation proof\\
+            • Notify relevant storage nodes
+        };
+
+        \draw[arrow] (start) -- (identify);
+        \draw[arrow] (identify) -- (decision);
+        \draw[arrow] (decision) -- node[anchor=south] {Audit} (audit);
+        \draw[arrow] (decision) -- node[anchor=south] {Deletion} (delete);
+        \draw[arrow] (audit) -- (collect);
+        \draw[arrow] (delete) -- (verify);
+        \draw[arrow] (collect) -- (report);
+        \draw[arrow] (verify) -- (decisionDel);
+        \draw[arrow] (decisionDel) -- node[anchor=south] {No} (reject);
+        \draw[arrow] (decisionDel) -- node[anchor=east] {Yes} (softDelete);
+        \draw[arrow] (softDelete) -- (blockchain);
+        % \draw[arrow] (report) -| (notify);
+        \draw[arrow] (report.south) -- (notify);
+        \draw[arrow] (blockchain) -| (notify);
+        \draw[arrow] (reject) |- ++(0,-9) -| (end);
+        \draw[arrow] (notify) -- (end);
+
+    \end{tikzpicture}
+    \caption{Flow 5: Regulatory Compliance and Audit Process}
+    \label{fig:compliance_flow}
+\end{figure}
+
+Figure~\ref{fig:compliance_flow} shows the compliance processing workflow, including two main types of requests: audit requests and deletion requests. Audit requests collect and generate reports on data access history; deletion requests verify authorization before executing soft deletion, destroying shard keys to make data unrecoverable. All operations are recorded on the blockchain, ensuring traceability and immutability to meet regulatory requirements.
+
+Through these five data workflows, the \ac{DVSS-PPA} framework implements privacy protection throughout the entire lifecycle from data generation to processing, storage, access, and deletion, balancing security, performance, and regulatory compliance.
+
+
+\section{Key Algorithms and Technologies}
+
+The core advantages of the \ac{DVSS-PPA} framework stem from its innovative algorithm design. This section outlines four key algorithms: dynamic threshold calculation algorithm, zero-knowledge proof-based verification algorithm, dynamic access control algorithm, and compliance soft deletion algorithm, as well as related performance optimization techniques. Detailed algorithm pseudocode can be found in the appendix.
+
+\subsection{Dynamic Sharding and Threshold Algorithm}
+
+The dynamic sharding algorithm is a key innovation of the \ac{DVSS-PPA} framework. It adjusts the threshold parameters of secret sharing by responding to system load and data sensitivity in real-time, ensuring that the system maintains a balance between security and performance even under high concurrency.
+
+\subsubfake{Algorithm Design and Implementation}
+
+The dynamic sharding algorithm divides sensitive data $D$ using improved \ac{SSS} into $n$ shards, dynamically adjusting the reconstruction threshold $k$ based on real-time monitored system metrics. Formally, the reconstruction threshold is represented as:
+\[
+    k = f(L, S),
+\]
+where $L$ is the system load vector (including CPU utilization, memory usage, \ac{TPS}, etc.), and $S$ is the data sensitivity score.
+
+The algorithm first normalizes system load and data sensitivity values, then calculates the threshold adjustment based on security weight and performance weight, and adds extra security margin through a risk detection mechanism. Detailed algorithm pseudocode can be found in Appendix~\ref{appendix:dynamic_threshold}.
+
+\subsubfake{Performance Characteristics and Optimization}
+
+The main performance characteristics of dynamic threshold calculation include:
+
+\begin{itemize}
+    \item \textbf{Time Complexity}: The threshold calculation itself is $O(m)$, where $m$ is the number of monitoring metrics, typically small (3-5 metrics)
+    \item \textbf{Parallel Optimization}: Monitoring data collection uses asynchronous methods to avoid blocking the main processing flow
+    \item \textbf{Batch Processing}: Data with the same sensitivity can share threshold calculation results, reducing duplicate calculations
+\end{itemize}
+
+In high-concurrency scenarios, to further improve sharding efficiency, the algorithm adopts a multi-level parallel strategy: on one hand, thread pools process sharding operations for different data in parallel; on the other hand, vector instructions accelerate shard generation for individual data.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Dynamic Sharding Algorithm Parameter Configuration in Different Scenarios}
+    \label{tab:dynamic_shard_parameters}
+    \begin{tabular}{p{2.5cm} p{2cm} p{2cm} p{3.2cm} p{3.5cm}}
+        \toprule
+        \textbf{Scenario}    & \textbf{Default\newline  Threshold} $k_0$ & \textbf{Security\newline  Weight} $\alpha$ & \textbf{Performance\newline  Weight} $\beta$ & \textbf{Application Cases} \\
+        \midrule
+        Low-risk Routine     & 3                                       & 1.0                                      & 1.2                                        & Regular browsing data, product information  \\
+        \midrule
+        Payment Transactions & 4                                       & 1.5                                      & 0.8                                        & Payment credentials, financial records      \\
+        \midrule
+        User Sensitive Data  & 5                                       & 2.0                                      & 0.5                                        & \ac{PII}, identity verification information \\
+        \midrule
+        Special Promotions   & 4                                       & 1.2                                      & 1.0                                        & Major sales events, high traffic events     \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:dynamic_shard_parameters} shows parameter configurations for different scenarios. For payment and user sensitive data, the system favors higher security (higher $k_0$ and $\alpha$), while for regular data, it focuses more on performance (higher $\beta$ value).
+
+\subsection{Zero-Knowledge Proof Verification Algorithm}
+
+The zero-knowledge proof module enables the system to verify user identity and permissions without revealing sensitive information, serving as a key component for ensuring security in multi-party collaborative environments.
+
+\subsubfake{Algorithm Design and Implementation}
+
+The \ac{DVSS-PPA} framework implements Groth16-based \ac{zk-SNARKs}, which feature small proof size and fast verification speed, suitable for high-frequency verification scenarios. The algorithm includes two main stages: proof generation and verification, while integrating timestamp verification mechanisms to prevent replay attacks.
+
+The algorithm receives inputs such as access requests, role information, and timestamps, processing them through verification circuits. Requesters generate zero-knowledge proofs using private information (like identity credentials), while verifiers only need to verify the validity of the proof without accessing the original credentials. Detailed algorithm pseudocode can be found in Appendix~\ref{appendix:zkp_verification}.
+
+\subsubfake{Performance Optimization and Acceleration Techniques}
+
+Zero-knowledge proofs are computationally intensive. To ensure practical use in high-concurrency e-commerce environments, \ac{DVSS-PPA} employs the following optimizations:
+
+\begin{itemize}
+    \item \textbf{Hardware Acceleration}: Utilizing \ac{GPU}s for proof generation (client-side) and proof verification (server-side)
+    \item \textbf{Precomputation Techniques}: Precomputing and caching commonly used circuit parameters
+    \item \textbf{Verification Batching}: Multiple proofs can be verified in batches, significantly improving throughput
+    \item \textbf{Proof Reuse}: Limited reuse of proofs for similar requests within short periods
+\end{itemize}
+
+Experiments show that through these optimizations, the system can control proof verification time within 35-50ms even under peak loads, meeting the response time requirements of e-commerce interactions.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Zero-Knowledge Proof Performance Comparison on Different Hardware Configurations}
+    \label{tab:zkp_performance}
+    \begin{tabular}{p{3cm} p{2.5cm} p{2.5cm} p{2.5cm} p{2.2cm}}
+        \toprule
+        \textbf{Hardware\newline Configuration} & \textbf{Proof\newline Generation(ms)} & \textbf{Proof\newline Verification(ms)} & \textbf{Memory\newline Usage(MB)} & \textbf{Verifications\newline per Second} \\
+        \midrule
+        CPU (8 cores)                           & 450-600                               & 35-50                                   & 120                               & ~25                                       \\
+        \midrule
+        \ac{GPU} (RTX 3080)                     & 80-120                                & 8-15                                    & 450                               & ~120                                      \\
+        \midrule
+        \ac{FPGA} Acceleration                  & 60-90                                 & 5-10                                    & 180                               & ~200                                      \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:zkp_performance} shows the performance of zero-knowledge proofs on different hardware configurations. The data indicates that hardware acceleration significantly improves system performance, with \ac{FPGA} configurations enabling approximately 200 verifications per second, sufficient to meet the needs of medium-sized e-commerce platforms.
+
+\subsection{Dynamic Access Control Algorithm}
+
+The dynamic access control module is responsible for implementing role-based granular permission management, ensuring that different participants can only access the data fields required for their business operations while adapting to dynamically changing permission requirements.
+
+\subsubfake{Algorithm Design and Logic}
+
+This algorithm extends the traditional \ac{RBAC} model, adding dynamic permission adjustment, \ac{SmartContracts} verification, and fine-grained field filtering capabilities. The algorithm first performs preliminary filtering through off-chain checks, then verifies access permissions through on-chain \ac{SmartContracts}, and finally determines accessible data fields based on role policies. Detailed algorithm pseudocode can be found in Appendix~\ref{appendix:dynamic_access_control}.
+
+\subsubfake{Field-Level Filtering and Role Mapping}
+
+A key feature of dynamic access control is field-level data filtering, ensuring each role can only access the data fields required for their business operations, as shown in Table~\ref{tab:role_field_mapping}.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Role and Accessible Fields Mapping}
+    \label{tab:role_field_mapping}
+    \begin{tabular}{lp{10.5cm}}
+        \toprule
+        \textbf{Role Type}     & \textbf{Allowed Data Fields}                                                                         \\
+        \midrule
+        Merchant               & Order ID, Product List, Order Status, Order Time, Product Price, Delivery City (no detailed address) \\
+        \midrule
+        Logistics Company      & Order ID, Shipping Address, Recipient Phone, Logistics Status, Package Weight                        \\
+        Payment Institution    & Order ID, Transaction Amount, Payment Method, Payment Status, Transaction Timestamp, Currency        \\
+        \midrule
+        Platform Administrator & All fields (except user payment credentials and encrypted personal sensitive information)            \\
+        \midrule
+        System Auditor         & Access Records, Operation Logs, Data Modification History (no original data content)                 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The system supports dynamic updates to role permission mappings. When business rules or compliance requirements change, the policy repository can be updated through \ac{SmartContracts}, implementing near real-time permission adjustments.
+
+\subsection{Compliance Soft Deletion Algorithm}\label{subsec:soft_deletion_algorithm}
+
+The compliance soft deletion algorithm is the core mechanism for \ac{DVSS-PPA} to meet global privacy regulations (such as \ac{GDPR}'s "right to be forgotten"), balancing the conflict between \ac{Blockchain} immutability and the right to data deletion through a combination of off-chain data deletion and on-chain operation recording.
+
+This algorithm implements a complete process including verifying deletion request legitimacy, determining applicable policies based on regional regulations, marking shards for deletion, destroying encryption keys, and recording deletion proof. In this way, even though \ac{Blockchain} records permanently exist, the actual data can no longer be recovered. Detailed algorithm pseudocode can be found in Appendix~\ref{appendix:compliance_soft_deletion}.
+
+\subsubfake{Regional Compliance Processing Strategies}
+
+To address regulatory differences across regions, the soft deletion algorithm supports regionalized compliance processing strategies, as shown in Table~\ref{tab:regional_compliance}.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Regional Compliance Processing Strategies}
+    \label{tab:regional_compliance}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Regulatory Region} & \textbf{Key Processing} & \textbf{Data Retention Period} & \textbf{Audit Record Retention} \\
+        \midrule
+        \ac{GDPR} (EU)             & Immediate Destruction   & 0 days (Immediate Deletion)    & Minimum 2 years                 \\
+        \ac{CCPA} (California)     & Immediate Destruction   & 30 days (Delayed Cleanup)      & Minimum 3 years                 \\
+        \ac{PIPL} (China)          & Immediate Destruction   & 0-90 days based on data type   & Minimum 5 years                 \\
+        General Regions            & Mark as Abandoned       & 90 days (Default Retention)    & Minimum 2 years                 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+In practice, soft deletion includes four key steps:
+\begin{enumerate}
+    \item Verify the legitimacy of the deletion request and user identity.
+    \item Destroy or mark as abandoned the keys used to decrypt data shards.
+    \item Update on-chain metadata and index information, marking data as "deleted" status.
+    \item Record deletion operation proof to ensure audit requirements are met.
+\end{enumerate}
+
+This mechanism ensures that even when blockchain records permanently exist, users' "right to be forgotten" can be effectively implemented while maintaining necessary compliance audit capabilities.
+
+\subsection{Performance Optimization Techniques}\label{subsec:performance_optimization}
+
+To meet the performance requirements of high-concurrency e-commerce scenarios, the \ac{DVSS-PPA} framework employs various optimization techniques:
+
+\begin{itemize}
+    \item \textbf{Batch Processing and Parallel Computing}: Process multiple sharding operations in batches and utilize multi-core parallel computing to improve throughput.
+    \item \textbf{Layered Caching Strategy}: Deploy multi-level caching for hot data to reduce access frequency to distributed storage.
+    \item \textbf{Hardware Acceleration}: Utilize \ac{GPU}s to accelerate zero-knowledge proof generation and employ \ac{FPGA}s to optimize secret sharing calculations.
+    \item \textbf{Precomputation Mechanism}: Precompute commonly used parameters and intermediate results when system load is low.
+    \item \textbf{Adaptive Resource Allocation}: Dynamically adjust computational resource allocation based on real-time load conditions.
+\end{itemize}
+
+Through the combined application of these optimization techniques, the \ac{DVSS-PPA} framework has successfully achieved the ability to process 8,000+ transactions per second in experimental environments, while maintaining an end-to-end average latency below 100ms, meeting the performance requirements of most e-commerce peak periods.
+
+
+\section{Method Evaluation and Discussion}\label{sec:discussion_evaluation}
+
+This section analyzes and discusses the method design of the \ac{DVSS-PPA} framework, focusing on evaluating its technical characteristics, comparison with existing methods, and potential limitations.
+
+\subsection{Design Characteristics and Advantage Analysis}
+
+The design of the \ac{DVSS-PPA} framework demonstrates unique technical advantages through dynamic threshold mechanisms, multi-technology integration architecture, and regulatory compliance mechanisms in the following aspects:
+
+The dynamic threshold mechanism enables the framework to adaptively adjust security parameters based on system load and data sensitivity, forming a stark contrast with traditional static threshold \ac{SSS} schemes. Traditional schemes like Shamir's classic work \citep{shamir_how_1979} use fixed thresholds, which struggle to adapt to rapidly changing load conditions in high-concurrency e-commerce environments. The dynamic adjustment implemented through the function $k = f(L, S)$ optimizes system performance while maintaining security, particularly showing superior adaptability during traffic peaks and when handling highly sensitive data.
+
+Multi-technology integration architecture is another significant feature of this framework, organically combining secret sharing, \ac{Blockchain}, and \ac{ZKPs} to form complementary security mechanisms. As shown in Table~\ref{tab:comparison_with_existing}, this integration approach surpasses single-technology solutions in several key features, especially in dynamic threshold adjustment and fine-grained access control.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Technical Characteristics Comparison Between \ac{DVSS-PPA} and Existing Solutions}
+    \label{tab:comparison_with_existing}
+    \begin{tabular}{p{3.5cm} p{2cm}<{\centering} p{2.5cm}<{\centering} p{2.5cm}<{\centering} p{2.5cm}<{\centering}}
+        \toprule
+        \textbf{Feature}                        & \textbf{\ac{DVSS-PPA}} & \textbf{Traditional \ac{SSS}} & \textbf{\ac{Blockchain} Privacy} & \textbf{\ac{ZKPs} Verification} \\
+        \midrule
+        Dynamic Threshold\newline Adjustment    & \checkmark             & $\times$                      & $\times$                         & $\times$                        \\
+        \midrule
+        High Concurrency\newline Support        & \checkmark             & \checkmark                    & Limited                          & Limited                         \\
+        \midrule
+        No Trusted Third Party                  & \checkmark             & $\times$                      & \checkmark                       & \checkmark                      \\
+        \midrule
+        "Right to be Forgotten"\newline Support & \checkmark             & \checkmark                    & $\times$                         & Partial                         \\
+        \midrule
+        Information-theoretic\newline Security  & \checkmark             & \checkmark                    & $\times$                         & $\times$                        \\
+        \midrule
+        Collusion Attack\newline Resistance     & \checkmark             & Partial                       & \checkmark                       & Partial                         \\
+        \midrule
+        Fine-grained Access\newline Control     & \checkmark             & $\times$                      & Partial                          & Partial                         \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+In terms of regulatory compliance, the soft deletion mechanism designed in this chapter innovatively resolves the technical contradiction between \ac{Blockchain} immutability and the "right to be forgotten." By combining off-chain shard soft deletion with on-chain audit records, it achieves a solution that both meets legal requirements and maintains technical integrity. Notably, this design can flexibly adjust data processing strategies according to different regional regulatory requirements, as shown in Table~\ref{tab:regional_compliance}, offering significant practical value for global e-commerce platforms.
+
+\subsection{Technical Limitations and Design Challenges}
+
+Despite the many advantages in its design, the \ac{DVSS-PPA} framework also faces several technical limitations and challenges that require attention in practical applications.
+
+Monitoring precision and system complexity are the primary challenges facing the framework. The effectiveness of the dynamic threshold model highly depends on accurate monitoring of system load and data sensitivity. In high-concurrency environments, real-time data collection may experience delays or inaccuracies, affecting the timeliness and accuracy of threshold adjustments. Additionally, the monitoring system itself consumes computational resources and may become a new bottleneck under extreme loads.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \caption{Technical Challenges and Response Strategies of the \ac{DVSS-PPA} Framework}
+    \label{tab:technical_challenges}
+    \begin{tabular}{p{3cm}p{4.5cm}p{6cm}}
+        \toprule
+        \textbf{Technical Challenge} & \textbf{Specific Issue}                                                                   & \textbf{Current Solution Strategy}                                                                                               \\
+        \midrule
+        Monitoring Precision         & Real-time data collection delays may affect threshold calculation accuracy & Employ multi-level caching mechanisms and anomaly detection algorithms, implement batch processing to reduce monitoring overhead \\
+        \midrule
+        Hardware Resource Dependency & zero-knowledge proof computation requires dedicated hardware acceleration under high load & Utilize \ac{GPU}/\ac{FPGA} acceleration, implement precomputation and batch verification, optimize proof circuit complexity \\
+        \midrule
+        Cross-region Compliance      & Global regulatory differences increase implementation complexity & Adopt regionalized processing strategies, build modular compliance engines, implement soft deletion mechanisms \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Hardware resource dependency is another limitation worth noting. As shown in Table~\ref{tab:zkp_performance}, zero-knowledge proof performance heavily depends on hardware acceleration and may become a system bottleneck in resource-constrained environments. Although various optimization measures have been adopted, system performance may not meet the requirements of high-concurrency e-commerce environments without dedicated hardware support.
+
+The complexity of implementing cross-regional compliance is also a significant challenge. Differences in legal systems across regions make it difficult to build universal compliance solutions. While the current design's regionalized processing strategies are flexible, actual implementation may face issues such as complex configuration and high maintenance costs. Furthermore, the dynamic changes in laws and regulations add additional uncertainty to technical implementation.
+
+\subsection{Method Comparison Analysis}
+
+Comparing the \ac{DVSS-PPA} framework with existing privacy protection methods provides a clearer understanding of its technical positioning and innovations. As mentioned in Chapter~\ref{ch:review}, existing privacy protection methods mainly fall into three categories: encryption-based methods, blockchain-based methods, and attribute-based access control methods.
+
+Compared with traditional encryption-based methods, the \ac{DVSS-PPA} framework not only provides information-theoretic security guarantees but also addresses performance adaptation issues in high-concurrency scenarios through its dynamic threshold mechanism. For example, the scheme proposed by Chen et al. \citep{chen_untraceable_2019}, while offering good security, lacks dynamic awareness of system load and struggles to automatically adjust security strategies when resources are limited.
+
+Compared with existing blockchain privacy protection schemes, the hybrid storage architecture designed in this chapter better balances performance and privacy. While Hineman et al. \citep{hineman_modified_2022} also applied blockchain technology, their research primarily focused on data integrity rather than privacy protection under high concurrency. \ac{DVSS-PPA} significantly enhances system processing capacity while maintaining data integrity verification through the combination of \ac{Blockchain} and off-chain storage.
+
+In terms of access control, compared with traditional \ac{RBAC} or \ac{ABAC} schemes, the fine-grained field-level access control designed in this chapter combines \ac{ZKPs}-based verification mechanisms to achieve stronger privacy protection. Particularly in multi-party collaborative environments, this design can verify access permissions without revealing sensitive information, surpassing the privacy protection capabilities of existing schemes.
+
+From a performance perspective, the various optimization techniques designed in this chapter enable \ac{DVSS-PPA} to address the challenges of high-concurrency e-commerce scenarios. Compared with existing solutions, the optimization measures of this framework, including batch processing, caching strategies, and hardware acceleration, collectively enhance system throughput, enabling it to process thousands of transactions per second while maintaining privacy protection, as described in Section~\ref{subsec:performance_optimization}.
+
+
+\section{Chapter Summary}\label{sec:conclusion}
+
+This chapter elaborated on the research methodology, system architecture, and core algorithm design of the \ac{DVSS-PPA} framework. It first proposed three major design principles based on dynamic threshold, multi-party security, and global compliance, then constructed a three-layer system architecture comprising privacy protection layer, \ac{Blockchain} layer, and off-chain storage layer, and designed five core data workflows from data generation, shard storage to security verification, access control, and compliance audit.
+
+In algorithm design, this chapter focused on developing four key algorithms: dynamic threshold calculation algorithm, zero-knowledge proof-based verification algorithm, dynamic access control algorithm, and compliance soft deletion algorithm. These algorithms comprehensively balance security, performance, and compliance in response to the characteristics of high-concurrency e-commerce environments. In particular, the dynamic threshold algorithm enables the system to adaptively adjust security strength in different scenarios by responding to system load and data sensitivity in real-time, while the soft deletion algorithm innovatively resolves the conflict between \ac{Blockchain} immutability and users' "right to be forgotten."
+
+Through comparative analysis, the \ac{DVSS-PPA} framework designed in this chapter demonstrates significant advantages in dynamic threshold adjustment, multi-party security collaboration, and regulatory compliance. At the same time, it objectively identifies technical challenges in monitoring precision, hardware resource dependency, and cross-regional compliance implementation, providing direction for further improvement of the framework.
+
+Overall, the \ac{DVSS-PPA} framework proposed in this chapter provides a comprehensive solution for privacy protection in high-concurrency e-commerce environments, effectively addressing the research gaps summarized in Chapter~\ref{ch:review}. The next chapter will empirically evaluate the performance, security, and compliance of this framework through system experiments to verify its application effects in real environments.

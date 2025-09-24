@@ -1,0 +1,908 @@
+AN ENHANCED ANT COLONY SYSTEM ALGORITHM FOR
+DYNAMIC FAULT TOLERANCE IN GRID COMPUTING
+
+SAUFI BIN BUKHARI
+
+DOCTOR OF PHILOSOPHY
+UNIVERSITI UTARA MALAYSIA
+2020
+
+Table of Contents
+Permission to Use.......................................................................................................... i
+Abstrak ......................................................................................................................... ii
+Abstract ....................................................................................................................... iii
+Acknowledgement....................................................................................................... iv
+Table of Contents ......................................................................................................... v
+List of Tables............................................................................................................. viii
+List of Figures ............................................................................................................. ix
+List of Abbreviations................................................................................................... xi
+CHAPTER ONE ........................................................................................................ 1
+1.1 Background ........................................................................................................... 9
+1.2 Problem Statement .............................................................................................. 14
+1.3 Research Objectives ............................................................................................ 16
+1.4 Significance of the Research ............................................................................... 17
+1.5 Scope and Limitations of the Research ............................................................... 18
+1.6 Structure of the Thesis ........................................................................................ 19
+CHAPTER TWO ..................................................................................................... 21
+2.1 Grid Computing .................................................................................................. 21
+2.1.1
+
+Grid Computing versus Cloud Computing .......................................... 24
+
+2.1.2
+
+Job Scheduling and Load Balancing in Grid Computing .................... 27
+
+2.1.3
+
+Issues and Limitations of the Scheduling and Load Balancing in Grid
+
+Computing .......................................................................................................... 35
+2.1.4
+
+Grid Computing Simulation Tools ....................................................... 38
+
+2.2 Fault Tolerance ................................................................................................... 41
+2.2.1
+
+Fault Tolerance in Grid Computing ..................................................... 42
+
+2.2.2
+
+Issues and Limitations of Fault Tolerance in Grid Computing ............ 53
+
+2.3 Ant Colony Optimization .................................................................................... 57
+2.3.1
+
+ACO-based Scheduling and Load Balancing in Grid Computing ....... 64
+
+2.3.2
+
+ACO-based Grid Fault Tolerance ........................................................ 69
+
+2.4 Summary ............................................................................................................. 77
+CHAPTER THREE ................................................................................................. 81
+3.1 Research Framework .......................................................................................... 81
+3.1.1
+
+Fault Tolerance Techniques Identification........................................... 84
+v
+
+3.1.2
+
+Resource Assignment and Job Scheduling Enhancement .................... 84
+
+3.1.3
+
+Fault Tolerance Algorithm Improvement ............................................ 85
+
+3.1.4
+
+Performance Evaluation of the Proposed Algorithm ........................... 85
+
+3.2 Grid Simulation Model ....................................................................................... 87
+3.2.1
+
+GridSim Architecture ........................................................................... 88
+
+3.2.2
+
+System Model ...................................................................................... 89
+
+3.2.3
+
+Application Model ............................................................................... 89
+
+3.3 Simulation Design and Evaluation Methodology ............................................... 90
+3.4 Performance Evaluation Metrics ......................................................................... 94
+3.5 Load Balancing Measurement for Fault Tolerance Algorithm ........................... 96
+3.6 Summary ............................................................................................................. 98
+CHAPTER FOUR .................................................................................................. 100
+4.1 Dynamic ACS-based Fault Tolerance with Suspension ................................... 100
+4.1.1
+
+Initial Pheromone Value Calculation ................................................. 103
+
+4.1.2
+
+Resource Selection Process ................................................................ 103
+
+4.1.3
+
+Fault Tolerance Mechanism ............................................................... 104
+
+4.1.4
+
+Flowchart of DAFTS ......................................................................... 106
+
+4.2 Load Balancing Using Dynamic Scheduling with Checkpointing ................... 109
+4.3 Temporary Resource Suspension ...................................................................... 115
+4.4 DAFTS Algorithm ............................................................................................ 118
+4.5 Summary ........................................................................................................... 120
+CHAPTER FIVE.................................................................................................... 123
+5.1 Experimental Design ......................................................................................... 123
+5.2 DAFTS Parameter Tuning ................................................................................ 124
+5.2.1
+
+Dynamic Evaporation Rate versus Fixed Evaporation Rate .............. 124
+
+5.2.2
+
+Incentive and Penalty Factor .............................................................. 128
+
+5.2.3
+
+Implementation of Suspension Technique ......................................... 133
+
+5.3 Results and Analysis ......................................................................................... 137
+5.3.1
+
+Effectiveness of DAFTS to Different Rates of Failure ...................... 137
+
+5.3.2
+
+Effectiveness of DAFTS to Different Numbers of Tasks .................. 145
+
+5.4 Summary ........................................................................................................... 152
+CHAPTER SIX ...................................................................................................... 154
+6.1 Relationship Between Framework, Algorithm Design and Experiment........... 154
+6.2 Summary of Experimental Result ..................................................................... 156
+vi
+
+CHAPTER SEVEN ................................................................................................ 160
+7.1 Contribution of the Research ............................................................................ 161
+7.2 Future Work ...................................................................................................... 164
+REFERENCES ....................................................................................................... 165
+
+vii
+
+List of Tables
+Table 1.1: Type of NP-complete problems.............................................................. 8-9
+Table 2.1: High level comparison between grid computing and cloud computing...26
+Table 2.2: Summary of literature related to job scheduling and load balancing in
+grid....................................................................................................................... 37-38
+Table 2.3: Summary of literatures related to fault tolerance in grid.................... 55-57
+Table 2.4: Summary of key characteristics for various ACO variants......................63
+Table 2.5: Summary of ACO-based fault tolerance in grid .................................76-77
+Table 2.6: Summary of performance evaluation metrics for fault tolerance algorithms
+in grid ................................................................................................................... 78-80
+Table 3.1: Standard execution parameters.................................................................92
+Table 3.2: Specific execution parameters..................................................................93
+Table 3.3: List of performance metrics for all experiments.................................. 93-94
+Table 5.1: Simulation parameters for evaporation rate validation .......................... 125
+Table 5.2: Simulation parameters for incentive and penalty values optimization...129
+Table 5.3: Incentive and penalty values optimization for load balancing...............130
+Table 5.4: Incentive and penalty values optimization for execution success rate ...131
+Table 5.5: Side-by-side comparison of top three figures in Table 5.3 and Table
+5.4............................................................................................................................132
+Table 5.6: Simulation parameters for resource suspension validation.............133-134
+Table 5.7: Simulation parameters for the effect of different numbers failure
+rates.................................................................................................................. 137-138
+Table 5.8: Simulation parameters for the effect of different numbers of tasks.......145
+Table 6.1: Summary of experiments to validate the performance between 0% and 50%
+failure rate...............................................................................................................157
+Table 6.2: Summary of experiments to validate the performance between 1000 jobs
+and 10000 jobs.................................................................................................158-159
+
+viii
+
+List of Figures
+Figure 1.1: General flow of job scheduling, load balancing and fault tolerance...... 12
+Figure 2.1: Grid protocol architecture vs. Internet protocol architecture ................. 22
+Figure 2.2: High level architecture diagram of grid system......................................23
+Figure 2.3: Grids and clouds overview..................................................................... 25
+Figure 2.4: Basic architecture of fault tolerance system in grid computing.............. 43
+Figure 2.5: Ants behavior in foraging process.......................................................... 58
+Figure 3.1: Research framework of DAFTS............................................................. 83
+Figure 4.1: Phases of DAFTS .................................................................................102
+Figure 4.2: Sequence diagram of happy flow scheduling process..........................104
+Figure 4.3: Sequence diagram of fault tolerance process ....................................... 106
+Figure 4.4: Flowchart of DAFTS............................................................................107
+Figure 4.5: Initial state of single task splitted into multiple small tasks flows through
+checkpoint manager ................................................................................................112
+Figure 4.6: Small task submitted to assigned resource and replica saved in the
+memory ...................................................................................................................112
+Figure 4.7: Small task failed to be processed by assigned resource .......................113
+Figure 4.8: Replica is retrieved and submitted to alternative resource...................113
+Figure 4.9: Replica is removed after successful processing ...................................114
+Figure 4.10: DAFTS algorithm...............................................................................120
+Figure 5.1: Comparison between static and dynamic evaporation rate in terms of load
+balancing for 100 resources with 1000, 3000 and 5000 tasks.................................126
+Figure 5.2: Comparison between static and dynamic evaporation rate in terms of
+execution success rate for 100 resources with 1000, 3000 and 5000 tasks.............127
+Figure 5.3: Comparison between static and dynamic evaporation rate in terms of
+execution time for 100 resources with 1000, 3000 and 5000 tasks..... ....................128
+Figure 5.4: Comparison between no suspension and with suspension in terms of
+execution time for small, medium and large sized tasks.........................................134
+Figure 5.5: Comparison between no suspension and with suspension in terms of
+execution success rate for small, medium and large sized tasks.............................135
+Figure 5.6: Comparison between no suspension and with suspension in terms of load
+balancing for small, medium and large sized tasks.................................................136
+
+ix
+
+Figure 5.7: Results of execution time for ACOwFT, ACO, TACO, FTACO and
+DAFTS....................................................................................................................139
+Figure 5.8: Results of throughput for ACOwFT, ACO, TACO, FTAC O and
+DAFTS....................................................................................................................140
+Figure 5.9: Results of average makespan per gridlet for ACOwFT, ACO, TACO,
+FTACO and DAFTS...............................................................................................141
+Figure 5.10: Results of average latency per gridlet for ACOwFT, ACO, TACO,
+FTACO and DAFTS...............................................................................................142
+Figure 5.11: Results of load balancing for ACOwFT, ACO, TACO, FTACO and
+DAFTS....................................................................................................................143
+Figure 5.12: Results of success rate for ACOwFT, ACO, TACO, FTACO and
+DAFTS....................................................................................................................144
+Figure 5.13: Results of execution time for ACOwFT, ACO, TACO, FTACO and
+DAFTS for different number of tasks.....................................................................146
+Figure 5.14: Results of throughput for ACOwFT, ACO, TACO, FTACO and DAFTS
+for different number of tasks...................................................................................147
+Figure 5.15: Results of average makespan for ACOwFT, ACO, TACO, FTACO and
+DAFTS for different number of tasks.....................................................................148
+Figure 5.16: Results of average latency for ACOwFT, ACO, TACO, F TACO and
+DAFTS for different number of tasks.....................................................................149
+Figure 5.17: Results of load balancing standard deviation for ACOwFT, ACO,
+TACO, FTACO and DAFTS for different number of tasks...................................150
+Figure 5.18: Results of execution success rate for ACOwFT, ACO, TACO, FTACO
+and DAFTS for different number of tasks..............................................................151
+
+x
+
+List of Abbreviations
+B/S
+
+Bytes per second
+
+GIS
+
+Grid information service
+
+MI
+
+Million instructions
+
+MIPS
+
+Million instructions per second
+
+NP
+
+Non polynomial
+
+PE
+
+Processing element
+
+PV
+
+Pheromone value
+
+xi
+
+CHAPTER ONE
+INTRODUCTION
+Grid computing emerged from meta-computing in the mid-1990s with the introduction
+of middleware to serve as a wide area infrastructure to support diverse online
+processing and data intensive applications (Foster & Kesselman, 2004; Moallem,
+2009; Sotiriadis, Bessis, Xhafa, & Antonopoulos, 2012; Wang, Jie, & Chen, 2018).
+During that time, several systems were developed to support scientific applications
+such as Globus Toolkit (Foster & Kesselman, 1997; Severance, 2014), Storage
+Resource Broker (Baru, Moore, Rajasekar, & Wan, 1998; Hsu et al., 2014), Legion
+(Grimshaw, Ferrari, Knabe & Humprey, 1999; Rubab, Hassan, Mahmood & Shah,
+2015) and Condor-G (Frey, Tannenbaum, Livny, Foster & Tuecke, 2002; Ashraf &
+Mazher, 2013). To further improve the functionality and standardization of grid
+computing technology, the Global Grid Forum was established in 1998 as an
+international community and standards organization which is responsible for
+controlling the standards to be developed and to run multiple standardization activities
+(Moallem, 2009). Later, in 2002, the Open Grid Services Architecture was officially
+established as a standard community that developed the Globus Toolkit 3.0 and 3.2
+based on the Open Grid Services Infrastructure and, most recently, introduction of the
+Globus Toolkit 4.0 (Talia, 2002; Kim, Kim & Weissman, 2014).
+
+Grid computing is the collection of computer resources located in different locations
+that work together to complete assigned tasks. Grid computing has been widely used
+in solving challenging problems in real world situations such as video analysis
+(Zorrilla et al., 2017), protein folding (Natrajan et al., 2004; Dill & MacCallum, 2014),
+
+1
+
+hydrology modelling (Lecca et al., 2011), natural disasters simulation (Pajorova &
+Hluchý, 2012; Yuan, 2016) and bioinformatics (Merelli, 2019). The main reasons for
+deploying grid computing are to introduce a system that is scalable, simple to use,
+autonomic and able to deal with faults (Qureshi, Khan, Manuel & Nazir, 2011).
+
+Grid computing can be further classified into data grid, service grid and computational
+grid (Azeez & Haque, 2011; Muthu & Kumar, 2017). A data grid is mainly used for
+storing large data sets which will be segmented and stored in different storage locations
+(Bansod, Virk, & Raval, 2018). A service grid is generally used for maintaining the
+services, analyzing resources, scheduling tasks and security (Madi, Yusof, Tahir, Zaini
+& Hassan, 2017). Last, the computational grid, which consists of a highly distributed
+environment and dynamic in nature, uses collective resources to solve a single
+computational problem (Shah, Mahmood, Rubab & Hassan, 2016). The computational
+grid, which is based on dynamically distributed resources and large scale sharing,
+presents a tremendous amount of low cost computational power (Yan, Wang, Wang &
+Chang, 2009; Patel & Sharma, 2019). In other words, maximum computational power
+can be achieved with minimal cost to execute heavily loaded tasks in addition to the
+reliability and efficiency without the need for dedicated resources. Due to the
+heterogeneous nature of computing resources within the grid computing environment,
+effective resource management needs to be present in order to ensure maximum
+utilization of grid computing capabilities.
+
+The grid computing system consists of several main components which are user
+interface, security, workload management, scheduler, data management and resource
+management. The user interface acts as a virtual wall between complexities of the grid
+
+2
+
+computing system and end users. When it involves user interaction, security should be
+involved to support authentication, authorization, data encryption and data validation.
+Jobs and resources that are managed by workload management are passive entities
+which will not run unless being instructed. To start the process of giving instruction to
+either entity, the broker service needs to identify jobs and resources before execution.
+Then, the scheduler will schedule jobs and resources for execution. The next step,
+which is to facilitate the execution by assigning jobs to suitable resources, validates
+the status and retrieves the results which, after completion, will be handled by the job
+and resource management component. Finally, the actual data transfer from one
+destination to another will be managed by the data management component
+(Bienkowski, 2018).
+
+Job and resource management are part of the main components that need to be
+considered in order to administer all submitted jobs and available resources
+(Venkatesan, Ramalakshmi, & Latha, 2018). Unlike resource management in
+traditional computing systems where resource managers have full control of a
+resource, grid resource management is focused on managing and provisioning
+independently owned and administered resources; this is very complicated due to the
+heterogeneity of each resource (Foster & Kesselman, 2004; Patel & Sharma; 2018).
+There are various issues in grid resource management such as resource discovery,
+resource scheduling, resource monitoring, resources inventory, resource provisioning,
+load balancing, fault tolerance, autonomic capabilities and service level management
+systems (Li, Xie, Qi, Luo, & Xie, 2011; Idris, Ezugwu, Junaidu & Adewumi, 2017;
+Darmawan & Aradea, 2019). Job scheduling focuses on applying effective scheduling
+decision based on defined parameters such as required computation power, time to
+3
+
+complete computation, current load and capacity, size of job with main objectives to
+minimize execution time and maximize throughput (Yadav, Jindal & Singh, 2013).
+Job scheduling is also directly related to load balancing as it ensures fair jobs
+distribution among available resources, maximizes throughput, reduces latency and
+avoids stagnation (Patni, Aswal, Agarwal & Rastogi, 2015). Fault tolerance is crucial
+to be considered since, in distributed systems, specifically grid computing, faults are
+unavoidable due to the heterogeneous nature of resources that might have different
+fitness and reliability (Souli-Jbali, Hidri, & Ayed, 2019; Khaldi, Rebbah, Meftah &
+Debakla, 2020).
+
+Job scheduling can be further classified as static and dynamic scheduling (Moallem,
+2009; Balasangameshwara & Raju, 2012). In static scheduling, jobs and resources
+assignment is done before the execution begins by using all the known information
+and the whole execution will be based on pre-defined parameters. However, this is not
+the case in a real grid computing system because parameters may change from time to
+time based on previous execution results, occurrence of failures, stability of the
+environment and priority of tasks. This is where dynamic scheduling plays an
+important role in making scheduling decisions during runtime. Thus, jobs and
+resources assignment will be completed efficiently by considering the most up-to-date
+information during runtime which may result in better performance as compared to
+static scheduling.
+
+Load balancing is to improve the distribution of jobs to available resources to
+maximize resource utilization. Few criteria are being used to determine the load of
+resources which include load of processor, latency, communication overhead, memory
+4
+
+usage and node priority (Vaghela, 2014). There are several common steps in load
+balancing algorithms which include load monitoring, synchronization, rebalancing
+criteria and job migration (Rathore & Chana, 2014). These steps also exist in fault
+tolerance algorithms to mitigate resource failures by migrating failed jobs to
+alternative resources. Thus, it is important to consider the load balancing aspect as well
+in the fault tolerance to ensure that the system can run optimally since both are
+mutually inclusive.
+
+In typical distributed computing systems that involve parallel computation such as
+grid, cluster and cloud computing, there are many shared resources to process
+submitted jobs; it is, therefore, common for failure to happen during job processing.
+Many types of failure can occur, such as network failure, packet loss and corruption,
+physical failure to the central processing unit, hard drive and storage drive in the
+processing machine, user termination, service and protocol failure, software failure
+and processing failure (Rakheja, Kaur & Rkheja, 2014; Savyanavar & Ghorpade,
+2019). Out of the most common types of failure, it is possible to resolve network and
+processing failures in real time through utilization of a proper fault tolerance strategy.
+If failure happens in the processing machine, users will experience delay in execution
+time (Amoon, 2012; Aliyu, Mohammed, Abdulmumin, Adamu & Jauro, 2020). This
+is because submitted jobs cannot be processed effectively and resources will not be
+released to process subsequent jobs in the queue. As a result, stagnation will occur
+where the throughput will be greatly decreased or totally stalled due to limited
+resources available to process jobs in the queue. Therefore, fault tolerance is the main
+requirement of distributed system (Krasovec & Filipcic, 2019).
+
+5
+
+Generally, fault tolerance can be categorized as static and dynamic (Xu, Cai, He &
+Tang, 2019). Static fault prevention assumes that all the information, including the
+jobs’ and resources’ characteristics, and success or failure state, are known in advance.
+However, in a distributed computing environment such as a grid, this technique is not
+relevant because the environment itself is dynamic in nature (Balasangameshwara &
+Raju, 2012; Liu & Guo, 2019). The most suitable technique is dynamic fault
+prevention which relies on run time state information to make the decision. This means
+that the fault prevention mechanism will not be executed until the fault is detected.
+Furthermore, the type of fault will also be considered in order to decide whether to
+reprocess the job using the same resource or migrate to another resource.
+
+The most common fault tolerance techniques consist of checkpoint recovery and job
+replication (Garg & Singh, 2011; Altameem, 2013; Bougeret, Casanova, Robert,
+Vivien & Zaidouni, 2014; Ebenezer, Rajsingh, & Kaliaperumal, 2019). Checkpoint
+recovery relies on the record of the last saved state which is stored temporarily and can
+be a reprocess point in the presence of failure. The job reprocessing does not need to
+be restarted from the beginning, it can start at the last saved state. This approach gives
+significant time saving to reprocess failed jobs (Rathore, 2017; Garba et al., 2020).
+Another technique is job replication which is the action to submit duplicate jobs to
+multiple resources with the assumption that if one execution fails, the results of
+execution from another resource can be used. However, this approach requires very
+high technical considerations because it may potentially overload the entire system
+(Singh, 2016).
+
+6
+
+There are also other fault tolerance techniques such as job migration (Qureshi, Khan,
+Manuel & Nazir, 2011; Prashar, Nancy & Kumar, 2014), job retry (Wenming,
+Zhenrong & Peizhi, 2009; Rathore & Chana, 2015; Idris et al., 2017) and penalty
+(Keerthika & Kasthuri, 2011; Sharma, Sharma & Dalal, 2014; Kurochkin & Gerk,
+2018). Job migration is essential in dynamic scheduling as it allows a failed job to be
+submitted to other resources to reduce the possibility of another failure and allow the
+failed resource to recover. Job retry is performed by submitting the original job or the
+last saved job to the execution queue to undergo the standard scheduling process. Job
+retry is considered as critical as it ensures the failed job can be reprocessed until
+completion. Penalty is a technique used to penalize the occurrence of failure, either to
+the resource, or to the path that leads to the resource so that they become less desirable
+during the job scheduling process.
+
+Fault tolerance has been widely implemented in various distributed computing systems
+(Kumar & Pathak, 2018; Chinnathambi, Santhanam, Rajarathinam & Senthilkumar,
+2019). The resilient distributed dataset is one example of a fault tolerance strategy
+implemented in cluster computing applications. The general framework proposed is to
+log the transformations used to build a dataset which provides enough information for
+a quick recovery process in case of partition loss (Zaharia et al., 2012). A fault
+tolerance load balancing algorithm, proposed by Balasangameshwara and Raju (2012),
+is an example of fault tolerance application in grid computing which first backs up the
+job before discovering potential resources to process it. Then, the fault manager will
+detect or monitor the fault and apply a rescheduling policy for a job stored in the
+primary backup to another resource in the presence of fault.
+
+7
+
+Fault tolerance, scheduling and load balancing are defined as Nondeterministic
+Polynomial (NP)-complete problem (Glaßer, Pavan & Travers, 2009) which means
+that there is no exact algorithm that can solve them in a polynomial time (Blum & Roli,
+2003; Pooranian, Shojafar, Abawajy & Singhal, 2013). Table 1.1 shows different types
+of NP-complete problems that are grouped by the type of problem such as scheduling,
+routing, assignment, subset problems and others. In grid computing specifically,
+several types of NP-complete problems such as job scheduling, load balancing and
+fault tolerance are to be tackled together to improve the system’s functionality and
+performance.
+
+Table 1.1
+Type of NP-complete problems
+NP-Complete Problem
+Routing
+Network
+Routing
+Travelling
+
+Scheduling
+Job Scheduling
+
+Assignment
+
+Subset
+
+Course
+
+Multiple
+
+Timetabling
+
+Knapsack
+
+Others
+Load Balancing
+
+Project
+
+Quadramatic
+
+Scheduling
+
+Algorithm
+
+Sequential
+
+Total Weighted
+
+Graph
+
+Digital Image
+
+Ordering
+
+Tardiness
+
+Coloring
+
+Habitats
+
+Salesman
+Problem
+
+Vehicle
+Routing
+
+Flow Shop
+
+Set Covering
+
+Constraint
+Satisfaction
+
+Protein Folding
+
+Query Routing
+
+Fault tolerance
+Bus Stop
+
+8
+
+Bin Packing
+and Cutting
+Stocks
+Note. Adapted from Nasir (2020).
+
+The most popular way to solve these problems is to use approximate or metaheuristic
+algorithms such as GA (Werner, 2011; Sajedi & Rabiee, 2014; Kapil, Chawla, &
+Ansari, 2016; Younis & Yang, 2018), simulated annealing (Lin & Vincent, 2012;
+Vincent, Redi, Hidayat, & Wibowo, 2017), Tabu Search (TS) (Kong, Shen, Chen,
+Wang & Song, 2010; Glover & Laguna, 2013; Lai, Demirag, & Leung, 2016) and,
+recently, ACO (Ku-Mahamud & Alobaedy, 2012; Martin, Cervantes, Saez, & Isasi,
+2020). GA, SA, TS and ACO are some of the local search algorithms used to search a
+solution space by moving one solution to another and constructing the best solution
+for scheduling and the load balancing algorithm. A feasible solution is quickly
+produced by using these methods, but it will not come close to the optimal solution.
+The solution produced by one metaheuristic algorithm can also be improved by
+applying other metaheuristic or non-heuristic algorithms to obtain a better solution.
+
+1.1
+
+Background
+
+Job scheduling is an important process in grid computing to effectively identify
+suitable resources to process jobs submitted by the user. Job scheduling is classified
+into two categories which are static scheduling and dynamic scheduling (Yadav, Jindal
+& Singh, 2013). In static scheduling, the resource assignment is performed before the
+execution while in dynamic scheduling, the scheduling decision can be performed
+during execution. The dynamic scheduling scheme performs prediction based on
+9
+
+historical records (Kaur & Aggarwal, 2013). It is often enhanced to provide fault
+tolerance capability as it allows the system to adapt with dynamic environment as well
+as making scheduling decision during execution.
+
+Fault tolerance in the grid consists of three main strategies: fault detection or
+identification, fault prediction and fault recovery. Fault detection or identification
+generally means detecting the type of fault when it occurs before mitigating it with the
+most suitable solution. On the other hand, fault prediction entails predicting the
+probability of faults occurring based on historical data and applying a suitable
+scheduling policy to reduce fault probability. Last but not least, fault recovery consists
+of several popular techniques such as job replication (space-sharing) and
+checkpointing (time-sharing) (Altameem, 2013). The advantage of job replication is
+that it does not require re-computation because each job has several simultaneous
+copies assigned to different resources; therefore, if one fails, the other can still be
+processed (Vansa, 2019). However, this technique is not very effective because a copy
+of a job is considered as an individual execution and may potentially congest the job
+queue. Another technique is checkpointing which requires the state of the running task
+to be stored at defined checkpoints and if the job fails the execution will restart from
+the last saved state instead of from the beginning. However, the drawback is that
+having too many checkpoints may lead to runtime overheads (Idris et al., 2017; Garba
+et al., 2020).
+
+In addition to fault tolerance, load balancing is also important since the majority of
+fault tolerance algorithms focus on fault strategies rather than load balancing. Load
+balancing is categorized into two types: static and dynamic. In static load balancing,
+10
+
+information about jobs and resources is known prior to initialization and the scheduling
+results are obtained even before all the jobs are executed (Prajapati, Rathod & Khanna,
+2015). On the other hand, dynamic load balancing is preferred since it uses runtime
+state information to make decisions and its decentralized parameters provide better
+scalability and fault tolerance (Sharma & Dalal, 2014). Load balancing can also be
+incorporated with job migration in order to solve load balancing problems and provide
+fault tolerance by using the checkpoint technique (Rathore & Chana, 2015). Without
+proper load balancing, stagnation may occur because the computational time of the
+processed job is high. Stagnation may also occur when all jobs are assigned to the same
+resources which, consequently, leads to the resources having high workloads. Thus, it
+is critical to effectively utilize all resources to minimize stagnation problems in grid
+computing.
+
+Figure 1.1 depicts the general flow of job scheduling, fault tolerance and load
+balancing. When jobs are submitted, job scheduling will take place to determine the
+suitable resources to accept the jobs. During this process, indirectly the load balancing
+is already being considered as the resource load is checked before assigning the jobs.
+During execution, fault tolerance process will be invoked upon failure and the job
+scheduling will be re-invoked to perform another round of scheduling to assign failed
+jobs to alternative resources. It can be concluded that job scheduling, load balancing
+and fault tolerance are mutually inclusive in heterogenous and dynamic nature of grid
+environment (Balasangameshwara, 2014).
+
+11
+
+Job
+Scheduling
+Load
+Balancing
+
+Job
+Submission
+Fault
+Tolerance
+
+Figure 1.1. General flow of job scheduling, load balancing and fault tolerance
+
+The ACO algorithm is used because it can be easily adapted to solve both static and
+dynamic combinatorial optimization problems (Lorpunmanee, Sap, Abdullah &
+Chompoo-inwai, 2007; Ku-Mahamud & Alobaedy, 2012; Goyal & Singh, 2012;
+Ankita & Sahana, 2019) because it is designed to find unknown optimal solution where
+the pheromone values are associated with solution components (Blum, 2005). ACO is
+flexible and can be modified and combined with other nature inspired swarm
+intelligence approaches such as Intelligent Water Drop in order to speed up optimal
+scheduling in addition to minimizing makespan, balancing the load and utilizing
+resources efficiently (Mathiyalagan, Sivanamdam & Saranya, 2013). Another study
+that combined ACO with other algorithms was proposed by Modiri, Analoui and
+Jabbehdari (2011) where their proposed algorithm combines the ACO algorithm and
+Directed Acyclic Graph (DAG) method in order to cater both for load balancing and
+fault tolerance aspects.
+
+12
+
+There are many variations of the ACO algorithm such as Ant System, Ant Colony
+System (ACS), Max-Min Ant System (MMAS), Rank-based Ant System and Elitist
+Ant System (Dorigo & Stützle, 2004). Ant colony optimization has been successfully
+applied to solve many routing problems such as the network routing problem (Ye &
+Mohamadian, 2014; Yang, Ping, Aijaz, & Aghvami, 2018), vehicle routing problem
+(Tan, Lee, Majid, & Seow, 2012; Kuo & Zulvia, 2017), travelling salesman problem
+(Holzinger et al.; 2016; Gülcü, Mahi, Baykan, & Kodaz, 2018), sequential ordering
+routing problem (Gambardella, Montemanni, & Weyland, 2012; Ezzat, 2013;
+Skinderowicz, 2017) and query routing problem (Santillán, Reyes, Conde, Schaeffer
+& Valdez, 2010; Hanane & Fouzia, 2014). ACO has also been successfully applied in
+fault tolerance (Idris et al., 2017) which has resulted in better load balancing in the
+presence of failure.
+
+The ACS is considered as one of most widely used ACO variants for solving NPcomplete problems (Schyns, 2015; Nasir, Ku-Mahamud, & Kamioka, 2017; Liu et al.,
+2018). The ACS consists of two main mechanisms: exploration and exploitation.
+Exploration relies on the transition probability between nodes while exploitation
+chooses the node with the highest pheromone to reduce calculation time as well as
+ensure reliable path selection. In addition to both mechanisms, local pheromone update
+is also introduced in the ACS on top of the global pheromone update to increase
+pheromone intensity of the best solution so far in order for the exploitation mechanism
+to work. Thus, it is important to balance between exploration and exploitation so that
+the solution is not too biased or not too random to provide the most optimal solution.
+
+13
+
+This research aims to enhance ACS algorithm for dynamic fault tolerance in grid
+computing to overcome both fault and load balancing problems. The proposed
+algorithm extended the ACS scheduling algorithm combined with the checkpoint and
+suspension techniques to provide efficient scheduling in faulty environments.
+Checkpointing was adapted and adopted from Prashar, Nancy and Kumar (2014) in
+order to save the state of execution based on certain intervals so that reprocessing can
+start from the last saved state instead of from the beginning. The suspension technique
+was inspired from the trust mechanism proposed by Wenming et al. (2009) in which
+resources are rewarded or penalized based on execution status. In this research, the
+trust mechanism is further combined with the suspension technique because it is
+possible that a recently failed resource may still have high levels of pheromone that
+will cause it to be reassigned without undergoing the recovery process.
+
+1.2
+
+Problem Statement
+
+The process of identifying resource failure or faults in dynamic grid computing is
+complicated due to its distributed and heterogeneous nature (Ku-Mahamud, Din &
+Nasir, 2011; Haider & Nazir, 2016). In typical fault tolerance algorithms, the
+scheduling and rescheduling process often considers the resource load when assigning
+jobs but not the execution history or fitness of resources. This may lead to uncertain
+success rate as resources with low load could have high possibility of failure. For
+instance, Idris et al. (2017) proposed an improved ACO algorithm with fault tolerance
+in the grid by considering the resource load when assigning jobs to minimize
+processing time and increase throughput. However, resource load alone does not
+indicate the fitness of the resource which could lead to lower execution success rate.
+
+14
+
+Load balancing is often considered during scheduling process to fairly control the
+distribution of jobs to available resources to maximize resource utilization (Khan,
+2017; Sheikh, Nagaraju & Shahid, 2018). However, typical fault tolerance algorithms
+do not possess effective the load balancing technique due to main objectives to
+maximize success rate and throughput (Idris et al., 2017). There are also algorithms
+that have considered the load balancing aspect but disregarded the execution success
+rate such as algorithms proposed by Prashar et al. (2014), Rajab and Kabalan (2016)
+and Garba et al. (2020). Without considering the load balancing in faulty environment,
+resource utilization will be poor and may lead to stagnation as some resources will be
+overloaded with high number of jobs. For example, fault tolerance algorithm proposed
+by Prashar et al. (2014) applied effective mitigation technique called resubmission
+based on checkpoint but did not consider the load balancing aspect. In addition, Garba
+et al. (2020) proposed a fault tolerance algorithm that dynamically controlled the
+checkpoint interval to improve makespan, throughput and turnaround time but did not
+consider the load balancing aspect.
+
+Temporary resource isolation in the presence of failure is essential to penalize and
+suspend resources that failed to complete execution (Wenming et al., 2009). This
+aspect has not been the main focus in fault tolerance algorithms as the main objective
+is to reprocess failed jobs to alternative resources. As a result, resources that recently
+failed to complete execution may still be assigned with majority of jobs and eventually
+lead to higher possibility of another failure. Thus, it is important to temporarily isolate
+recently failed resources so that it can undergo recovery process and complete the
+remaining jobs in the queue. One example is tentative ACO algorithm which was
+proposed by Sharma et al. (2014) that considered load balancing by applying an
+
+15
+
+encouragement and punishment argument based on execution status but did not
+include the strategy to reprocess the failed job.
+
+Due to all these limitations, improvement of ACS-based fault tolerance algorithms is
+essential in order to extend the capability of both fault tolerance and load balancing
+aspects to effectively overcome load balancing problems, minimize execution time and
+latency, and maximize throughput and execution success rates in the presence of
+failures. This leads to several research questions as follows:
+1.
+
+What are the effective fault tolerance techniques that can be enhanced to
+consider the load balancing aspects?
+
+2.
+
+How can the resource fitness and trust factors be considered in the fault tolerance
+management?
+
+3.
+
+How can the ant-based fault tolerance algorithm be improved to provide fault
+tolerance and load balancing aspects?
+
+4.
+
+How effective is the proposed algorithm to cater for fault tolerance and load
+balancing in grid environments?
+
+1.3
+
+Research Objectives
+
+The main objective of this research is to develop an enhanced ACS-based algorithm
+for dynamic fault management in grid computing which can assign jobs to suitable
+resources, identify failures and ways to mitigate them, resubmit jobs to other available
+resources whenever required, apply penalties and suspend failed resources temporarily
+to avoid being assigned to the next execution cycle, overcome stagnation, minimize
+
+16
+
+computational time and balance the load of entire resources in the grid environment
+on every execution.
+
+Specific objectives of the research are:
+1.
+
+To investigate fault tolerance techniques that can be enhanced in the context of
+load balancing.
+
+2.
+
+To develop an ant-based fault tolerance algorithm that considers resource fitness,
+apply temporary suspension, and control pheromone assigned to resources.
+
+3.
+
+To develop an improved ant-based fault tolerance algorithm that considers both
+fault tolerance and load balancing aspects.
+
+4.
+
+To evaluate the improved ant-based fault tolerance algorithm in simulated grid
+computing environment.
+
+1.4
+
+Significance of the Research
+
+Grid computing is emerging as a new computing paradigm to solve challenging
+applications in engineering, science and economics. As a consequence, grid
+architecture has to consider managing distributed, heterogeneous and dynamically
+available resources in efficient ways. Therefore, the management of resources and
+failures is crucial in grid computing environments so that every component of the
+whole execution process works flawlessly (Azeez & Haque, 2011; Rathore & Chana,
+2014).
+
+The outcome of this research contributes to a new variant of ACO algorithm with fault
+tolerance capability using checkpoint-based job resubmission to other resources. This
+17
+
+capability is to ensure that the failed job will be executed completely from the last
+saved state (Prashar, Nancy & Kumar, 2014). In addition to that, the resource
+suspension technique which was inspired from penalty application allows a recently
+failed resource to recover (Wenming et al., 2009). The aspect of load balancing and
+scheduling are improved which would enhance the basic approach of the ACO
+algorithm by dynamically reducing faults using effective and reliable method. At the
+same time, it tries to balance the load of entire resources to ensure fair distribution and
+execution of jobs to overcome stagnation in the presence of faults. Eventually, it is
+possible to implement the proposed algorithm in other types of distributed computing
+system such as cloud computing, wireless sensor networks and cluster computing.
+
+1.5
+
+Scope and Limitations of the Research
+
+This study focuses on improvement of the ACO algorithm by developing a new fault
+tolerance algorithm called Dynamic Ant Colony System-based Fault Tolerance with
+Suspension (DAFTS) that can overcome stagnation problems and offer fault tolerance
+measures in grid computing. The focus is on improving the way ants search the best
+resources in processing jobs and identify failures by using a fault detection approach
+and, at the same time, trying to dynamically apply fault recovery techniques. The
+proposed algorithm is based on the Ant Colony System (ACS) algorithm to improve
+the scheduling and pheromone update for fault prevention measures and the load
+balancing process. The dynamic fault tolerance workflow was used to experiment in a
+simulation environment called GridSim by using both dynamic and static
+characteristics to simulate various scenarios and conditions.
+
+18
+
+The limitation of the research is the experiments were done in simulated grid
+computing environment called GridSim which is designed to provide close to actual
+functionality as the real grid computing environment. In real environment, the DAFTS
+might not behave the same way as in simulated environment due to unknown factors
+but the difference in its behavior will not be so significance. Another limitation of the
+research is the DAFTS is based on single ACO and is experimented by defining
+parameters for each batch of execution. Each execution represents one session in
+which the grid users submitted the jobs in real grid environment.
+
+Even though grid computing has been available for many years, improvement can be
+further explored in order to make it relevant to the constantly changing computing
+world. Fault tolerance in grids is the main improvement to be explored in this study in
+addition to improving load balancing. Looking at the concept of the load balancing
+algorithm, it is definitely possible to also use the same concept to handle failure either
+by introducing a separate algorithm just to handle failure or integrate both fault
+tolerance and the load balancing algorithm to simplify the architecture as well as to
+allow the new algorithm to be implemented in existing load balancing algorithms
+applied in real applications. ACO has been selected since it gives flexibility to combine
+with other algorithms and is proven to be one of the most reliable algorithms to handle
+load balancing in grid computing.
+
+1.6
+
+Structure of the Thesis
+
+The structure of this thesis is as follows. In Chapter 2, an overview of grid computing
+that covers job scheduling and load balancing, fault tolerance in grid computing and
+
+19
+
+ACO that covers scheduling, load balancing and fault tolerance are discussed. In
+addition, issues and limitations are also elaborated upon.
+
+Chapter 3 covers the framework and methodology used to realize the objectives of
+DAFTS in grid computing, followed by the simulation model, simulation design and
+evaluation methodology and performance evaluation metrics
+
+Chapter 4 presents, in detail, the proposed DAFTS algorithm which includes the load
+balancing technique using dynamic scheduling with checkpoint and resource
+suspension. Furthermore, the pseudocode of the DAFTS is also presented.
+
+Experimental design and parameters tuning of the DAFTS algorithm are covered in
+Chapter 5. Then, the performance of the proposed algorithm is compared with the other
+four algorithms by measuring the effect of different failure rates and different numbers
+of tasks in terms of execution time, throughput, makespan, latency, load balancing and
+execution success rate.
+
+Chapter 6 is dedicated for detailed discussion on Chapter 3, Chapter 4 and Chapter 5
+and relationship between key contributions of each chapter. Finally, Chapter 7
+discusses the contributions of the research and highlights future research directions.
+
+20
+
+

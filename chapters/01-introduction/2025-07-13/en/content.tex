@@ -1,0 +1,462 @@
+% English Introduction Chapter
+
+\chapter{Introduction}\label{ch:introduction}
+
+\section{Overview}
+
+This introductory chapter consists of a background of study which discusses issues that lead to the motivation of the study, explanation of the problem background, research gap, and then research objective formulation. This section also elaborates the scope and limitations of the study, significance of the study, theoretical and research framework, as well as definitions of terms used throughout the study.
+
+Learning privacy protection in e-commerce environments is a really challenging task in computer science and information security education \citep{francati_evolving_2024}. Privacy protection is an important subject for students and researchers in information security education, but it is mostly hard to understand due to the abstract nature of cryptographic algorithms and the complexity of dynamic business environments \citep{moric_personaldata_2024}. In general, the researchers have difficulty in order to show clearly the step by step process that is involved in dynamic privacy protection algorithms within e-commerce contexts.
+
+The chapter is organized as follows: Section \ref{sec:motivation} presents the research motivation, exploring the key factors and urgent needs that drive this research. Section \ref{sec:problem_statement} describes the problem statement, identifying the main problems and research gaps in e-commerce privacy protection. Section \ref{sec:research_questions} presents specific research questions, breaking down the main problem into smaller research problems. Section \ref{sec:objectives} outlines the research objectives, stating the specific goals this research aims to achieve. Section \ref{sec:scope} defines the research scope, describing the boundaries and limitations of this research. Section \ref{sec:contributions} discusses the research contributions, explaining the main contributions of this research in theory, technology, and practice. Finally, Section \ref{sec:summary} provides a summary and transitions to the next chapters.
+
+Through careful organization of these contents, this chapter provides a clear theoretical foundation, problem boundaries, and research direction for the entire study, creating a solid base for detailed research in later chapters.
+
+\section{Motivation of Study}\label{sec:motivation}
+
+E-commerce platforms in today's digital economy process increasing volumes of sensitive user information, making effective privacy protection essential for sustainable business operations \citep{yao_privacyconcerns_2024}. However, current privacy protection approaches face a fundamental challenge: the mismatch between static security mechanisms and dynamic business environments.
+
+Traditional privacy protection methods rely on fixed parameters and predetermined configurations, which fail to address the evolving nature of e-commerce operations. As business contexts change rapidly—through varying transaction volumes, user roles, and data sensitivity levels—static systems cannot adapt effectively \citep{chen_dynamicproactive_2024}. This limitation becomes particularly evident when platforms must balance security requirements with performance demands in real-time operations.
+
+Consequently, there is an urgent need for adaptive privacy protection mechanisms that can respond dynamically to changing business contexts while maintaining security effectiveness. This research addresses this gap by investigating dynamic approaches that can bridge the divide between static security implementations and the fluid nature of modern e-commerce environments.
+
+Recent research has begun exploring dynamic privacy protection technologies as a solution to these challenges \citep{pundkar_cloudcomputing_2016}. These approaches represent a paradigm shift from static to adaptive security mechanisms, where protection parameters can be adjusted based on real-time business contexts and threat assessments. However, current dynamic approaches remain largely theoretical and lack practical implementation frameworks specifically designed for e-commerce environments \citep{xing_evolvingsecret_2024}.
+
+\subsection{Current State of E-commerce Privacy Protection Technologies}
+
+There are some reasons why dynamic privacy protection approaches are nowadays mostly selected for improving e-commerce security performance compared with other approaches, such as static encryption methods and fixed access control systems. According to recent studies by IBM and Verizon \citep{mass_databreach_2025}, e-commerce platforms are currently experiencing high levels of data breach incidents with noteworthy impact on business sustainability. Since dynamic threats and advanced attack methods are really challenging, common, and certain for modern e-commerce platforms; the adoption of them by attackers is quickly growing. Eventually, the security requirements of e-commerce platforms incorporate complexity, immediacy, flexibility, accessibility and adaptability \citep{ali_dynamicsecret_2025}.
+
+Moreover, dynamic privacy protection encourages proactive threat response and collaborative security management both virtually and practically, allowing platforms and stakeholders to create and implement adaptive protection mechanisms free of static limitations \citep{morales_lightweightmechanism_2025}.
+
+Recent trends in e-commerce privacy protection technology development are shown in Figure~\ref{fig:privacy_tech_trends}. Despite continuous technological innovations, these technologies still face challenges in meeting rapidly evolving security requirements \citep{shehata_verifiableweighted_2025}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+        \begin{axis}[
+            xlabel={Year},
+            ylabel={Technology Adoption Rate (\%)},
+            xmin=2015, xmax=2025,
+            ymin=0, ymax=100,
+            xtick={2015,2017,2019,2021,2023,2025},
+            ytick={0,20,40,60,80,100},
+            legend pos=north west,
+            ymajorgrids=true,
+            grid style=dashed,
+        ]
+
+            \addplot[
+                color=blue,
+                mark=square,
+            ]
+            coordinates {
+                (2015,10)(2017,15)(2019,25)(2021,40)(2023,48)(2025,55)
+            };
+
+            \addplot[
+                color=red,
+                mark=triangle,
+            ]
+            coordinates {
+                (2015,5)(2017,12)(2019,22)(2021,35)(2023,55)(2025,68)
+            };
+
+            \addplot[
+                color=green,
+                mark=o,
+            ]
+            coordinates {
+                (2015,3)(2017,8)(2019,15)(2021,25)(2023,42)(2025,65)
+            };
+
+            \addplot[
+                color=black,
+                mark=diamond,
+                dashed
+            ]
+            coordinates {
+                (2015,40)(2017,50)(2019,62)(2021,75)(2023,88)(2025,95)
+            };
+
+            \legend{Static Secret Sharing,\ac{VSS},Dynamic Adaptive Algorithms,Security Needs Growth Trend}
+        \end{axis}
+    \end{tikzpicture}
+    \caption[E-commerce Privacy Protection Technology Development Trends]{E-commerce Privacy Protection Technology Development Trends (2015--2025)}
+    \label{fig:privacy_tech_trends}
+\end{figure}
+
+
+The studies by recent industry reports showed that e-commerce platforms are really enthusiastic towards the use of dynamic privacy protection technologies and also expect more from their security systems to always adapt to changing threats. Another study by cybersecurity analysts stated that businesses in the e-commerce sector are successfully motivated using dynamic adaptive technologies during their security implementation processes.
+
+Moreover, the investigation conducted by various researchers who reviewed well-known security incident databases regarding the influence of dynamic privacy protection technologies in enhancing e-commerce security concludes that adaptive approaches are promising in enhancing the platforms' security accomplishment, user trust, and business continuity. According to recent surveys, it is discovered that cloud-based adaptive systems and AI-driven security mechanisms are gradually becoming the most adopted technologies in e-commerce privacy protection applications. The trend shows the inclination towards intelligent and adaptive solutions within recent years has surpassed the traditional static approaches as preferred security implementations.
+
+Statistical analysis of major global e-commerce data breach incidents demonstrates clear temporal urgency. Recent major incidents include companies such as Target, eBay, Equifax, and T-Mobile, which have experienced significant data breaches affecting millions of users \citep{verizon_databreach_2014, ebay_passwordchange_2014, equifax_cybersecurity_2017, tmobile_financial_2021, tmobile_settlement_2025}. These incidents have resulted in direct financial losses and, more importantly, severely damaged user trust, thereby accelerating improvements in global e-commerce privacy protection technologies and regulations.
+
+Despite continuous technological development in cryptographic computing, recent advances such as Homomorphic Encryption \citep{lemieux_privacy_2024}, Secure Multi-Party Computation \citep{chaudhury_quantumanamorphic_2025}, and Trusted Execution Environments \citep{ren_communicationefficient_2023} have been proposed to offer new solutions to privacy protection challenges. However, these technologies still face several limitations in practical deployment within e-commerce environments. Most of these solutions, while enabling computation over encrypted data, often suffer from high computational overhead and latency, making them unsuitable for real-time applications. They also require complex coordination among multiple parties, which may not align with dynamic and high-throughput e-commerce transactions \citep{gong_federated_2025, yang_llm_2025, zhao_visualprivacy_2025}.
+
+Traditional e-commerce infrastructures rely heavily on centralized data storage models, which create Single Points of Failure \citep{nema_security_2025, aoun_decentralized_2024}. Once compromised, such systems expose millions of users to identity theft, financial fraud, and long-term reputational and regulatory damages. The Capital One breach (2019) and the MOVEit vulnerability demonstrate the fragility of centralized architecture, affecting hundreds of millions of users globally.
+
+Additionally, according to industry statistics, a significant proportion of e-commerce websites have security vulnerabilities and fail to implement adequate encryption measures \citep{ali_dynamicsecret_2025}. These weaknesses, combined with the prevalence of credential breaches, highlight the vulnerabilities of current centralized architectures \citep{almugamisi_databreaches_2025}.
+
+\subsection{Current State of Privacy Protection Implementation in E-commerce}
+
+According to complete industry analysis conducted across multiple e-commerce platforms and security implementations, the use of dynamic privacy protection technologies in e-commerce environments is still insufficient \citep{arif_matchingtheory_2024}. This has been reported by recent cybersecurity research organizations in their surveys covering major e-commerce platforms globally, in which security implementations are mainly based on static approaches with limited adaptability to changing business contexts and threat landscapes.
+
+Table \ref{tab:current_practices} shows the distribution of privacy protection approaches currently used in e-commerce platforms, highlighting the limited adoption of dynamic adaptive technologies.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Current Privacy Protection Practices in E-commerce Platforms}
+    \label{tab:current_practices}
+    \begin{tabular}{|p{4cm}|p{2cm}|p{6cm}|}
+        \hline
+        \textbf{Protection Method} & \textbf{Usage Rate} & \textbf{Characteristics} \\
+        \hline
+        Traditional Encryption & High & Static parameters, fixed algorithms, limited adaptability \\
+        \hline
+        Static Access Control & High & Predefined rules, manual updates, slow response to changes \\
+        \hline
+        Basic Audit Logging & Medium & Simple recording, limited analysis, passive monitoring \\
+        \hline
+        Dynamic Adaptive Protection & Low & Real-time adjustment, context-aware, intelligent response \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Therefore, this study has the important motivation to develop dynamic privacy protection solutions for e-commerce environments particularly, and to enhance the security capabilities of online business platforms generally. That means to bring meaningful privacy protection mechanisms using adaptive technologies that can boost security effectiveness and maintain user trust in e-commerce transactions.
+
+\subsection{The Benefits of Dynamic Privacy Protection Systems}
+
+As mentioned before, dynamic privacy protection can help security practitioners and system administrators to implement adaptive security measures by showing the real-time adjustment of protection parameters and strategies. This is not only helpful in terms of efficient resource utilization, but also the platforms can gain better security posture in protecting user privacy \citep{liu_powerdataprivacy_2024, zhu_reachingconsensus_2023}. Not to mention, to create engaging security environments and maintain user trust, dynamic privacy protection systems are highly necessary \citep{yang_dynamicconsensus_2023}. This study attempts to develop dynamic privacy protection mechanisms specifically for e-commerce platforms so that the security environment that is adaptive, intelligent, efficient, scalable, and trustworthy can be achieved.
+
+Currently (2025), three key factors are converging: (1) Technology readiness - cloud computing, edge computing, and 5G networks now support dynamic privacy protection systems; (2) Stronger regulations - \ac{GDPR} fines have exceeded significant amounts, while regulations like \ac{CCPA} are becoming stricter; (3) Greater user awareness - surveys show that most users now consider privacy important when making purchases. E-commerce privacy protection faces complex challenges from multiple factors: changing business models, stronger legal requirements, higher user expectations, and evolving threats.
+
+The evolution of data breach incidents over time demonstrates the urgent need for dynamic privacy protection approaches, as shown in Figure \ref{fig:leakage-trend}.
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{1\textwidth}{!}{
+        \begin{tikzpicture}
+
+% Left axis: Data breach incidents (blue bars)
+            \begin{axis}[
+                width=\textwidth,
+                height=8cm,
+                bar width=14pt,
+                xlabel={Year},
+                xlabel style={yshift=0cm, font=\small},
+                ylabel={Number of Data Breach Incidents},
+                ymin=0, ymax=3000,
+                symbolic x coords={2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024},
+                xtick=data,
+                xticklabel style={rotate=45, anchor=east, font=\small},
+                ymajorgrids=true,
+                enlarge x limits=0.05,
+                axis y line*=left,
+                axis x line*=bottom,
+                yticklabel style={color=blue, font=\small},
+                ylabel style={color=blue, xshift=-0.5cm, font=\small},
+                ylabel near ticks,
+                legend style={at={(0.5,-0.2)}, anchor=north, legend columns=2, font=\small},
+                name=barplot,
+                title style={font=\small},
+                label style={font=\small},
+                ticklabel style={font=\small}
+            ]
+                \addplot[ybar, fill=blue!50] coordinates {
+                    (2007,30) (2008,420) (2009,440) (2010,470)
+                    (2011,620) (2012,1130) (2013,1940) (2014,1650)
+                    (2015,1830) (2016,2000) (2017,1880) (2018,1830)
+                    (2019,1900) (2020,2180) (2021,2480) (2022,1930)
+                    (2023,2420) (2024,2290)
+                };
+            \end{axis}
+
+% Right axis: Number of affected residents (red line)
+            \begin{axis}[
+                width=\textwidth,
+                height=8cm,
+                symbolic x coords={2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024},
+                xtick=data,
+                xticklabels={},
+                axis y line*=right,
+                axis x line=none,
+                ymin=0, ymax=7000000,
+                ylabel={Number of Affected Users (Millions)},
+                ylabel near ticks,
+                ylabel style={color=red, font=\small},
+                yticklabel style={color=red, font=\small},
+                at={(barplot.south west)},
+                anchor=south west,
+                enlarge x limits=0.05,
+                ticklabel style={font=\small}
+            ]
+                \addplot[red, mark=*, line width=1.2pt] coordinates {
+                    (2007,17500) (2008,692000) (2009,357000) (2010,1018000)
+                    (2011,1167000) (2012,325000) (2013,1193000) (2014,360000)
+                    (2015,1345000) (2016,195000) (2017,3377000) (2018,442000)
+                    (2019,609000) (2020,1087000) (2021,1861000) (2022,1899000)
+                    (2023,6936000) (2024,2283000)
+                };
+            \end{axis}
+
+        \end{tikzpicture}
+    }
+    \caption[Data Breach Incidents and Affected Users Trend]{Data Breach Incidents and Affected Users Trend (2007--2024)}
+    \label{fig:leakage-trend}
+\end{figure}
+
+\subsection{Real-world Case Studies}\label{subsec:real-world-case-studies}
+To better illustrate the urgency of this research, consider recent e-commerce data breach incidents where platforms experienced multiple breaches affecting millions of customers \citep{abrams_weee_2023}. Sophisticated threat actors have demonstrated how traditional static security measures fail against evolving attacks. These cases highlight the critical failure in static, monolithic data architectures prevalent in e-commerce today and underscore the urgent need for dynamic, verifiable privacy protection algorithms.
+
+The broader impact of such breaches extends beyond immediate financial losses, with companies facing substantial costs in customer compensation and regulatory penalties \citep{drapkin_databreaches_2023}. These incidents emphasize the need for dynamic privacy protection mechanisms that can adapt to evolving threats in real-time.
+
+\section{Problem Statement}\label{sec:problem_statement}
+
+In order to develop dynamic privacy protection systems in which e-commerce platforms are expected to operate securely and be more adaptive to changing threats, several design approaches have been defined across the literature \citep{shamir_secretsharing_1979, feldman_vss_1987, dziembowski_secretsharing_2024}. However, there is still lack of investigation regarding privacy protection algorithms that are specifically designed for dynamic e-commerce environments. Prior studies mostly focus on static cryptographic approaches \citep{shamir_secretsharing_1979, feldman_vss_1987} or traditional access control mechanisms \citep{goodwin_accesscontrol_2002}. Only limited research has been conducted on \ac{DVSS} algorithms \citep{dziembowski_secretsharing_2024} that were applied to e-commerce platforms. This is due to the study of dynamic privacy protection in e-commerce environments is still relatively new, which just started gaining attention in recent years \citep{moric_personaldata_2024}.
+
+Current privacy protection mechanisms for e-commerce platforms face a fundamental architectural limitation: they are designed with static parameters that cannot adapt to the dynamic nature of modern business environments. Traditional approaches operate with fixed thresholds and predetermined security parameters that remain constant regardless of changing business contexts, user roles, or threat levels \citep{yang_blockchainsecure_2023}. This static approach creates critical gaps in the ability to adjust protection levels based on data sensitivity, respond to evolving threat landscapes in real-time, and integrate with dynamic business processes that characterize modern e-commerce operations.
+
+The static-dynamic mismatch has significant implications for e-commerce security and business sustainability. As demonstrated by recent high-profile data breaches, static security measures fail to provide adequate protection when business contexts evolve rapidly. This failure not only compromises user privacy but also results in substantial financial losses, regulatory penalties, and erosion of consumer trust. Moreover, the inability to balance security requirements with performance demands in real-time creates operational inefficiencies that can degrade user experience and business competitiveness \citep{bandara_privacyconcerns_2019}.
+
+While recent research has begun exploring dynamic privacy protection approaches \citep{he_nussnoninteractive_2024}, current solutions remain largely theoretical and lack practical implementation frameworks specifically designed for e-commerce environments. Existing dynamic approaches either focus on general-purpose applications or address only isolated aspects of the adaptability challenge, failing to provide comprehensive solutions that integrate business awareness with cryptographic rigor \citep{ren_communicationefficient_2023}.
+
+To systematically understand these challenges, Table \ref{tab:privacy_challenges} summarizes the main issues faced by privacy protection in e-commerce environments and their corresponding technical needs, highlighting the necessity for dynamic adaptive privacy protection solutions.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Main Challenges and Technical Needs of Privacy Protection in E-commerce Environments}
+    \label{tab:privacy_challenges}
+    \begin{tabular}{|p{3cm}|p{5cm}|p{5cm}|}
+        \hline
+        \textbf{Challenge Type} & \textbf{Specific Description} & \textbf{Corresponding Technical Need} \\
+        \hline
+        Business Dynamics & User roles, transaction scenarios, and data flows constantly changing & Adaptive algorithms that can sense business context in real time and adjust protection strategies \\
+        \hline
+        Multi-party Collaboration & Multiple participants (consumers, merchants, payment institutions, etc.) have different data needs and privacy concerns & Collaborative mechanisms supporting dynamic trust management and fine-grained access control \\
+        \hline
+        Performance and Security Balance & Different business scenarios have different requirements for performance and security & Adaptive algorithms that can dynamically optimize security parameter configuration based on scenario features \\
+        \hline
+        Regulatory Compliance & Global privacy regulations are constantly updating and have differences & Flexible configurable privacy protection framework, supporting dynamic adjustment under different regulatory environments \\
+        \hline
+        Threat Evolution & Attack methods constantly evolve, traditional static defense strategies decline in effectiveness & Intelligent protection mechanisms with threat awareness and self-optimization capabilities \\
+        \hline
+    \end{tabular}
+\end{table}
+
+In regard to this study, however, in general, the previous privacy protection approaches mostly elaborated those two aspects separately and also lack of complete practical solutions for dynamic adaptability and performance optimization in e-commerce platforms specifically. Most existing approaches are designed for static environments or general-purpose applications, whereby e-commerce platforms have different constraints such as real-time transaction processing, multi-party interactions, and regulatory compliance requirements \citep{politou_forgetting_2018}. 
+
+Despite advancements in \ac{VSS}, current research remains largely theoretical and insufficiently adapted to the practical complexities of real-time e-commerce \citep{hosseini_broadcast_2020}. Specifically, existing protocols often rely on static threshold mechanisms and do not support dynamic adjustment based on transaction sensitivity or server load. This makes them vulnerable to brute-force attacks and limits their effectiveness in high-concurrency scenarios. Moreover, most studies do not incorporate business-driven access control, user-centric consent models, and overlook multi-stakeholder dynamics including buyers, sellers, and third-party verifiers that are essential in real-world e-commerce platforms.
+
+Moreover, in terms of adaptability factors, existing privacy protection solutions, as elaborated in detailed literature review, employed limited dynamic adjustment capabilities in their implementations. Traditional approaches mainly used fixed parameters and static configurations only. The implementations of adaptive functions, such as dynamic threshold adjustment, context-aware parameter optimization, and real-time threat response mechanisms are underutilized to demonstrate complete privacy protection in e-commerce environments. Additionally, despite many studies that have proposed technical solutions, most of them lack business awareness \citep{arif_matchingtheory_2024}, paying less attention to the business-context awareness. They are designed with strong cryptographic rigor but often overlook the operational realities of e-commerce, such as real-time analytics, customer experience, and system scalability. As a result, privacy solutions may introduce bottlenecks or degrade system usability, leading to poor adoption or security bypasses.
+
+A critical challenge also lies in balancing performance with security \citep{shethiya_multitenant_2024, saxena_cloudcomputing_2025}. Many current systems either prioritize privacy at the expense of computational efficiency or optimize for performance while compromising user privacy. This trade-off becomes especially severe under high transaction volumes, such as during flash sales or promotional campaigns, where system responsiveness is vital but the threat of data misuse is also high.
+
+Therefore, this study proposes to develop dynamic privacy protection algorithms that can help e-commerce platforms implementing effective adaptive security mechanisms based on two main perspectives, namely, dynamic sensitivity assessment and adaptive algorithm optimization that are appropriate for e-commerce environments. These proposed algorithms are prescriptive in which they provide useful mechanisms for adaptive protection strategies, which are derived and grounded from a collection of relevant theories and empirical studies in cryptography, information security, and e-commerce systems \citep{shamir_secretsharing_1979, feldman_vss_1987, francati_evolving_2024}.
+
+In light of these challenges, there is an urgent need for a privacy protection framework that supports dynamic, verifiable, and fine-grained control over sensitive data while maintaining operational efficiency and regulatory compliance. Hence, a privacy protection framework that supports dynamic, verifiable, and fine-grained control over sensitive data while maintaining operational efficiency and regulatory compliance deserves further investigation and enhancement in e-commerce because the solutions proposed in previous studies may not be sufficiently scalable, context-aware, or adaptable to the dynamic nature of real-world e-commerce environments.
+
+Recent research studies indicated that privacy protection algorithms ought to be designed complete with complete adaptive mechanisms and performance optimization strategies \citep{he_nussnoninteractive_2024}. The optimization mechanisms can be derived from the combination of relevant theories including information theory, game theory, and cryptographic security models \citep{bandara_privacyconcerns_2019}. These relevant theoretical foundations are important to strengthen and justify the proposed algorithms through examining the effectiveness of dynamic adaptation and performance optimization in real-world e-commerce environments.
+
+All in all, it is highly important in this study to investigate further about the implementation of dynamic adaptability mechanisms including adaptive threshold adjustment, context-aware optimization, and real-time threat response based on information-theoretic sensitivity assessment and relevant experimental research of \ac{DVSS} \citep{chaudhury_quantumanamorphic_2025} as well as performance optimization strategies that are appropriate for e-commerce platforms. Performance optimization has to be examined in an effort to see the balance between security requirements and computational efficiency, which either could improve or obstruct toward effective privacy protection in dynamic business environments \citep{he_nussnoninteractive_2024}.
+
+Based on the discussed problem, the following research gaps are concluded:
+
+\begin{enumerate}
+    \item \textbf{Inadequacies of static protection strategies}: Most existing models lack the flexibility to adjust access rights in real-time, fail to integrate seamlessly with heterogeneous business workflows, and are rarely evaluated under high-throughput operational conditions.
+    \item \textbf{Issues with technical solutions lacking business awareness}: The adaptability mechanisms that should be taken into account when developing privacy protection systems are not clearly identified in existing approaches, especially for dynamic e-commerce environments with business-context awareness requirements.
+    \item \textbf{Challenges in balancing performance and security}: There is still lack of privacy protection studies that apply complete adaptive strategies based on real-time business context assessment while maintaining computational efficiency.
+    \item \textbf{Limited effectiveness in dynamic environments}: The previous privacy protection approaches still show indication of limited effectiveness in dynamic environments, which is characterized by static configurations and lack of complete adaptive capabilities for high-concurrency e-commerce scenarios.
+\end{enumerate}
+
+In nutshell, in this study, dynamic privacy protection algorithms are defined as sets of adaptive mechanisms towards effective security implementation in e-commerce platforms. They are intended to provide intelligent responses to changing business contexts and threat landscapes on how to implement dynamic protection strategies. Therefore, based on the aforementioned discussion, the adaptive mechanisms themselves are divided into two main aspects, which are dynamic sensitivity assessment and performance optimization strategies. The details of how the algorithms are constructed based on those mechanisms can be seen further in Chapter 2, Section 2.12.
+
+\section{Research Questions}\label{sec:research_questions}
+
+Based on the problem statement discussed previously, the following research questions are formed:
+
+\begin{enumerate}
+    \item How can a mathematical model be constructed to quantify and describe the dynamic changes in data sensitivity within e-commerce environments?
+    \item How can an adaptive \ac{VSS} algorithm be designed that is driven by the sensitivity model and capable of dynamic threshold adjustment?
+    \item How can deep integration be achieved between the privacy protection algorithm and real e-commerce business processes to support context-aware adaptive mechanisms?
+    \item How can a multi-dimensional and quantitative algorithm performance evaluation system be established to verify the effectiveness of dynamic privacy protection in e-commerce environments?
+\end{enumerate}
+
+\section{Research Objectives}\label{sec:objectives}
+
+The main aim of this study is to design a \ac{DVSS-PPA} capable of adapting to the dynamic environment of e-commerce platforms. Thus, to achieve the main aim, the following specific objectives are planned:
+
+\begin{enumerate}
+    \item To construct a sensitivity assessment framework that completely considers data characteristics, business context, user roles, and temporal dimensions for achieving dynamic and accurate assessment of privacy risks in e-commerce environments.
+    \item To develop a novel \ac{VSS} algorithm capable of dynamically adjusting thresholds and participant configurations based on sensitivity assessment results, satisfying the security requirements of different scenarios within e-commerce environments.
+    \item To design an intelligent protection architecture capable of deep integration with e-commerce business processes, supporting real-time threat awareness and strategy adjustment for achieving adaptive privacy protection in different commercial scenarios.
+    \item To establish a complete performance evaluation and verification system for the proposed \ac{DVSS-PPA}, verifying the effectiveness and superiority of the algorithm in actual e-commerce environments.
+\end{enumerate}
+
+\section{Research Scope}\label{sec:scope}
+
+The research scopes are described as follows:
+
+\begin{enumerate}
+    \item The study focuses on e-commerce platforms operating in distributed cloud environments with emphasis on scalability and high availability requirements.
+    \item The study involves e-commerce stakeholders including platforms, merchants, payment providers, and end users participating in online transactions.
+    \item The core privacy protection mechanism is based on \ac{VSS} algorithms, specifically Shamir's threshold secret sharing and Feldman's verifiable secret sharing frameworks.
+    \item Simulation-based experimental design is used to evaluate algorithm performance under various e-commerce operational scenarios.
+    \item Evaluation focuses on four main dimensions: security analysis, performance evaluation, scalability assessment, and business adaptability measurement.
+\end{enumerate}
+
+Figure \ref{fig:research_scope} illustrates the boundaries and focus areas of this research within the broader context of e-commerce privacy protection.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=0.8]
+        % Outer boundary - E-commerce Privacy Protection
+        \draw[thick, blue] (0,0) ellipse (8cm and 6cm);
+        \node[blue, font=\large] at (0,5.5) {E-commerce Privacy Protection};
+        
+        % Research focus area
+        \draw[thick, red, fill=red!10] (0,0) ellipse (5cm and 3.5cm);
+        \node[red, font=\large] at (0,3) {Research Focus: DVSS-PPA};
+        
+        % Included areas
+        \node[green!70!black, align=center] at (-2,1) {B2C Transactions\\User Behavior\\Payment Security};
+        \node[green!70!black, align=center] at (2,1) {VSS Algorithms\\Dynamic Thresholds\\Context Awareness};
+        \node[green!70!black, align=center] at (0,-1) {Cloud Environments\\Semi-honest Model\\Simulation Testing};
+        
+        % Excluded areas
+        \node[gray, align=center] at (-6,2) {B2B Supply\\Chain Privacy};
+        \node[gray, align=center] at (6,2) {IoT Device\\Privacy};
+        \node[gray, align=center] at (-6,-2) {Post-quantum\\Cryptography};
+        \node[gray, align=center] at (6,-2) {Byzantine\\Fault Tolerance};
+        
+        % Legend
+        \draw[thick, red] (-8,-4.5) -- (-7.5,-4.5);
+        \node[anchor=west] at (-7.3,-4.5) {Research Scope};
+        \draw[thick, blue] (-8,-5) -- (-7.5,-5);
+        \node[anchor=west] at (-7.3,-5) {Broader Domain};
+        \node[gray] at (-6.8,-5.5) {Excluded Areas};
+    \end{tikzpicture}
+    \caption[Research Scope Visualization]{Research Scope and Boundaries}
+    \label{fig:research_scope}
+\end{figure}
+
+\textbf{Technical boundaries}: The study includes Shamir threshold-based \ac{VSS} variants, elliptic curve cryptography, lightweight \ac{ZKP}s, and information-theoretic sensitivity modeling. The study excludes lattice-based cryptography, post-quantum security algorithms, fully homomorphic encryption, and Byzantine fault tolerance protocols.
+
+\textbf{Application boundaries}: The study includes B2C transaction privacy protection, user behavior analysis, payment information security, and personal data management. The study excludes B2B supply chain privacy, cross-border data compliance, digital identity authentication, and IoT device privacy.
+
+\textbf{System environment boundaries}: The threat model assumes distributed environment under semi-honest assumption, where participants honestly execute protocols but may attempt to obtain additional information. The network environment is based on cloud computing distributed architecture supporting multi-tenancy and high concurrent access. The data scale covers single platform user scale of $10^6$--$10^8$ level, with daily transaction volume of $10^5$--$10^7$ level.
+
+\section{Research Contributions}\label{sec:contributions}
+
+The following points describe the significance of this study:
+
+\subsection{Artifact}
+
+This proposed study aims to contribute to the field of e-commerce privacy protection in the following areas:
+
+\textbf{A. Novel Sensitivity Assessment Model}
+
+This study proposes to develop a sensitivity assessment model that classifies e-commerce data across multiple dimensions including user identity, transaction context, access frequency, and data category. Unlike existing models that apply static classifications, this framework aims to enable more nuanced evaluation of data privacy risks and support contextual sensitivity assessment in commercial environments.
+
+\textbf{B. Dynamic Threshold Adjustment Framework}
+
+This study aims to develop a dynamic threshold adjustment framework for secret sharing mechanisms. Traditional approaches employ fixed thresholds, which may be insufficient in dynamic e-commerce environments. The proposed adaptive threshold mechanism is intended to respond to changing system conditions, risk levels, and user roles, potentially improving the flexibility and responsiveness of verifiable secret sharing schemes.
+
+\textbf{C. Business-Driven DVSS Algorithm}
+
+The study proposes to design a \ac{DVSS} algorithm tailored to e-commerce systems. This algorithm aims to integrate business-driven logic, contextual access control, and verifiability to address the requirements of real-time environments with high transaction volumes. The approach seeks to bridge the gap between cryptographic models and practical e-commerce privacy requirements.
+
+\textbf{D. Empirical Validation Framework}
+
+The study plans to validate the proposed framework through simulations and case studies using e-commerce scenarios. The evaluation aims to assess the practical feasibility, scalability, and performance characteristics of the framework under various conditions. This validation process is intended to demonstrate the technical soundness of the approach and its potential applicability in real-world environments.
+
+\subsection{Empirical}
+
+This proposed study aims to contribute to the existing body of knowledge from theoretical, methodological and practical perspectives. From the theoretical perspective, the research seeks to address gaps in the literature related to the integration of \ac{DVSS} in privacy-preserving architectures. The proposed business-driven \ac{DVSS-PPA} approach aims to extend the theoretical framework of privacy-enhancing technologies in distributed e-commerce environments.
+
+On a practical level, the study aims to develop a privacy protection framework for e-commerce applications that addresses challenges such as adaptive access control and real-time data security. The proposed \ac{DVSS-PPA} is designed to support features like selective disclosure, dynamic threshold adjustment, and fine-grained permission control. The framework is intended to align with regulatory requirements while enabling privacy-aware data utilization.
+
+The societal significance of the proposed research lies in its potential contribution to consumer data protection in digital services. Given the increasing frequency of data breaches in sectors handling sensitive personal and financial data, the research aims to contribute to the development of more secure and dynamic data management approaches.
+
+\subsection{Theoretical}
+
+The theoretical contribution of this study comprises the novelty of the developed dynamic sensitivity assessment theory and adaptive algorithm optimization framework that are structured and completely formed with a combination of information theory, game theory, and cryptographic security models that have yet to be explored previously for dynamic e-commerce environments. So that, they will give essential theoretical foundations to significantly advance the understanding of privacy protection researchers and algorithm designers by providing inherently reusable theoretical constructs to help them developing adaptive privacy protection mechanisms for e-commerce platforms in any dynamic business contexts.
+
+Therefore, in detail, the study conducts the theoretical analysis and mathematical modeling to establish the appropriate theoretical foundations for dynamic sensitivity assessment through relevant theories including information theory, game theory, cryptographic security models, risk assessment theory, and dynamic system optimization theory. Also, this study also highly emphasizes the adaptive algorithm design principles, so that it is necessary to explore the relevant theories of dynamic threshold adjustment, context-aware computing, real-time optimization, and adaptive cryptographic protocols to understand their integration approaches and optimization strategies.
+
+\subsection{Practical Application}
+
+The practical contribution concerning algorithm implementation and deployment guidance is conducted in order to provide useful recommendations for e-commerce enterprises to implement dynamic privacy protection solutions in their business operations. The outcomes can be useful for future practitioners to enhance their security implementations and regulatory compliance in e-commerce environments while reducing operational costs and improving user trust.
+
+Table \ref{tab:innovation_comparison} shows the core differences between this research and existing solutions, highlighting the innovative aspects of the \ac{DVSS-PPA} approach.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Core Differences Comparison Between This Research and Existing Solutions}
+    \label{tab:innovation_comparison}
+    \small
+    \begin{tabular}{|p{3.5cm}|p{4.5cm}|p{5.5cm}|}
+        \hline
+        \textbf{Comparison Dimension} & \textbf{Existing Solutions} & \textbf{This Research (\ac{DVSS-PPA})} \\
+        \hline
+        Threshold Setting & Static fixed & Dynamic adjustment based on sensitivity \\
+        \hline
+        Participant Management & Preset fixed & Context-aware dynamic configuration \\
+        \hline
+        Verification Strategy & Uniform verification strength & Hierarchical adaptive verification \\
+        \hline
+        Business Awareness & Separated from business processes & Deep integration with business logic \\
+        \hline
+        Performance Optimization & Offline parameter tuning & Real-time adaptive optimization \\
+        \hline
+        Threat Model & Static assumptions & Dynamic threat awareness and response \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Research Framework}
+
+To accomplish the objectives of the study, this research comprises four phases as portrayed in Figure \ref{fig:tech_roadmap}. In this study, the research problem, research scope, and research gap are identified through reviewing existing privacy protection algorithms and \ac{DVSS} mechanisms. Then, in the theoretical foundation phase, in order to identify appropriate sensitivity assessment theories and adaptive algorithm design principles, the literature review and theoretical analysis towards related concepts, such as information theory, cryptographic security models, game theory, dynamic system optimization, and e-commerce security requirements are conducted.
+
+Then, those theoretical components are constructed into the first design of the proposed \ac{DVSS-PPA}. The validation through security analysis and performance evaluation will be performed before proceeding to the finalization of the proposed algorithm design. The next phase, which is called the implementation and evaluation, will take place to create the working prototype based on the proposed \ac{DVSS-PPA}. This prototype will be used as validation mechanism of the proposed algorithm and then will be assessed in terms of its effectiveness in dynamic e-commerce environments. To achieve the robustness of desired outcomes, all phases and stages will be executed iteratively according to systematic research methodology, which will be discussed in Chapter 3. Finally, the conclusion of the study will be drawn by answering research objectives and research questions.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[node distance=1cm, auto, scale=0.8, transform shape]
+        \node[draw, rectangle, fill=blue!10, minimum width=9cm, text width=9cm, align=center] (theory) {Theoretical Foundation\\Information Theory/Game Theory/Cryptography};
+        \node[draw, rectangle, fill=green!10, below=of theory, text width=9cm, align=center] (model) {Four-dimensional Sensitivity Model $S(d,c,u,t)$};
+        \node[draw, rectangle, fill=orange!10, below=of model, text width=9cm, align=center] (algorithm) {\ac{DVSS-PPA} Dynamic Threshold Algorithm};
+        \node[draw, rectangle, fill=red!10, below=of algorithm, text width=9cm, align=center] (system) {E-commerce Business Integration \& Simulation Platform};
+        \node[draw, rectangle, fill=purple!10, below=of system, text width=9cm, align=center] (eval) {Multi-dimensional Evaluation\\Security/Performance/Scalability/Trust};
+        \draw[->, thick] (theory) -- (model);
+        \draw[->, thick] (model) -- (algorithm);
+        \draw[->, thick] (algorithm) -- (system);
+        \draw[->, thick] (system) -- (eval);
+    \end{tikzpicture}
+    \caption[Theoretical and Technical Framework]{Theoretical and Technical Framework of \ac{DVSS-PPA} Research}
+    \label{fig:tech_roadmap}
+\end{figure}
+
+The research methodology framework is based on information theory-based sensitivity measurement, game theory-based dynamic strategy analysis, and modern cryptography-based \ac{VSS} theory, proposing a four-dimensional sensitivity dynamic threshold model for e-commerce scenarios. This model organically combines business context, user roles, data types, and time dimensions for the first time, achieving dynamic, fine-grained, verifiable privacy protection mechanisms. Compared with traditional static threshold \ac{VSS} schemes, this research aims to achieve theoretical breakthroughs in dynamism, business awareness, and performance-security balance.
+
+This research will design high-concurrency simulation experiments based on real e-commerce platform scenarios and public datasets, evaluating algorithm performance on multi-dimensional indicators including security, performance, scalability, user trust and privacy perception, and comparing with mainstream \ac{VSS}, homomorphic encryption, \ac{ZKP} and other solutions.
+
+\section{Definition of Terms}
+
+\begin{enumerate}
+    \item \textbf{\ac{DVSS-PPA}}: An adaptive cryptographic algorithm that dynamically adjusts threshold parameters and verification mechanisms based on real-time assessment of data sensitivity and business context within e-commerce environments.
+
+    \item \textbf{Dynamic Sensitivity Assessment}: Real-time evaluation and quantification of data privacy risks based on multiple factors including data characteristics, business context, user roles, and temporal dimensions.
+
+    \item \textbf{Adaptive Threshold Adjustment}: A mechanism that automatically modifies secret sharing threshold parameters in response to changing business contexts and security requirements without compromising overall system security.
+
+    \item \textbf{Context-Aware Privacy Protection}: An intelligent approach that considers business scenarios, user behaviors, transaction types, and environmental factors when determining appropriate privacy protection strategies and parameter configurations.
+\end{enumerate}
+
+\section{Summary}\label{sec:summary}
+
+This section summarizes that Chapter 1 has provided the initial foundation to propose \ac{DVSS-PPA} for e-commerce platforms, by organizing the systematic sequence of research motivation, problem statement, research questions and research objectives. The \ac{DVSS-PPA} comprises two main aspects, namely, dynamic sensitivity assessment and adaptive algorithm optimization mechanisms. To achieve successful development of the dynamic privacy protection algorithm, systematic research processes will be conducted based on complete research methodology approach.
+
+This research builds upon Shamir's \citep{shamir_secretsharing_1979} classic threshold secret sharing theory and Feldman's \citep{feldman_vss_1987} \ac{VSS} framework, achieving theoretical extension from static to dynamic through the introduction of dynamic sensitivity assessment and adaptive parameter adjustment mechanisms. The research focuses on both theoretical innovation and practical application effectiveness, expecting to provide significant contributions to e-commerce privacy protection through technical achievement and algorithm optimization.
+
+The next chapter discusses the relevant literature review and theoretical foundations as complete background for this study, specifically focusing on existing secret sharing technologies, verifiable mechanisms, \ac{DVSS} approaches, and e-commerce security requirements to establish solid theoretical foundation for the subsequent \ac{DVSS-PPA} algorithm design and implementation.

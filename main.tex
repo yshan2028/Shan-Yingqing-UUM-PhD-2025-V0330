@@ -1,0 +1,201 @@
+% APA 7th edition bibliography style
+\RequirePackage{scrlfile}
+\PreventPackageFromLoading{apacite,multibib}
+\AfterClass{book}{
+    \RequirePackage[style=apa,natbib=true,hyperref=true,backref=false]{biblatex}
+    \let\bibsep\bibitemsep
+    \addbibresource{references/main.bib}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 如果需要使用 Arial 字体，请取消下面的注释：
+% \documentclass[arial]{uumthesis}
+% 注意：这并不是严格意义上的 Arial，而是一个类似 Arial 的字体。
+
+% 其他重要选项说明：
+% singlespacetitle - 封面和标题页中的标题使用单倍行距。
+% chapnumwords - 章节标题格式为“Chapter One”。
+% tocchapnumwords - 目录中的章节标题也格式化为“Chapter One”。
+% tocpage - 在目录顶部添加“Page”标签。适用于 LoT, LoF, LoP。
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 设置文档类和选项
+\documentclass[times,
+% singlespacetitle, % 封面和标题页中的标题使用单倍行距
+    chapnumwords,tocchapnumwords, % 章节标题格式为“Chapter One”
+    tocpage, % 在目录顶部添加“Page”标签
+    lotpage, lofpage, loppage, % 在 LoT, LoF, LoP 顶部添加标签
+    tocCAPSfront, % 在目录中将“List of Figures”等标题大写
+    tocCAPSref, % 将“References”文献标题大写
+    tocCAPSapp, % 将“Appendices”附录标题大写
+    noappendixintoc,
+]{uumthesis}
+
+% Required packages
+\usepackage{amsfonts}
+\usepackage{placeins}
+\usepackage{etoolbox}
+
+% 中英文支持
+\usepackage{iftex}
+\ifXeTeX
+    \usepackage{xeCJK}
+    % 直接设置中文字体，使用系统默认字体
+    \setCJKmainfont[BoldFont=STHeiti, ItalicFont=STKaiti]{STSong}  
+    \setCJKsansfont{STHeiti}
+    \setCJKmonofont{STFangsong}
+\else
+    \ifLuaTeX
+        \usepackage[UTF8]{luatexja}
+    \else
+        % 对于pdfLaTeX，提供有限的中文支持
+        \usepackage[utf8]{inputenc}
+        \DeclareUnicodeCharacter{4E2D}{[中]}
+        \DeclareUnicodeCharacter{6587}{[文]}
+        % 可以继续添加更多常用中文字符的声明
+    \fi
+\fi
+\usepackage{tikz}
+\usepackage{pdflscape}
+\usepackage{multicol}
+\usepackage{pgfplots}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{lscape}
+\usepackage{adjustbox}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{csquotes}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{marvosym}
+\usepackage{array}
+\usepackage{algpseudocode}
+\usepackage{algorithm}
+
+\usetikzlibrary{shapes.geometric}
+\usetikzlibrary{trees, arrows.meta, positioning}
+\hyphenation{micro-structure op-tical electro-mechanical}
+
+% Custom column types
+\newcolumntype{P}[1]{>{\setstretch{1}\centering\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\setstretch{1}\centering\arraybackslash}m{#1}}
+
+% Listings configuration
+\lstset{basicstyle=\ttfamily,breaklines=true}
+
+% 定义算法命令以确保兼容性
+\algdef{SE}[DOWHILE]{Do}{doWhile}{\algorithmicdo}[1]{\algorithmicwhile\ #1}%
+\algdef{S}[IF]{ElsIf}[1]{\algorithmicelse\ \algorithmicif\ #1\ \algorithmicthen}%
+
+% Algorithm commands
+\algnewcommand\algorithmicinput{\textbf{Input:}}
+\algnewcommand\algorithmicoutput{\textbf{Output:}}
+\algnewcommand\INPUT{\item[\algorithmicinput]}
+\algnewcommand\OUTPUT{\item[\algorithmicoutput]}
+
+% Math symbols
+\newcommand{\poly}{\text{poly}}
+\newcommand{\negl}{\text{negl}}
+
+% Thesis metadata
+\author{Shan Yingqing}
+\title{Dynamic Verifiable Secret Sharing Privacy Protection Algorithm in E-Commerce}
+\titlems{Algoritma Perlindungan Privasi Perkongsian Rahsia Boleh Disahkan Dinamik dalam E-Dagang}
+\submityear{2025}
+\submitmonth{February}
+\degreetype{Doctor of Philosophy}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 如果没有“List of Own Publications”，可以注释以下行
+% 如果目录中需要大写，手动将标题改为全大写
+% 使用 APA 第七版时，无论如何都注释以下部分
+% \newcites{own}{LIST OF PUBLICATIONS}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 设置超链接和书签
+\usepackage[plainpages=false,bookmarksnumbered,
+    bookmarksdepth=section,breaklinks=true]{hyperref}
+\ifpdf
+\makeatletter
+\hypersetup{hypertexnames=false,%
+    pdfauthor={\@author},pdftitle={\@title}}
+\makeatother
+\fi
+
+\usepackage{ragged2e}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+
+% Frontmatter
+\frontmatter
+\makecover
+
+\include{certification/certification}
+\include{certification/permission}
+\input{frontmatter/abstracts/english}
+\input{frontmatter/abstracts/malay}  % 马来语摘要已删除
+% \include{frontmatter/acknowledgements/english}
+
+\tableofcontents \clearpage
+\listoftables \clearpage
+\listoffigures \clearpage
+
+
+\setlength\parskip{12pt}
+\setlength\intextsep{12pt}
+
+\include{frontmatter/lists/abbreviations}
+\include{frontmatter/lists/symbols}
+
+\listofappendix \clearpage
+
+% Main content
+\mainmatter
+\input{main-chapters}
+
+% Bibliography
+    \addtocontents{toc}{\protect\cftpagenumberson{chap}}
+    \printbibliography[heading=bibintoc]
+
+% Appendices
+    \captionsetup{list=no}
+    \cleardoublepage
+    \appendix
+    \assignpagestyle{\chapter}{empty}
+    \addtocontents{toc}{\protect\setcounter{tocdepth}{-10}}
+
+
+    {\titleformat{\chapter}[block]{\bfseries\filcenter}{\fontsize{12pt}{14pt}\selectfont\MakeTextUppercase{\chaptername{}\space%
+    \if@chapnumwords\formatchapnum{chapter}%
+    \else\thechapter\fi}}{1.25cm}{\MakeTextUppercase}
+    \titlespacing*{\chapter}{0pt}{-50pt}{0.7\baselineskip}
+    \input{appendices/main}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 自己的出版物列表。如果没有，您可以
+% 注释掉接下来的几行，直到 /end{document} 之前。
+% 自己的出版物列表不需要页码，因此注释掉以下原始行。
+% \assignpagestyle{\chapter}{plain}
+% 如果需要在目录中将自己的出版物列表
+% 设置为粗体，请取消以下行的注释/注释。
+% 添加此行以使自己的出版物列表出现在
+% 目录中，如果使用 (*)。恢复目录中的超链接。
+    % \addtocontents{toc}{\protect\renewcommand\protect\cftchapfont{\protect\bfseries}}
+    % \addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+% 使用 APA 第七版时，注释以下部分。
+% \nociteown{lim:2007,lim:latextypesetting}
+% \bibliographyown{mybib}
+% 为了使用 APA 第七版，使用以下设置。如果不需要，注释掉。
+% 如果没有“自己的出版物列表”，可以注释掉接下来的 4 行。
+% 如果需要在目录中全大写，请自行将其全部大写。
+% \begin{refsection}
+% \nocite{lim:2007,lim:latextypesetting}
+% \printbibliography[title={LIST OF PUBLICATIONS},heading=bibintoc]
+% \end{refsection}
+
+\end{document}

@@ -1,0 +1,208 @@
+\chapter{INTRODUCTION}
+
+\section{Research Background}
+
+In the era of the global digital economy, e-commerce has evolved into a dominant force reshaping consumer behavior, retail logistics, and market strategies \citep{Yu2024, Zhu2024}. However, this exponential growth is paralleled by escalating privacy and security challenges. E-commerce platforms constantly collect and process vast amounts of user data ranging from personal identity, location, and preferences to payment credentials and behavioral patterns. These data assets, while critical for enabling precision marketing and real-time analytics, are also high-value targets for cyberattacks, insider abuse, and data misuse \citep{Khan2022, Sun2022}.
+
+Traditional e-commerce infrastructures rely heavily on centralized data storage models, which create Single Points of Failure \citep{Almhanawi2025, Aoun2024}. Once compromised, such systems expose millions of users to identity theft, financial fraud, and long-term reputational and regulatory damages. For instance, the Capital One breach (2019) resulted in the exposure of data from over 100 million customers, severely impacting user trust and leading to lawsuits and regulatory scrutiny \citep{Khan2022}. More recently, the MOVEit vulnerability \citep{Daniel2024} caused data breaches across dozens of global enterprises, highlighting the fragility of centralized architecture.
+
+Massachusetts serves as a microcosm of this global trend. According to the Massachusetts Office of Consumer Affairs and Business Regulation (OCABR), reported data breaches in the state escalated from 32 incidents affecting 17,503 residents in 2007 to 2,429 incidents affecting 6,936,499 residents in 2023 \citep{PeytonDoyle2022}. System intrusions remain the primary attack vector, constituting 36\% of breaches, typically involving stolen credentials or ransomware, with each incident costing affected companies millions \citep{George2024, Narasimhan2024}. Figure \ref{fig:breach_trends} shows Comparison of Data Breach Incidents and Affected Residents Trends 2007--2023. Based on statistics from the Massachusetts Office of Consumer Affairs and Business Regulation (2024), illustrates the worsening trajectory of privacy breaches in the U.S. From 2007 to 2023, data breach incidents rose from a few hundred to over 2,800 cases annually, while the number of affected users reached 7 million in 2023 alone.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{media/image1.png}
+\caption{Data Breach Incidents and Affected Residents Trends 2007--2023}
+\label{fig:breach_trends}
+\end{figure}
+\textit{Source: \citep{mass2024}}
+
+Approximately 45\% of e-commerce websites are known to have security vulnerabilities, with about 68\% failing to implement sufficient encryption, leaving user data persistently exposed \citep{Laad2023, Moric2024}. These weaknesses, coupled with compromised credentials which account for roughly 61\% of data breaches underscore the fragility of centralized architectures \citep{Almugamisi2024, Islam2025}.
+
+In addition, e-commerce businesses must prioritize security measures, implement transparent privacy policies, and empower users with control over their data. Clear communication about data usage, robust encryption protocols for secure transactions, are essential elements for establishing and maintaining trust with consumers. Striking a balance between personalization for an enhanced shopping experience and safeguarding user privacy remains a critical challenge for e-commerce platforms as they navigate the evolving landscape of online retail. Table \ref{tab:privacy_breaches} presents some notable incidents involving privacy breaches in the e-commerce sector.
+
+\begin{table}[htbp]
+\centering
+\caption{Notable incidents involving privacy breaches in the e-commerce sector}
+\label{tab:privacy_breaches}
+\begin{tabular}{|p{2.5cm}|p{1.5cm}|p{8cm}|}
+\hline
+\textbf{Incident} & \textbf{Year} & \textbf{Description} \\
+\hline
+Target & 2013 & One of the most infamous breaches, Target experienced a massive data breach during the holiday season, affecting millions of customers' credit and debit card information \\
+\hline
+eBay & 2014 & In 2014, eBay faced a significant breach compromising personal information, including passwords, of around 145 million users \\
+\hline
+Equifax & 2017 & While not an e-commerce platform per se, Equifax, a credit reporting agency, suffered a major data breach, exposing sensitive personal information of millions, impacting online financial transactions and e-commerce activities \\
+\hline
+Yahoo & 2013-2014 & Yahoo experienced a series of breaches affecting billions of user accounts, including email accounts linked to e-commerce platforms \\
+\hline
+Under Armour's MyFitnessPal & 2018 & While not a traditional e-commerce platform, MyFitnessPal's data breach affected users who often link their fitness apps to e-commerce sites, potentially revealing personal information and habits \\
+\hline
+Home Depot & 2014 & Home Depot encountered a data breach that exposed credit card information of millions of customers, impacting those who made purchases online and in-store \\
+\hline
+Amazon Ring & 2019 & Ring, a subsidiary of Amazon, faced privacy concerns related to unauthorized access to users' cameras and personal information, raising questions about the security of smart home devices \\
+\hline
+Wish & 2020 & Wish, a popular online marketplace, faced criticism for privacy issues related to the collection and handling of user data, including concerns about sharing data with third-party advertisers \\
+\hline
+EasyJet & 2020 & While not strictly an e-commerce platform, the airline EasyJet experienced a data breach that exposed personal information of millions of customers, including those who may have booked flights online \\
+\hline
+\end{tabular}
+\end{table}
+\textit{Source: \citep{GeorgeCaleb2024}}
+
+Furthermore, data breaches have been on the rise for a number of years, and sadly, this trend isn't slowing down \citep{Liu2025}. This year alone or so has been littered with thefts of sensitive information \citep{Drapkin2025}. Data breaches have affected companies and organizations of all shapes, sizes, and sectors, and they're costing US businesses millions in damages. For instance, the widely-covered T-Mobile data breach that occurred in 2021, for instance, cost the company \$350 million in 2022 and that's just in customer payouts \citep{Drapkin2025}. According to \citet{Drapkin2025} reported that T-Mobile fell victim to two more breaches during 2023, putting more customer data at risk. This puts more onus than ever on businesses to secure their networks, ensure staff have strong passwords, and train employees to spot the telltale signs of phishing campaigns. Table \ref{tab:data_breaches_2025} shows some reported cases of data breaches in 2025 of organizations or industries.
+
+\begin{table}[htbp]
+\centering
+\caption{Data Breaches reported cases in 2025}
+\label{tab:data_breaches_2025}
+\small
+\begin{tabular}{|p{1.5cm}|p{3.5cm}|p{2.5cm}|p{4cm}|p{2cm}|}
+\hline
+\textbf{Date} & \textbf{Organization} & \textbf{Industry} & \textbf{Description} & \textbf{Affected Number of Individuals} \\
+\hline
+\textbf{June 9} & United Natural Foods & Food Distribution & attack caused service disruption to Whole Foods supply chain & Not disclosed \\
+\hline
+\textbf{May 29} & Victoria's Secret & Retail/Fashion & Website and in-store systems disrupted due to security incident & Not disclosed \\
+\hline
+\textbf{May 24} & LexisNexis Risk Solutions & Data Analytics & Breach from Dec 2024 exposed personal info & 364,000 \\
+\hline
+\textbf{May 23} & Adidas & Retail & Customer contact info stolen via third-party provider & Not disclosed \\
+\hline
+\textbf{May 22} & Coca-Cola & Beverage & Ransomware group leaked 1,104 files with personal data & 959 employees \\
+\hline
+\textbf{April 28} & Ascension Health & Healthcare & December breach disclosed & 437,000 \\
+\hline
+\textbf{April 21} & Union Health System & Healthcare & Data breach affects hospital and medical group & 262,831 \\
+\hline
+\textbf{April 21} & Onsite Mammography & Healthcare & Late 2024 breach revealed & 350,000+ \\
+\hline
+\textbf{April 14} & Bell Ambulance, Inc. & Healthcare & February breach disclosure & 114,000 \\
+\hline
+\textbf{April 11} & Yale New Haven Health & Healthcare & Massive breach impacting millions & 5.6 million \\
+\hline
+\textbf{April 11} & Endue Software & Software/IT & Customer data accessed during cyberattack & 118,028 \\
+\hline
+\textbf{April 9} & Blue Shield of California & Health Insurance & Long-term breach over 3 years & 4.7 million \\
+\hline
+\textbf{April 4} & Alabama Ophthalmology & Healthcare & Suspicious activity found in Jan & 131,576 \\
+\hline
+\textbf{April 4} & Texas Pediatric Orthopedics & Healthcare & January breach notification & 140,000 \\
+\hline
+\textbf{April 2} & Dameron Hospital & Healthcare & 2023 attack results in litigation settlement & 210,706 \\
+\hline
+\textbf{March 28} & Community Dental Care & Healthcare & December 2024 breach disclosed & 134,903 \\
+\hline
+\textbf{March 28} & Frederick Health & Healthcare & Huge breach with diverse sensitive data & 934,326 \\
+\hline
+\textbf{March 26} & Cooper Health System & Healthcare & May 2024 breach revealed & Not disclosed \\
+\hline
+\textbf{March 14} & Chord Dental Practice & Healthcare & Aug--Sep 2024 breach exposed staff emails & 173,430 \\
+\hline
+\textbf{March 7} & Sunflower Medical Group & Healthcare & December 2024 attack disclosed & 220,968 \\
+\hline
+\textbf{March 7} & Numotion & Healthcare Devices & Sept--Nov 2024 phishing attack & 494,326 \\
+\hline
+\textbf{March 4} & Convalescent Center & Healthcare & Sensitive data accessed & 106,194 \\
+\hline
+\textbf{Feb 28} & Legacy Professionals LLP & Accounting & Suspicious activity led to data breach & 215,000+ \\
+\hline
+\textbf{Feb 11} & New Era Life Insurance & Insurance & Sensitive data compromised & 335,506 \\
+\hline
+\textbf{Feb 8} & City of Bainbridge/Decatur County & Public Sector & Network server breach & 120,000+ \\
+\hline
+\textbf{Feb 6} & VectraRx Mail Pharmacy Services & Healthcare & December 2024 breach disclosed & 100,000+ \\
+\hline
+\textbf{Jan 30} & Community Health Center, Inc & Healthcare & Largest health data breach of the year & 1 million+ \\
+\hline
+\textbf{Jan 21} & University Diagnostic Imaging & Healthcare & Personal info breach & 138,080 \\
+\hline
+\textbf{Jan 17} & Allegheny Health Network & Healthcare & Home medical services data breach & 292,773 \\
+\hline
+\textbf{Jan 17} & Asheville Eye Associates & Healthcare & Medical information seized & 200,000+ \\
+\hline
+\textbf{Jan 14} & Bankers Cooperative Group & Insurance & Employee email account breach & Not disclosed \\
+\hline
+\textbf{Jan 9} & Heritage Health Care & Healthcare & October 2024 breach disclosure & 12,000+ \\
+\hline
+\textbf{Jan 7} & Medusind Inc. & Medical Billing & Billing and insurance info accessed & 360,000 \\
+\hline
+\textbf{Jan 4} & Buffalo Surgery Center / Excelsior & Healthcare & Security incident affected affiliated center & 64,000 \\
+\hline
+\end{tabular}
+\end{table}
+\textit{Sources: \citep{Drapkin2025}}
+
+According to \citet{AnasBaig2025} reported that in the year 2022, there were 1802 instances of data breaches in the US. During the same year, data attacks, including data breaches, leaks, and exposure, impacted over 422 million people. Even though these are three distinct events, they all share a similar trait - the sensitive data of individuals is accessed by an unauthorized threat actor. For instance, adult video streaming website CAM4 had its Elasticsearch server breached, exposing 10.88 billion records. The breached records included sensitive information, such as full names, email addresses, sexual orientation, chat transcripts, email correspondence transcripts, password hashes, IP addresses, and payment logs.
+
+India's largest biometric database, Aadhaar, exposed information on more than 1.1 billion Indian citizens, including their names, addresses, photos, phone numbers, and emails, as well as biometric data like fingerprints and iris scans \citep{AnasBaig2025}.
+
+The biggest data breaches of 2024, such as in January 2024, security researcher Bob Diachenko discovered ``The Mother of All Breaches'' (MOAB), a colossal data breach that included 12 gigabytes of user data from 3,876 domains and 26 billion records. The breach, which is thought to be a collection of records from several smaller breaches over time, contains information from giants, including Adobe (153 million), LinkedIn (251 million), Twitter/X (281 million), Evite (179 million), and Tencent (1.5 billion records exposed), which is at the top of the list \citep{AnasBaig2025}. Figure \ref{fig:breach_analysis} Data Breach Incidents in US analysis 2005--2022
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{media/image2.png}
+\caption{Data Breach Incidents in US analysis 2005--2022}
+\label{fig:breach_analysis}
+\end{figure}
+\textit{Source: \citet{AnasBaig2025}}
+
+In sum, the data breach incidents reported in the first half of 2025 indicate a significant and alarming rise in both the frequency and severity of cyberattacks, particularly in the healthcare, retail, and financial sectors. Many breaches resulted in the compromise of hundreds of thousands, and in some cases millions, of personal records, including social security numbers, health data, and financial information, elevating the risk of identity theft and fraud. Attack vectors predominantly involved phishing and ransomware, exploiting weaknesses in employee email systems and centralized IT infrastructures. This persistent upward trend highlights critical need in current data protection models, particularly the reliance on static security and centralized storage, underscoring the urgent need for dynamic, verifiable secret sharing privacy protection algorithm in e-commerce.
+
+In context of Asian e-commerce, cases of data breach, including exposing the personal information in the e-commerce \citep{Huang2023, Khan2022, Sabitha2022, Thomas2024} have been reported in national and international media. According to a report by Weee! an on online grocery and food delivery service that specializing in Asian groceries, offering a wide selection of fresh produce, meats, seafood, snacks, and beverages in Asian and Hispanic goods, reported that 1.1 million customers' personal information was stolen due to a data breach \citep{Abrams2024}. The company has a nationwide network of warehouses throughout 48 U.S. states and bills itself as the largest Asian and Hispanic grocery platform in North America \citep{Abrams2024}. Furthermore, according to a forum post, a second breach occurred in February 2023 that resulted in the theft of a database that contained the personal data of almost 11 million Weee! Subscribers \citep{Abrams2024}. This IntelBroker is a threat actor, behind the Weee data breach and has been around since October 2022 and has claimed responsibility for attacks on Autotrader, Volvo, AT\&T, Verizon, and others \citep{Slavin2023}. The threat actor has also claimed responsibility for a breach of multiple US government agencies and advertised the sale of over 2 GB of stolen files on underground hacking forums \citep{Slavin2023}. This surge indicates a critical failure in the static, monolithic data architectures prevalent in e-commerce today and underscores the urgent need for dynamic, verifiable secret sharing privacy protection algorithm in e-commerce.
+
+Although, recent advances in cryptographic computing have been proposed to offer new solutions to the crisis \citep{Gong2025, Lemieux2024, Yang2025, Zhao2025}. For instance, techniques such as Homomorphic Encryption \citep{Lemieux2024}, Zero-Knowledge Proofs \citep{Zhang2025}, Secure Multi-Party Computation \citep{Chau2022}, and Trusted Execution Environments \citep{Dehankar2023} have gained traction for their potential to enable secure data processing without exposing raw information. However, these technologies still face several limitations in practical deployment within e-commerce environments because most of them while enabling computation over encrypted data, often suffers from high computational overhead and latency, making it unsuitable for real-time applications and requires complex coordination among multiple parties, which may not align with dynamic and high-throughput e-commerce transactions. Therefore, while promising, traditional cryptographic methods alone are inadequate for the dynamic, high-volume, and compliance-driven nature of modern e-commerce systems necessitating the development of more integrative frameworks for dynamic, verifiable secret sharing privacy protection algorithm in e-commerce.
+
+\section{Problem Statement}
+
+The exponential growth of e-commerce platforms has led to the massive accumulation of user-sensitive data such as personal identities, transaction histories, and payment credentials \citep{Bosri2021}. While this data fuels business intelligence and personalized services, it simultaneously exposes users to privacy breaches and cyber threats \citep{Padmashree2022, Pramanik2022, Wahshat2023}. Many prior studies on verifiable secret sharing privacy protection algorithm have been proposed, such as static threshold-based secret sharing and fixed encryption policies to safeguard data in e-commerce platforms \citep{Chen2024, Jiang2025, Santo2025}. However, these models are often rigid and lack adaptability in response to fluctuating user contexts, dynamic access needs, or evolving cyber threats. For instance, schemes using fixed-key distribution \citep{Boura2025} are unable to support real-time revocation or reconfiguration of access rights. This results in significant vulnerability under high concurrency environments, such as flash sales or collaborative supply chains.
+
+Despite advancements in Verifiable Secret Sharing (VSS), including the formalization of dynamic adversary models as proposed by \citet{Amir2020} existing research remains largely theoretical and insufficiently adapted to the practical complexities of real-time e-commerce. Specifically, existing protocols often rely on static threshold mechanisms and do not support dynamic adjustment based on transaction sensitivity or server load. This makes them vulnerable to brute-force K-value attacks and limits their effectiveness in high-concurrency scenarios. Moreover, studies like \citet{Amir2020} do not incorporate business-driven access control, user-centric consent models, they also overlook multi-stakeholder dynamics including buyers, sellers, and third-party verifiers that are essential in real-world e-commerce platforms. These limitations highlight the need for a novel, context-aware DVSS framework that integrates dynamic thresholding, fine-grained privacy control, and performance optimization to ensure data confidentiality, operational scalability, and regulatory compliance.
+
+Some advanced privacy protection mechanisms, such as homomorphic encryption \citep{Lemieux2024} and Zero-Knowledge Proofs \citep{Zhang2025}, have been adopted in e-commerce-related systems. However, these solutions are typically designed with cryptographic soundness in mind, often disconnected from real-world business workflows \citep{Lemieux2024}. For example, few studies \citep{Subhalakshmi2025, Sun2025} incorporate context-aware data utility (e.g., varying customer permissions, regional data laws, or dynamic marketing needs), leading to inefficiencies and low system adoption in production environments.
+
+Although, several researchers have emphasized the need to ensure strong privacy while maintaining performance \citep{Fabian2016, Han2018, Jenipher2022, Wang2025}. Yet, most existing schemes either focus on maximizing security using resource-intensive cryptographic primitives or aim for system performance, often sacrificing privacy guarantees. Unfortunately, traditional static privacy protection strategies such as fixed-threshold access controls, static encryption policies, and non-adaptive key management schemes are no longer sufficient \citep{Chen2024, Jiang2025, Santo2025}. These strategies often fail to dynamically adjust to evolving risk contexts, user behavior, or real-time threats, making them increasingly ineffective in high-concurrency and data-intensive e-commerce environments.
+
+Additionally, despite many studies that have proposed technical solutions, most of them were conducted lack business awareness \citep{Lemieux2024, Zhang2025}, paying less attention to the business-context awareness, as they are designed with strong cryptographic rigor but often overlook the operational realities of e-commerce, such as real-time analytics, customer experience, and system scalability. As a result, privacy solutions may introduce bottlenecks or degrade system usability, leading to poor adoption or security bypasses.
+
+A critical challenge also lies in balancing performance with security \citep{Shethiya2024, Saxena2025, Zhou2017}. Many current systems either prioritize privacy at the expense of computational efficiency or optimize for performance while compromising user privacy. This trade-off becomes especially severe under high transaction volumes, such as during flash sales or promotional campaigns, where system responsiveness is vital but the threat of data misuse is also high. In light of these challenges, there is an urgent need for a privacy protection framework that supports dynamic, verifiable, and fine-grained control over sensitive data while maintaining operational efficiency and regulatory compliance. Hence, privacy protection framework that supports dynamic, verifiable, and fine-grained control over sensitive data while maintaining operational efficiency and regulatory compliance deserves further investigation and enhancement in e-Commerce because the solutions proposed in previous studies may not be sufficiently scalable, context-aware, or adaptable to the dynamic nature of real-world e-commerce environments.
+
+Most existing models \citep{Chen2024, Jiang2025, Santo2025} lack the flexibility to adjust access rights in real-time, fail to integrate seamlessly with heterogeneous business workflows, and are rarely evaluated under high-throughput operational conditions. Therefore, a modular, performance-oriented, and regulation-compliant framework such as DVSS-PPA is not only timely but also essential for addressing the limitations of prior research and for enhancing trust, resilience, and efficiency in the evolving e-commerce landscape.
+
+\section{Research Questions}
+
+\begin{enumerate}
+\item How to establish a business-driven sensitivity assessment model?
+\item How to achieve dynamic balance between performance and security?
+\item How to ensure security of dynamic adjustment process?
+\end{enumerate}
+
+\section{Research Objectives}
+
+The main objective of this proposed study is to design business-driven dynamic verifiable secret sharing algorithm
+
+\begin{enumerate}
+\item To establish complete four-dimensional sensitivity assessment theoretical system
+\item To design efficient dynamic threshold optimization algorithm
+\item To ensure theoretical security of DVSS-PPA algorithm
+\end{enumerate}
+
+\section{Significance}
+
+This proposed study may ultimately make contributions to the existing body of knowledge theoretically, methodologically and practically. From the theoretical perspective, the findings may offer contributions to the academic discourse by bridging a critical gap in the literature related to the integration of DSSV in privacy-preserving architectures. Existing approaches often rely on static threshold mechanisms or non-adaptive access control, which do not align well with the dynamic and high-frequency transaction nature of modern e-commerce. By introducing a business-driven, DVSS algorithm, this research extends the theoretical framework of privacy-enhancing technologies and cryptographic computing in distributed environments.
+
+On a practical level, the study offers a robust and scalable privacy protection framework tailored for real-world e-commerce applications. It addresses critical challenges such as adaptive access control, and real-time data security. The proposed DVSS algorithm supports features like selective disclosure, dynamic threshold adjustment, and fine-grained permission control offering e-commerce platforms an operationally viable solution to mitigate risks of data breaches and unauthorized data access. From a business and policy standpoint, the framework supports alignment with regulatory requirements while enabling privacy-aware data utilization. This can enhance trust between consumers and online platforms, improve data governance, and reduce liability due to privacy violations.
+
+Lastly, the societal significance of the propose research lies in its potential to improve consumer data protection and restore public trust in digital services. As data breaches become more frequent and damaging, especially in sectors handling sensitive personal and financial data, the ability to securely and dynamically manage such data is essential. By safeguarding consumer privacy through advanced cryptographic methods integration, the proposed study may ultimately contribute toward building a more secure, ethical, and resilient digital economy.
+
+\section{Expected Contributions of the Study}
+
+This proposed study will introduce a novel sensitivity assessment model that classifies e-commerce data across four dimensions user identity, transaction context, access frequency, and data category. Unlike existing models that apply static or binary classifications, this multidimensional framework enables more nuanced evaluation of data privacy risks. It enhances the ability of privacy protection mechanisms to prioritize and tailor security measures based on contextual sensitivity, filling a critical theoretical gap in risk-aware privacy modeling in commercial environments.
+
+A major theoretical contribution of this study is the formulation of a dynamic threshold adjustment framework. Traditional secret sharing mechanisms typically employ fixed thresholds, which are insufficient in dynamic and high-concurrency e-commerce environments. By introducing an adaptive threshold mechanism that responds to changing system conditions, risk levels, and user roles, this contribution improves both the flexibility and responsiveness of verifiable secret sharing schemes. This framework supports better trade-offs between performance and privacy enforcement, addressing a key limitation in prior work.
+
+The proposed study designs a DVSS algorithm specifically tailored to the operational and privacy needs of e-commerce systems. Unlike generic cryptographic algorithms, this algorithm integrates business-driven logic, contextual access control, and verifiability, making it more effective in real-time environments where large volumes of sensitive transactions occur. This contribution bridges the technical and application gap between advanced cryptographic models and real-world e-commerce privacy requirements. A significant empirical contribution is the rigorous validation of the proposed framework using real-world e-commerce scenarios and datasets. Through simulations and case studies, the study demonstrates the practical feasibility, scalability, and compliance readiness of the framework under various threat models and performance benchmarks. This not only proves the technical soundness of the solution but also provides industry stakeholders with deployable tools for enhanced consumer data protection.
+
+\section{Dissertation Organization}
+
+The remainder of this thesis is organized as follows. Next, in chapter two, we shall review the important concepts in Dynamic Verifiable Secret Sharing Privacy Protection Algorithm (DVSS-PPA). In particular, the concepts of DVSS-PPA, will be explored. Then, we shall review the previous works that relate the concepts toward the development of a new algorithm in e-commerce that explains the relationships. To link these relationships, DVSS-PPA \citep{Baron2013, Chen2022, Shen2023, Treiber2022, Zheng2024} are used as basis. Hence, an elaboration of these theories is offered. Chapter three describes the proposed methods and techniques including the research paradigms, research framework, research design, data collection procedures, techniques of data analysis, among others. Next, chapter 4 describes the analyses of data and findings of the study. In chapter five, the key findings of the study are summarized based on the research objectives. Additionally, in chapter five, the theoretical, methodological and practical implications of the findings will be highlighted. Also in chapter five, recommendations and suggestions for future research are offered.

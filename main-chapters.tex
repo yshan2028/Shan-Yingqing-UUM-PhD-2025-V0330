@@ -1,0 +1,71 @@
+% Main Chapters File - Version-managed chapter loading
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 章节版本管理说明:
+% 每个章节都有多个版本(按日期命名)，可以通过修改版本号来切换
+% 当前版本的章节会被加载到最终PDF中
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% 版本配置 - 在这里修改当前使用的版本
+\newcommand{\currentIntroVersion}{2025-08-08}        % 第一章当前版本
+\newcommand{\currentLiteratureVersion}{2025-01-29}   % 第二章当前版本  
+\newcommand{\currentMethodologyVersion}{2025-02-01}  % 第三章当前版本
+
+% 语言设置 - 修改这里切换中英文
+\newcommand{\docLanguage}{en}                        % 'en' 为英文, 'zh' 为中文
+
+% 章节加载命令
+\newcommand{\loadchapter}[2]{
+    % #1: 章节目录名, #2: 版本日期
+    \IfFileExists{chapters/#1/#2/\docLanguage/content.tex}{
+        \input{chapters/#1/#2/\docLanguage/content}
+        \typeout{✓ Loaded [\docLanguage]: chapters/#1/#2/\docLanguage/content.tex}
+    }{
+        % 备用语言：如果指定语言不存在，尝试另一种语言
+        \ifdefstring{\docLanguage}{en}{
+            % 如果英文不存在，尝试中文
+            \IfFileExists{chapters/#1/#2/zh/content.tex}{
+                \input{chapters/#1/#2/zh/content}
+                \typeout{✓ Fallback to Chinese: chapters/#1/#2/zh/content.tex}
+            }{
+                \typeout{✗ Warning: Chapter #1 version #2 not found in any language}
+            }
+        }{
+            % 如果中文不存在，尝试英文
+            \IfFileExists{chapters/#1/#2/en/content.tex}{
+                \input{chapters/#1/#2/en/content}
+                \typeout{✓ Fallback to English: chapters/#1/#2/en/content.tex}
+            }{
+                \typeout{✗ Warning: Chapter #1 version #2 not found in any language}
+            }
+        }
+    }
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 章节加载 - 开题答辩阶段(前三章)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% 第一章: 引言 (Introduction)
+\loadchapter{01-introduction}{\currentIntroVersion}
+
+% 第二章: 文献综述 (Literature Review) 
+% \loadchapter{02-literature-review}{\currentLiteratureVersion}
+
+% 第三章: 研究方法 (Methodology)
+% \loadchapter{03-methodology}{\currentMethodologyVersion}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 版本历史记录 (供参考)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 第一章版本:
+% - 2025-07-13: 当前版本，修复LaTeX语法错误，更新摘要
+% - 2025-02-22: 早期版本
+%
+% 第二章版本:
+% - 2025-01-29: 当前版本
+% 
+% 第三章版本:
+% - 2025-02-01: 当前版本
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{Chapter loading complete - Proposal defense configuration}
